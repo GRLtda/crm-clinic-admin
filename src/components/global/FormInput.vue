@@ -3,7 +3,7 @@ import { formatPhone } from '../../directives/phone-mask.js'
 import { formatCPF } from '../../directives/cpf-mask.js'
 import { formatCNPJ } from '../../directives/cnpj-mask.js'
 import { Check } from 'lucide-vue-next' // ✨ Importa o ícone
-import { ref } from 'vue'
+import { ref, useId, computed } from 'vue'
 
 const props = defineProps({
   modelValue: [String, Boolean, Number],
@@ -22,10 +22,14 @@ const props = defineProps({
   hint: { type: String, default: '' },
   min: { type: [String, Number], default: undefined },
   max: { type: [String, Number], default: undefined },
+  id: String,
+  maxlength: Number,
 })
 const emit = defineEmits(['update:modelValue'])
 
 const inputRef = ref(null)
+const generatedId = useId()
+const inputId = computed(() => props.id || props.name || generatedId)
 
 // Expose the input element to parent components
 defineExpose({ inputRef })
@@ -65,7 +69,7 @@ function handleBlur(event) {
 
 <template>
   <div class="form-group" :class="{ 'checkbox-group': type === 'checkbox' }">
-    <label v-if="label && type !== 'checkbox'" class="form-label">
+    <label v-if="label && type !== 'checkbox'" class="form-label" :for="inputId">
       {{ label }}
       <span v-if="required" class="required-asterisk">*</span>
     </label>
@@ -94,6 +98,8 @@ function handleBlur(event) {
     <input
       v-else
       ref="inputRef"
+      :id="inputId"
+      :maxlength="maxlength"
       :type="type"
       :name="name"
       :placeholder="placeholder"
@@ -110,9 +116,9 @@ function handleBlur(event) {
       :min="min"
       :max="max"
       :aria-invalid="error ? 'true' : undefined"
-      :aria-describedby="error && name ? `${name}-error` : undefined"
+      :aria-describedby="error ? `${inputId}-error` : undefined"
     />
-    <p v-if="error && type !== 'checkbox'" :id="name ? `${name}-error` : undefined" class="field-error" role="alert">{{ error }}</p>
+    <p v-if="error && type !== 'checkbox'" :id="`${inputId}-error`" class="field-error" role="alert">{{ error }}</p>
     <p v-else-if="hint && type !== 'checkbox'" class="field-hint">{{ hint }}</p>
   </div>
 </template>
