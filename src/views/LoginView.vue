@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { User, Lock, CircleAlert, Eye, EyeOff, Building2, CreditCard, Sparkles } from 'lucide-vue-next'
+import { User, Lock, CircleAlert, Eye, EyeOff } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth.js'
 import AppAlert from '../components/global/AppAlert.vue'
 
@@ -23,7 +23,7 @@ function handleSubmit() {
 
 <template>
   <div class="login">
-    <section class="login-form-side">
+    <main class="login-center">
       <form class="login-form" novalidate aria-labelledby="login-title" @submit.prevent="handleSubmit">
         <img src="/logo_brand.svg" alt="Agenda Doutor" class="logo" />
         <div>
@@ -61,27 +61,15 @@ function handleSubmit() {
         </button>
         <p class="ad-hint center">Acesso restrito à equipe. Os acessos ficam registrados na auditoria.</p>
       </form>
-    </section>
-
-    <aside class="login-aside" aria-hidden="true">
-      <img src="/logo_agenda.svg" alt="" class="logo-white" />
-      <div class="pitch">
-        <h2>Clínicas, assinaturas e a Lia em um só painel.</h2>
-        <ul>
-          <li><Building2 :size="18" /> Acompanhe cadastros, testes e inadimplência.</li>
-          <li><CreditCard :size="18" /> Gerencie planos, cobranças e reembolsos.</li>
-          <li><Sparkles :size="18" /> Veja o uso e a qualidade da Lia.</li>
-        </ul>
-      </div>
-      <span class="foot">Agenda Doutor · uso interno</span>
-    </aside>
+    </main>
+    <span class="foot">Agenda Doutor · uso interno</span>
   </div>
 </template>
 
 <style scoped>
-.login { display: flex; flex-wrap: wrap; min-height: 100vh; background: #fff; }
-.login-form-side { flex: 1 1 480px; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; }
-.login-form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 1.25rem; }
+.login { min-height: 100vh; display: flex; flex-direction: column; background: var(--azul-principal); }
+.login-center { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+.login-form { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; background: #fff; border-radius: var(--radius-card); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24); }
 .logo { height: 36px; align-self: flex-start; }
 h1 { margin: 0; font-size: 26px; font-weight: 650; color: var(--slate-900); letter-spacing: -0.02em; }
 .lead { margin: 0.375rem 0 0; font-size: 14px; color: var(--slate-500); }
@@ -92,12 +80,6 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; color: var(--slate-900); lett
 .eye:hover { background: var(--slate-100); color: var(--slate-900); }
 .submit { min-height: 46px; font-size: 15px; width: 100%; }
 .center { text-align: center; margin: 0; }
-.login-aside { flex: 1 1 480px; min-height: 420px; background: var(--azul-principal); color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
-.logo-white { height: 32px; align-self: flex-start; }
-.pitch { display: flex; flex-direction: column; gap: 1.5rem; max-width: 480px; }
-.pitch h2 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 650; letter-spacing: -0.01em; }
-.pitch ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
-.pitch li { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1rem; border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.12); font-size: 15px; }
-.foot { font-size: 13px; opacity: 0.85; }
-@media (max-width: 960px) { .login-aside { display: none; } }
+.foot { padding: 0 1rem 1.5rem; text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+@media (max-width: 480px) { .login-form { padding: 1.5rem 1.25rem; } }
 </style>
