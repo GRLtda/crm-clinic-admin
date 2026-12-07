@@ -133,15 +133,15 @@ defineExpose({ insert });
   overflow: hidden;
   background: #fff; box-shadow: var(--shadow-card);}
 .markdown-editor.invalid {
-  border-color: #dc2626;
+  border-color: var(--erro-texto);
 }
 .markdown-tools {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   padding: 8px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #f1f5f9;
+  border-bottom: 1px solid var(--borda-superficie);
+  background: var(--slate-100);
 }
 .editor-label {
   display: block;
@@ -156,7 +156,7 @@ textarea {
   resize: vertical;
   border: 0;
   background: transparent;
-  color: #1e293b;
+  color: var(--slate-900);
   font: 400 16px/1.85 var(--fonte-principal);
   padding: 16px 20px;
   outline-offset: -3px;
@@ -168,11 +168,11 @@ textarea:focus-visible {
 .editor-error {
   font-size: 12px;
   padding: 0 20px 16px;
-  color: #6b7281;
+  color: var(--slate-500);
   line-height: 1.6;
 }
 .editor-error {
-  color: #dc2626;
+  color: var(--erro-texto);
 }
 @media (max-width: 600px) {
   textarea {

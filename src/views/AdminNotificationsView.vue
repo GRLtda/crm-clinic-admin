@@ -1,7 +1,6 @@
 <script setup>
 import AppAlert from '@/components/global/AppAlert.vue'
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
-import { Bell as PageIcon } from 'lucide-vue-next'
 import { ref, onMounted } from 'vue'
 import { Send, CheckCircle, AlertCircle, LoaderCircle, Users, Stethoscope, Building2, Globe } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth' // using for fetching custom API data if necessary
@@ -92,7 +91,7 @@ const submitNotification = async () => {
 
 <template>
   <div class="ad-page notifications-view">
-    <AppPageHeader title="Notificações" subtitle="Envie avisos para o sino e o celular dos usuários do Agenda Doutor." :icon="PageIcon" />
+    <AppPageHeader title="Notificações" subtitle="Envie avisos para o sino e o celular dos usuários do Agenda Doutor." />
 
     <!-- Alert de Feedback -->
     <AppAlert v-if="notificationFeedback" :tone="notificationFeedback.type === 'success' ? 'success' : 'error'" :title="notificationFeedback.message" />

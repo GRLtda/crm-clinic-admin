@@ -159,13 +159,13 @@ onMounted(() => store.fetchSummary(store.currentPeriod))
       </article>
       <article v-else class="ad-card mini">
         <span class="mini-l">Clínicas / usuários</span>
-        <div class="ad-between"><span class="mini-v ad-num">{{ formatInt(data?.base.totalClinics) }} / {{ formatInt(data?.base.totalUsers) }}</span></div>
+        <div class="ad-between"><span class="mini-v ad-num">{{ formatInt(data?.base?.totalClinics) }} / {{ formatInt(data?.base?.totalUsers) }}</span></div>
       </article>
     </section>
 
     <section class="ad-grid ad-grid-2-1">
       <article class="ad-card">
-        <div class="ad-card-head"><div><h3>Novas clínicas</h3><p>Cadastros no período · {{ formatInt(data?.base.totalClinics) }} clínicas e {{ formatInt(data?.base.totalUsers) }} usuários no total</p></div></div>
+        <div class="ad-card-head"><div><h3>Novas clínicas</h3><p>Cadastros no período · {{ formatInt(data?.base?.totalClinics) }} clínicas e {{ formatInt(data?.base?.totalUsers) }} usuários no total</p></div></div>
         <div class="ad-card-body">
           <SkeletonLoader v-if="store.loading" height="240px" radius="12px" />
           <AreaChart v-else bare height="240px" :categories="clinicsChart.categories" :series="clinicsChart.series" />
@@ -176,7 +176,7 @@ onMounted(() => store.fetchSummary(store.currentPeriod))
 
     <section class="ad-grid ad-grid-1-2">
       <article class="ad-card">
-        <div class="ad-card-head"><div><h3>Status das assinaturas</h3><p>Todas as {{ formatInt(data?.base.totalClinics) }} clínicas cadastradas</p></div></div>
+        <div class="ad-card-head"><div><h3>Status das assinaturas</h3><p>Todas as {{ formatInt(data?.base?.totalClinics) }} clínicas cadastradas</p></div></div>
         <div class="ad-card-body status-body">
           <div class="ad-stack big" role="img" :aria-label="statusRows.map((r) => `${r.label} ${r.count}`).join(', ')">
             <i v-for="r in statusRows" :key="r.key" :style="{ width: r.pct + '%', background: r.color }"></i>

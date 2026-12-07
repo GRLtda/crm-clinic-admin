@@ -144,7 +144,7 @@ input[type='radio'] {
 }
 .clinic-text { display: flex; flex-direction: column; text-align: left; }
 .clinic-text strong { font-weight: 500; color: var(--gray-900); }
-.clinic-text small { font-size: 0.75rem; color: #64748b; }
+.clinic-text small { font-size: 0.75rem; color: var(--slate-500); }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nowrap { white-space: nowrap; }
 </style>

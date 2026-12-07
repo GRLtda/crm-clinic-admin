@@ -157,7 +157,7 @@ onBeforeUnmount(() => { overviewVersion++; rankingVersion++ })
         <h3 class="sub">Modelos</h3>
         <ul class="models">
           <li v-for="model in overview?.models || []" :key="model.model"><span>{{ model.model }}</span><strong>{{ formatTokens(model.tokens) }}</strong><small>{{ formatBrl(model.cost.brl) }}</small></li>
-          <li v-if="overview && !overview.models.length" class="muted">Sem chamadas no período.</li>
+          <li v-if="overview && !overview.models?.length" class="muted">Sem chamadas no período.</li>
         </ul>
         </template>
         <template v-else>

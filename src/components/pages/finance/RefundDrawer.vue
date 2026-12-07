@@ -1,16 +1,7 @@
 <template>
-  <SideDrawer size="lg" @close="close">
-    <template #header>
-      <header class="rd-header">
-        <div>
-          <h2 id="refund-title">Reembolsar cobrança</h2>
-          <p>{{ chargeDescription(charge) }} · {{ charge.clinicName }}</p>
-        </div>
-        <button type="button" class="close-btn-header" aria-label="Fechar" @click="close"><X :size="20" /></button>
-      </header>
-    </template>
+  <SideDrawer size="lg" title="Reembolsar cobrança" :subtitle="`${chargeDescription(charge)} · ${charge.clinicName}`" @close="close">
 
-    <div class="rd-body" role="form" aria-labelledby="refund-title">
+    <div class="rd-body" role="form" aria-label="Reembolso">
       <div class="law" :class="check.withinWithdrawal ? 'law-in' : 'law-out'" role="note" aria-label="Situação legal do reembolso">
         <ShieldCheck :size="20" aria-hidden="true" class="law-icon" />
         <div>
@@ -115,7 +106,7 @@
 
 <script setup>
 import { computed, reactive, ref } from 'vue'
-import { X, ShieldCheck, Loader2 } from 'lucide-vue-next'
+import { ShieldCheck, Loader2 } from 'lucide-vue-next'
 import { useToast } from 'vue-toastification'
 import SideDrawer from '@/components/global/SideDrawer.vue'
 import { useFinanceStore } from '@/stores/finance'
@@ -205,15 +196,6 @@ input[type='radio'] {
   -moz-appearance: auto !important;
   appearance: auto;
 }
-.rd-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 1.5rem 1.75rem 1.125rem;
-  border-bottom: 1px solid #e5e7eb;
-}
-.rd-header h2 { margin: 0; font-size: 1.25rem; }
-.rd-header p { margin: 4px 0 0; font-size: 0.8125rem; color: #64748b; }
 .rd-body { display: flex; flex-direction: column; gap: 1.25rem; }
 .law {
   display: flex;
@@ -234,11 +216,11 @@ input[type='radio'] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 16px;
   padding: 14px 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borda-superficie);
   border-radius: 12px;
   font-size: 0.8125rem;
 }
-.summary span { display: block; color: #64748b; }
+.summary span { display: block; color: var(--slate-500); }
 .summary strong { font-weight: 600; }
 .group { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
 .group legend { margin-bottom: 8px; font-size: 0.875rem; font-weight: 600; }
@@ -250,14 +232,14 @@ input[type='radio'] {
   gap: 10px;
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borda-superficie);
   border-radius: 10px;
   background: #fff;
   font-size: 0.875rem;
   cursor: pointer;
 }
-.option.selected { border-color: #0057ff; background: #eff6ff; }
-.option input, .check input, .confirm input { width: 18px; height: 18px; accent-color: #0057ff; flex-shrink: 0; }
+.option.selected { border-color: var(--azul-principal); background: var(--azul-50); }
+.option input, .check input, .confirm input { width: 18px; height: 18px; accent-color: var(--azul-principal); flex-shrink: 0; }
 .danger-accent { accent-color: var(--erro-texto) !important; }
 .twin {
   display: flex;
@@ -272,7 +254,7 @@ input[type='radio'] {
 }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; color: var(--gray-700); }
 .field input, .field textarea {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--borda-controle);
   border-radius: 10px;
   padding: 10px 12px;
   font: inherit;
@@ -282,11 +264,11 @@ input[type='radio'] {
 .field input { height: 44px; padding: 0 12px; }
 .field textarea { resize: vertical; font-size: 0.875rem; }
 .field textarea.is-required { border-color: #f59e0b; }
-.field [aria-invalid='true'] { border-color: #dc2626; }
+.field [aria-invalid='true'] { border-color: var(--erro-texto); }
 .note { font-size: 0.875rem; font-weight: 600; }
 .note small { font-weight: 500; font-size: 0.75rem; }
 .note .required { color: #b45309; }
-.note .optional { color: #64748b; }
+.note .optional { color: var(--slate-500); }
 .error { color: var(--erro-texto); font-size: 0.75rem; font-weight: 500; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.875rem; }
 .confirm {
@@ -294,9 +276,9 @@ input[type='radio'] {
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borda-superficie);
   border-radius: 10px;
-  background: #f8fafc;
+  background: var(--slate-50);
   font-size: 0.875rem;
 }
 .alert {
@@ -312,7 +294,7 @@ input[type='radio'] {
   justify-content: flex-end;
   gap: 10px;
   padding: 1rem 1.75rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--borda-superficie);
 }
 .btn-secondary, .btn-danger {
   display: inline-flex;
@@ -326,8 +308,8 @@ input[type='radio'] {
   font-weight: 600;
   cursor: pointer;
 }
-.btn-secondary { border: 1px solid #e5e7eb; background: #fff; color: var(--gray-700); }
-.btn-danger { border: 0; background: #dc2626; color: #fff; }
+.btn-secondary { border: 1px solid var(--borda-superficie); background: #fff; color: var(--gray-700); }
+.btn-danger { border: 0; background: var(--erro-texto); color: #fff; }
 .btn-danger:disabled { background: #fca5a5; cursor: not-allowed; }
 .spin { animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

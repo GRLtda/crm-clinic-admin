@@ -1,4 +1,5 @@
 <script setup>
+import AppAlert from "@/components/global/AppAlert.vue";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
@@ -132,13 +133,11 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <section class="admin-blog">
-    <div v-if="error" class="blog-error" role="alert">
-      <p>{{ error }}</p>
-      <AppButton @click="load"
-        ><RefreshCw :size="16" />Tentar novamente</AppButton
-      >
-    </div>
+  <section class="admin-blog" :class="{ 'ad-page': !editing }">
+    <AppAlert v-if="error" tone="error" title="Não foi possível carregar o blog.">
+      {{ error }}
+      <template #actions><button type="button" class="ad-btn sm" @click="load"><RefreshCw :size="14" /> Tentar de novo</button></template>
+    </AppAlert>
     <div
       v-if="editing && loading"
       class="blog-loading"
@@ -160,11 +159,10 @@ onBeforeUnmount(() => {
       ><AppPageHeader
         title="Blog"
         subtitle="Gerencie os artigos publicados no site do Agenda Doutor."
-        :icon="BookOpen"
         ><template #actions
           ><a
             :href="publicBlogLink()"
-            class="public-link"
+            class="ad-btn ghost"
             target="_blank"
             rel="noopener noreferrer"
             >Ver blog<ExternalLink :size="16" /></a
@@ -264,40 +262,21 @@ onBeforeUnmount(() => {
 }
 .post-cell strong {
   font-size: 14px;
-  color: #1e293b;
+  color: var(--slate-900);
+  font-weight: 600;
 }
 .post-cell small,
 .schedule-date {
   font-size: 12px;
-  color: #6b7281;
+  color: var(--slate-500);
 }
 .schedule-date {
   display: block;
   margin-top: 6px;
 }
-.public-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #0057ff;
-  font-size: 13px;
-  text-decoration: none;
-}
 .blog-loading {
   display: grid;
   gap: 24px;
-}
-.blog-error {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px;
-  border: 1px solid #fecaca;
-  border-radius: 12px;
-  color: var(--erro-texto);
-  margin-bottom: 20px;
 }
 @media (max-width: 700px) {
   .blog-filters > .form-group {

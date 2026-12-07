@@ -42,5 +42,5 @@ const info = computed(() => withdrawalInfo(props.withdrawal))
   background: currentColor;
 }
 .tone-success { background: var(--sucesso-fundo); color: var(--sucesso-texto); }
-.tone-neutral { background: #f1f5f9; color: #475569; }
+.tone-neutral { background: var(--slate-100); color: var(--slate-600); }
 </style>

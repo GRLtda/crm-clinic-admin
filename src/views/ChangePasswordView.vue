@@ -2,7 +2,8 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
-import { Lock, ShieldCheck, AlertCircle, Eye, EyeOff, Loader2 } from 'lucide-vue-next'
+import { Lock, ShieldCheck, Eye, EyeOff, Loader2, Check, Circle, ArrowLeft } from 'lucide-vue-next'
+import AppAlert from '../components/global/AppAlert.vue'
 import api from '../utils/api'
 import { useToast } from 'vue-toastification'
 
@@ -14,6 +15,13 @@ const newPassword = ref('')
 const confirmPassword = ref('')
 const showPassword = ref(false)
 const loading = ref(false)
+const error = ref('')
+const firstAccess = computed(() => !!authStore.mustChangePassword)
+const rules = computed(() => [
+  { ok: hasMinLength.value, text: 'Mínimo de 8 caracteres' },
+  { ok: hasSymbol.value, text: 'Pelo menos um símbolo (!@#…)' },
+  { ok: passwordsMatch.value, text: 'As duas senhas são iguais' },
+])
 
 const hasMinLength = computed(() => newPassword.value.length >= 8)
 const hasSymbol = computed(() => /[!@#$%^&*(),.?":{}|<>]/.test(newPassword.value))
@@ -24,6 +32,7 @@ const handleSubmit = async () => {
   if (!isFormValid.value) return
 
   loading.value = true
+  error.value = ''
   try {
     const response = await api.post('/auth/change-password', {
       newPassword: newPassword.value
@@ -31,7 +40,7 @@ const handleSubmit = async () => {
 
     const { token } = response.data
 
-    toast.success('Senha alterada com sucesso! Bem-vindo.')
+    toast.success('Senha alterada.')
     
     // Atualiza o estado no store
     authStore.updateToken(token)
@@ -41,7 +50,7 @@ const handleSubmit = async () => {
     // Redireciona para o dashboard
     router.push({ name: 'dashboard' })
   } catch (err) {
-    toast.error(err.response?.data?.message || 'Erro ao alterar senha.')
+    error.value = err.response?.data?.message || 'O servidor não respondeu. Tente de novo em instantes.'
   } finally {
     loading.value = false
   }
@@ -49,309 +58,69 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <div class="change-password-container">
-    <div class="background-decor">
-      <div class="circle circle-1"></div>
-      <div class="circle circle-2"></div>
-    </div>
-
-    <div class="auth-card">
-      <div class="card-header">
-        <div class="icon-wrapper">
-          <ShieldCheck :size="32" />
-        </div>
-        <h1>Configure sua Senha</h1>
-        <p>Por motivos de segurança, você precisa definir uma nova senha no seu primeiro acesso ao AgendaDoutor.</p>
+  <div class="cp">
+    <form class="cp-card" novalidate aria-labelledby="cp-title" @submit.prevent="handleSubmit">
+      <RouterLink v-if="!firstAccess" to="/" class="ad-btn ghost sm back"><ArrowLeft :size="16" /> Voltar ao painel</RouterLink>
+      <img v-else src="/logo_brand.svg" alt="Agenda Doutor" class="logo" />
+      <span class="ad-ico info big"><ShieldCheck :size="22" /></span>
+      <div>
+        <h1 id="cp-title">{{ firstAccess ? 'Defina sua senha' : 'Trocar senha' }}</h1>
+        <p class="lead">{{ firstAccess ? 'Por segurança, crie uma senha nova no seu primeiro acesso.' : 'A nova senha vale a partir do próximo acesso.' }}</p>
       </div>
 
-      <form @submit.prevent="handleSubmit" class="auth-form">
-        <div class="form-group">
-          <label>Nova Senha</label>
-          <div class="input-wrapper" :class="{ 'focused': !!newPassword }">
-            <Lock class="input-icon" :size="18" />
-            <input 
-              :type="showPassword ? 'text' : 'password'" 
-              v-model="newPassword"
-              placeholder="Digite sua nova senha"
-              required
-            >
-            <button type="button" @click="showPassword = !showPassword" class="toggle-password">
-              <Eye v-if="!showPassword" :size="18" />
-              <EyeOff v-else :size="18" />
-            </button>
-          </div>
-        </div>
+      <AppAlert v-if="error" tone="error" title="Não foi possível salvar a senha.">{{ error }}</AppAlert>
 
-        <div class="form-group">
-          <label>Confirmar Senha</label>
-          <div class="input-wrapper" :class="{ 'focused': !!confirmPassword }">
-            <Lock class="input-icon" :size="18" />
-            <input 
-              :type="showPassword ? 'text' : 'password'" 
-              v-model="confirmPassword"
-              placeholder="Repita a nova senha"
-              required
-            >
-          </div>
+      <div class="ad-field">
+        <label class="ad-label" for="cp-new">Nova senha</label>
+        <div class="with-icon">
+          <Lock :size="16" />
+          <input id="cp-new" v-model="newPassword" class="ad-control" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Digite a nova senha" />
+          <button type="button" class="eye" :aria-label="showPassword ? 'Ocultar senha' : 'Mostrar senha'" @click="showPassword = !showPassword">
+            <EyeOff v-if="showPassword" :size="16" /><Eye v-else :size="16" />
+          </button>
         </div>
-
-        <div class="requirements-box">
-          <div class="requirements-header">
-            <AlertCircle :size="16" />
-            <span>Requisitos de Segurança</span>
-          </div>
-          <ul class="requirements-list">
-            <li :class="{ 'met': hasMinLength }">Mínimo de 8 caracteres</li>
-            <li :class="{ 'met': hasSymbol }">Pelo menos um símbolo (!@#...)</li>
-            <li :class="{ 'met': passwordsMatch }">As senhas devem coincidir</li>
-          </ul>
+      </div>
+      <div class="ad-field">
+        <label class="ad-label" for="cp-confirm">Confirmar senha</label>
+        <div class="with-icon">
+          <Lock :size="16" />
+          <input id="cp-confirm" v-model="confirmPassword" class="ad-control" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Repita a nova senha"
+            :aria-invalid="!!confirmPassword && !passwordsMatch" />
         </div>
+      </div>
 
-        <button type="submit" class="submit-btn" :disabled="!isFormValid || loading">
-          <Loader2 v-if="loading" class="animate-spin" :size="20" />
-          <span v-else>Definir Senha e Entrar</span>
-        </button>
-      </form>
-    </div>
+      <ul class="rules" aria-live="polite">
+        <li v-for="rule in rules" :key="rule.text" :class="{ ok: rule.ok }">
+          <Check v-if="rule.ok" :size="14" /><Circle v-else :size="14" />{{ rule.text }}
+        </li>
+      </ul>
+
+      <button type="submit" class="ad-btn pri submit" :disabled="!isFormValid || loading" :aria-busy="loading">
+        <Loader2 v-if="loading" class="spin" :size="16" />
+        {{ loading ? 'Salvando…' : firstAccess ? 'Definir senha e entrar' : 'Salvar nova senha' }}
+      </button>
+    </form>
   </div>
 </template>
 
 <style scoped>
-.change-password-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #f8fafc;
-  padding: 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.background-decor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.circle {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.4;
-}
-
-.circle-1 {
-  width: 400px;
-  height: 400px;
-  background: var(--azul-principal);
-  top: -100px;
-  opacity: 0.2;
-  right: -100px;
-}
-
-.circle-2 {
-  width: 300px;
-  height: 300px;
-  background: #6366f1;
-  opacity: 0.2;
-  bottom: -50px;
-  left: -50px;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 440px;
-}
-
-.card-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.icon-wrapper {
-  width: 64px;
-  height: 64px;
-  background: #eff6ff;
-  color: var(--azul-principal);
-  border-radius: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1.5rem;
-}
-
-.card-header h1 {
-  font-size: 1.5rem;
-  color: #1e293b;
-  margin-bottom: 0.5rem;
-}
-
-.card-header p {
-  font-size: 0.875rem;
-  color: #64748b;
-  line-height: 1.5;
-}
-
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.form-group label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: #94a3b8;
-  letter-spacing: 0.05em;
-}
-
-.input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  border: 1.5px solid var(--borda-superficie);
-  border-radius: 0.75rem;
-  transition: all 0.2s ease;
-  background: #fcfcfc;
-}
-
-.input-wrapper.focused {
-  border-color: var(--azul-principal);
-  background: white;
-}
-
-.input-wrapper:focus-within {
-  border-color: var(--azul-principal);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-  background: white;
-}
-
-.input-icon {
-  position: absolute;
-  left: 1rem;
-  color: #94a3b8;
-}
-
-.input-wrapper input {
-  width: 100%;
-  padding: 0.75rem 1rem 0.75rem 2.75rem;
-  border: none;
-  background: transparent;
-  outline: none;
-  font-size: 0.9375rem;
-  color: #1e293b;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 0.75rem;
-  background: none;
-  border: none;
-  color: #94a3b8;
-  cursor: pointer;
-  padding: 0.25rem;
-}
-
-.toggle-password:hover {
-  color: #64748b;
-}
-
-.requirements-box {
-  background: #f8fafc;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--borda-superficie);
-}
-
-.requirements-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #475569;
-  margin-bottom: 0.75rem;
-}
-
-.requirements-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.requirements-list li {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.requirements-list li::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #cbd5e1;
-}
-
-.requirements-list li.met {
-  color: #10b981;
-}
-
-.requirements-list li.met::before {
-  background: #10b981;
-}
-
-.submit-btn {
-  margin-top: 1rem;
-  background: var(--azul-principal);
-  color: white;
-  padding: 0.875rem;
-  border-radius: 0.75rem;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.submit-btn:hover:not(:disabled) {
-  background: var(--azul-escuro);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-
-.submit-btn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  filter: grayscale(0.5);
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.animate-spin {
-  animation: spin 1s linear infinite;
-}
+.cp { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; background: var(--slate-50); }
+.cp-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; background: #fff; border: 1px solid var(--borda-superficie); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.logo { height: 32px; align-self: flex-start; }
+.back { align-self: flex-start; margin-left: -0.5rem; }
+.ad-ico.big { width: 44px; height: 44px; }
+h1 { margin: 0; font-size: 22px; font-weight: 650; color: var(--slate-900); letter-spacing: -0.01em; }
+.lead { margin: 0.375rem 0 0; font-size: 14px; color: var(--slate-500); }
+.with-icon { position: relative; }
+.with-icon > svg { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--slate-400); pointer-events: none; }
+.with-icon .ad-control { width: 100%; padding-left: 2.375rem; }
+.eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--slate-500); cursor: pointer; }
+.eye:hover { background: var(--slate-100); color: var(--slate-900); }
+.rules { list-style: none; margin: 0; padding: 0.875rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--borda-superficie); border-radius: var(--radius-md); background: var(--slate-50); }
+.rules li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--slate-500); }
+.rules li.ok { color: var(--sucesso-texto); font-weight: 500; }
+.submit { min-height: 46px; width: 100%; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 480px) { .cp-card { padding: 1.5rem 1.25rem; border: 0; box-shadow: none; } .cp { background: #fff; place-items: start center; } }
 </style>

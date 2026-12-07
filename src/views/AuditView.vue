@@ -1,4 +1,6 @@
 <script setup>
+import AppAlert from '@/components/global/AppAlert.vue'
+import AppEmptyState from '@/components/global/AppEmptyState.vue'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { AlertCircle, ChevronDown, Filter, RefreshCw, Search, ShieldCheck, WalletCards } from 'lucide-vue-next'
@@ -117,10 +119,10 @@ function snapshotId(snapshot, legacy) { return snapshot?.id || legacy || '' }
 </script>
 
 <template>
-  <section class="audit-page">
-    <AppPageHeader :title="title" :subtitle="subtitle" :icon="isFinancial ? WalletCards : ShieldCheck">
+  <section class="audit-page ad-page">
+    <AppPageHeader :title="title" :subtitle="subtitle">
       <template #actions>
-        <button class="refresh-button" type="button" :disabled="store.refreshing" @click="load()"><RefreshCw :size="17" :class="{ spinning: store.refreshing }" /> Atualizar</button>
+        <button class="ad-btn" type="button" :disabled="store.refreshing" @click="load()"><RefreshCw :size="16" :class="{ spinning: store.refreshing }" /> Atualizar</button>
       </template>
     </AppPageHeader>
 
@@ -135,15 +137,18 @@ function snapshotId(snapshot, legacy) { return snapshot?.id || legacy || '' }
       <label><span>Resultado</span><select v-model="filters.outcome"><option v-for="option in outcomeOptions" :key="option[0]" :value="option[0]">{{ option[1] }}</option></select></label>
       <label v-if="isFinancial"><span>Origem</span><select v-model="filters.source"><option v-for="option in sourceOptions" :key="option[0]" :value="option[0]">{{ option[1] }}</option></select></label>
       <label><span>Por página</span><select v-model.number="filters.limit"><option :value="10">10</option><option :value="20">20</option><option :value="50">50</option><option :value="100">100</option></select></label>
-      <div class="filter-actions"><button type="button" class="clear-button" @click="clearFilters">Limpar</button><button type="submit" class="apply-button"><Filter :size="16" /> Aplicar filtros</button></div>
+      <div class="filter-actions"><button type="button" class="ad-btn" @click="clearFilters">Limpar</button><button type="submit" class="ad-btn pri"><Filter :size="16" /> Aplicar filtros</button></div>
     </form>
     <div v-if="!isFinancial" class="quick-filters" aria-label="Filtros rápidos">
       <button v-for="preset in quickFilters" :key="preset.label" type="button" :class="{ active: filters.action === preset.action && filters.outcome === preset.outcome }" @click="applyQuickFilter(preset)">{{ preset.label }}</button>
     </div>
 
-    <div v-if="store.error" class="error-state" role="alert"><AlertCircle :size="22" /><div><strong>Falha ao carregar a auditoria</strong><p>{{ store.error.message }}</p><p v-if="store.error.errorId">ID do erro: <AuditId :value="store.error.errorId" /></p><p v-if="store.error.requestId">ID da requisição: <AuditId :value="store.error.requestId" /></p></div><button type="button" @click="load()">Tentar novamente</button></div>
-
-    <div v-if="store.loading" class="audit-list skeleton-list"><div v-for="n in filters.limit" :key="n" class="audit-row"><SkeletonLoader width="42px" height="42px" radius="10px" /><div class="skeleton-copy"><SkeletonLoader width="60%" height="16px" /><SkeletonLoader width="38%" height="12px" /></div></div></div>
+    <AppAlert v-if="store.error" tone="error" title="Não foi possível carregar a auditoria.">
+      {{ store.error.message }}
+      <span v-if="store.error.errorId" class="err-id">ID do erro: <AuditId :value="store.error.errorId" /></span>
+      <span v-if="store.error.requestId" class="err-id">ID da requisição: <AuditId :value="store.error.requestId" /></span>
+      <template #actions><button type="button" class="ad-btn sm" @click="load()">Tentar de novo</button></template>
+    </AppAlert>
 
     <div v-else-if="!store.error && store.items.length" class="audit-list" :class="{ refreshing: store.refreshing }">
       <article v-for="item in store.items" :key="item._id" class="audit-item">
@@ -175,22 +180,59 @@ function snapshotId(snapshot, legacy) { return snapshot?.id || legacy || '' }
         </div>
       </article>
     </div>
-    <div v-else-if="!store.error" class="empty-state"><component :is="isFinancial ? WalletCards : ShieldCheck" :size="44" /><h2>Nenhum evento encontrado</h2><p>Não há registros para os filtros informados.</p><button type="button" @click="clearFilters">Limpar filtros</button></div>
+    <div v-else-if="!store.error" class="ad-card"><AppEmptyState title="Nenhum evento encontrado" text="Não há registros para os filtros informados." :icon="isFinancial ? WalletCards : ShieldCheck"><template #actions><button type="button" class="ad-btn" @click="clearFilters">Limpar filtros</button></template></AppEmptyState></div>
 
     <AppPagination v-if="!store.loading && !store.error && store.pagination.pages > 1" :current-page="store.pagination.page" :total-pages="store.pagination.pages" :total-items="store.pagination.total" :items-on-page="store.items.length" label="eventos" @page-changed="load" />
   </section>
 </template>
 
 <style scoped>
-.quick-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: -.25rem 0 1rem; }.quick-filters button { padding: .45rem .75rem; border: 1px solid #dbe2ea; border-radius: 999px; background: white; color: #334155; cursor: pointer; font: inherit; font-size: .78rem; }.quick-filters button.active { border-color: #0057ff; background: #eff6ff; color: #0047d6; font-weight: 700; }
-.audit-page { width: 100%; color: #172033; }.refresh-button { display: flex; align-items: center; gap: .45rem; padding: .6rem .85rem; border: 1px solid #dbe2ea; border-radius: 8px; background: white; color: #334155; cursor: pointer; }.spinning { animation: spin 1s linear infinite; }@keyframes spin { to { transform: rotate(360deg); } }
-.filters-card { display: grid; grid-template-columns: repeat(5, minmax(140px, 1fr)); gap: .85rem; padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--borda-superficie); border-radius: 12px; background: white; box-shadow: var(--shadow-card); }.filters-card label { display: flex; flex-direction: column; gap: .35rem; }.filters-card label span { color: #64748b; font-size: .72rem; font-weight: 600; text-transform: uppercase; }.filters-card input,.filters-card select { box-sizing: border-box; width: 100%; height: 40px; padding: 0 .7rem; border: 1px solid #d8e0e9; border-radius: 8px; background: white; color: #334155; font: inherit; font-size: .8rem; }.filters-card input:focus,.filters-card select:focus { outline: 2px solid #bfdbfe; border-color: #0057ff; }.search-field { position: relative; grid-column: span 2; align-self: end; }.search-field svg { position: absolute; top: 11px; left: 11px; color: #94a3b8; }.search-field input { padding-left: 2.35rem; }.filter-actions { display: flex; align-self: end; justify-content: flex-end; gap: .5rem; }.filter-actions button,.error-state button,.empty-state button { height: 40px; padding: 0 .8rem; border-radius: 8px; cursor: pointer; font-weight: 600; }.clear-button { border: 1px solid #dbe2ea; background: white; color: #475569; }.apply-button { display: flex; align-items: center; gap: .4rem; border: 0; background: #0057ff; color: white; }
-.audit-list { overflow: hidden; border: 1px solid var(--borda-superficie); border-radius: 12px; background: white; transition: opacity .2s; box-shadow: var(--shadow-card);}.audit-list.refreshing { opacity: .6; pointer-events: none; }.audit-item + .audit-item { border-top: 1px solid #e8edf3; }.audit-summary { display: flex; align-items: center; gap: .9rem; width: 100%; padding: 1rem; border: 0; background: white; text-align: left; cursor: pointer; }.audit-summary:hover { background: #f8fafc; }.event-mark { display: grid; flex: 0 0 auto; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: #f1f5f9; color: #64748b; }.mark-success { color: var(--sucesso-texto); background: #f0fdf4; }.mark-failure,.mark-denied { color: var(--erro-texto); background: #fef2f2; }.mark-pending { color: var(--atencao-texto); background: #fefce8; }.event-main { min-width: 0; flex: 1; }.event-title { display: flex; align-items: center; gap: .65rem; }.event-title strong { overflow: hidden; color: #1e293b; font-size: .9rem; text-overflow: ellipsis; white-space: nowrap; }.event-meta { display: flex; gap: .55rem; margin-top: .35rem; color: #64748b; font-size: .75rem; }.event-meta span + span::before { content: '•'; margin-right: .55rem; color: #cbd5e1; }.amount { color: #0f172a; font-weight: 700; white-space: nowrap; }.chevron { color: #94a3b8; transition: transform .2s; }.chevron.open { transform: rotate(180deg); }
-.audit-details { padding: .25rem 1rem 1rem 4.8rem; background: #fbfdff; }.detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem 1.25rem; padding: 1rem; border: 1px solid #e8edf3; border-radius: 9px; background: white; }.detail-grid > div { display: flex; min-width: 0; flex-direction: column; gap: .3rem; }.detail-grid span,.detail-section > span,.changes > span { color: #64748b; font-size: .68rem; font-weight: 700; text-transform: uppercase; }.detail-grid strong { overflow-wrap: anywhere; font-size: .78rem; }.detail-grid small { color: #64748b; font-size: .7rem; }.wide { grid-column: span 2; }.detail-section,.changes { margin-top: .75rem; padding: .9rem 1rem; border: 1px solid #e8edf3; border-radius: 9px; background: white; }.detail-section p { margin: .35rem 0 0; font-size: .82rem; }.change-row { display: grid; grid-template-columns: 1fr 2fr auto 2fr; align-items: center; gap: .6rem; margin-top: .55rem; font-size: .76rem; }.change-row code { padding: .4rem; overflow-wrap: anywhere; border-radius: 5px; background: #f1f5f9; }
-.error-state { display: flex; align-items: flex-start; gap: .8rem; padding: 1rem; border: 1px solid #fecaca; border-radius: 10px; background: #fff7f7; color: var(--erro-texto); }.error-state p { margin: .25rem 0 0; font-size: .8rem; }.error-state button { margin-left: auto; border: 1px solid #fecaca; background: white; color: var(--erro-texto); }.empty-state { padding: 4rem 1rem; border: 1px solid var(--borda-superficie); border-radius: 12px; background: white; color: #64748b; text-align: center; box-shadow: var(--shadow-card);}.empty-state h2 { margin: .8rem 0 .3rem; color: #1e293b; font-size: 1.15rem; }.empty-state p { margin: 0 0 1rem; font-size: .85rem; }.empty-state button { border: 1px solid #dbe2ea; background: white; color: #334155; }.skeleton-list .audit-row { display: flex; align-items: center; gap: 1rem; padding: 1rem; }.skeleton-copy { display: flex; flex: 1; flex-direction: column; gap: .55rem; }
-@media (max-width: 1100px) { .filters-card { grid-template-columns: repeat(3, 1fr); }.detail-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 700px) { .filters-card { grid-template-columns: 1fr; }.search-field { grid-column: span 1; }.filter-actions { justify-content: stretch; }.filter-actions button { flex: 1; }.audit-summary { align-items: flex-start; }.event-title,.event-meta { align-items: flex-start; flex-direction: column; }.event-meta span + span::before { display: none; }.amount { display: none; }.audit-details { padding: .25rem .7rem .8rem; }.detail-grid { grid-template-columns: 1fr; }.wide { grid-column: span 1; }.change-row { grid-template-columns: 1fr; }.change-row > span { display: none; } }
-.audit-list { border-radius: 14px; box-shadow: 0 2px 12px #0f172a08; }
+.audit-page { color: var(--slate-900); }
+.spinning { animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+.quick-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: -.5rem; }
+.quick-filters button { height: 32px; padding: 0 .75rem; border: 1px solid var(--borda-controle); border-radius: var(--radius-pill); background: #fff; color: var(--slate-600); cursor: pointer; font: 500 .8125rem var(--fonte-principal); }
+.quick-filters button:hover { border-color: var(--borda-hover); color: var(--slate-900); }
+.quick-filters button.active { border-color: var(--azul-300); background: var(--azul-50); color: var(--azul-principal); font-weight: 600; }
+.filters-card { display: grid; grid-template-columns: repeat(5, minmax(140px, 1fr)); gap: .875rem; padding: 1.25rem; border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); background: #fff; box-shadow: var(--shadow-card); }
+.filters-card label { display: flex; flex-direction: column; gap: .375rem; }
+.filters-card label span { color: var(--slate-700); font-size: .8125rem; font-weight: 600; }
+.filters-card input, .filters-card select { box-sizing: border-box; width: 100%; height: 42px; padding: 0 .75rem; border: 1px solid var(--borda-controle); border-radius: var(--radius-md); background: #fff; color: var(--slate-900); font: inherit; font-size: .875rem; outline: none; }
+.filters-card input:hover, .filters-card select:hover { border-color: var(--borda-hover); }
+.filters-card input:focus, .filters-card select:focus { border-color: var(--borda-foco); box-shadow: var(--shadow-foco); }
+.search-field { position: relative; grid-column: span 2; align-self: end; }
+.search-field svg { position: absolute; top: 12px; left: 12px; color: var(--slate-400); }
+.search-field input { padding-left: 2.375rem; }
+.filter-actions { display: flex; align-self: end; justify-content: flex-end; gap: .5rem; }
+.err-id { display: block; margin-top: .25rem; font-size: .8125rem; }
+.audit-list { overflow: hidden; border: 1px solid var(--borda-superficie); border-radius: var(--radius-lg); background: #fff; transition: opacity .2s; box-shadow: var(--shadow-card); }
+.audit-list.refreshing { opacity: .6; pointer-events: none; }
+.audit-item + .audit-item { border-top: 1px solid var(--borda-separacao); }
+.audit-summary { display: flex; align-items: center; width: 100%; border: 0; background: #fff; text-align: left; cursor: pointer; font: inherit; }
+.audit-summary:hover { background: var(--slate-50); }
+.event-mark { display: grid; flex: 0 0 auto; place-items: center; background: var(--slate-100); color: var(--slate-600); }
+.mark-success { color: var(--sucesso-texto); background: #ecfdf5; }
+.mark-failure, .mark-denied { color: var(--erro-texto); background: #fef2f2; }
+.mark-pending { color: var(--atencao-texto); background: #fffbeb; }
+.event-main { min-width: 0; flex: 1; }
+.event-title { display: flex; align-items: center; gap: .625rem; }
+.event-title strong { overflow: hidden; color: var(--slate-900); text-overflow: ellipsis; white-space: nowrap; }
+.event-meta { display: flex; color: var(--slate-500); }
+.event-meta span + span::before { content: '•'; color: #cbd5e1; }
+.amount { color: var(--slate-900); font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chevron { color: var(--slate-400); transition: transform .2s; }
+.chevron.open { transform: rotate(180deg); }
+.detail-grid { display: grid; border: 1px solid var(--borda-superficie); border-radius: var(--radius-md); background: #fff; }
+.detail-grid > div { display: flex; min-width: 0; flex-direction: column; }
+.detail-grid small { color: var(--slate-500); font-size: .72rem; }
+.wide { grid-column: span 2; }
+.detail-section, .changes { margin-top: .75rem; padding: .875rem 1rem; border: 1px solid var(--borda-superficie); border-radius: var(--radius-md); background: #fff; }
+.detail-section p { margin: .35rem 0 0; font-size: .85rem; }
+.change-row { display: grid; grid-template-columns: 1fr 2fr auto 2fr; align-items: center; gap: .6rem; margin-top: .55rem; font-size: .78rem; }
+.change-row code { padding: .4rem; overflow-wrap: anywhere; border-radius: var(--radius-xs); background: var(--slate-100); font-family: var(--fonte-mono); }
+.skeleton-list .audit-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; }
+.skeleton-copy { display: flex; flex: 1; flex-direction: column; gap: .55rem; }
+@media (max-width: 1100px) { .filters-card { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) { .filters-card { grid-template-columns: 1fr; } .search-field { grid-column: span 1; } .filter-actions { justify-content: stretch; } .filter-actions button { flex: 1; } .audit-summary { align-items: flex-start; } .event-title, .event-meta { align-items: flex-start; flex-direction: column; } .event-meta span + span::before { display: none; } .amount { display: none; } .change-row { grid-template-columns: 1fr; } .change-row > span { display: none; } }
 .audit-item { border-left: 3px solid transparent; }
 .audit-item:has(.mark-failure),.audit-item:has(.mark-denied) { border-left-color: #ef4444; }
 .audit-item:has(.mark-success) { border-left-color: var(--sucesso-forte); }
@@ -198,17 +240,17 @@ function snapshotId(snapshot, legacy) { return snapshot?.id || legacy || '' }
 .audit-summary[aria-expanded="true"] { background: #f8fafc; }
 .event-mark { width: 40px; height: 40px; border-radius: 11px; }
 .event-title strong { font-size: .94rem; font-weight: 600; letter-spacing: -.01em; }
-.event-context { margin-top: .3rem; color: #475569; font-size: .8rem; }
+.event-context { margin-top: .3rem; color: var(--slate-600); font-size: .8rem; }
 .event-meta { align-items: center; flex-wrap: wrap; gap: .35rem .7rem; margin-top: .45rem; font-size: .77rem; }
-.event-meta .event-person { color: #334155; font-weight: 600; }
+.event-meta .event-person { color: var(--slate-700); font-weight: 600; }
 .event-meta span + span::before { margin-right: .7rem; }
 .audit-details { padding: 0 1.25rem 1.1rem 5.2rem; background: #f8fafc; }
-.detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; padding: 1.15rem 1.25rem; border-color: var(--borda-superficie); box-shadow: 0 1px 3px #0f172a08; }
+.detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; padding: 1.15rem 1.25rem; border-color: var(--borda-superficie);  }
 .detail-grid > div { gap: .4rem; }
-.detail-grid span,.detail-section > span,.changes > span { color: #64748b; font-size: .68rem; letter-spacing: .04em; }
-.detail-grid strong { color: #1e293b; font-size: .8rem; font-weight: 600; text-transform: none; }
-.detail-grid .technical-value { color: #64748b; font-size: .75rem; font-weight: 400; line-height: 1.5; }
-.detail-section,.changes { border-color: var(--borda-superficie); box-shadow: 0 1px 3px #0f172a08; }
+.detail-grid span,.detail-section > span,.changes > span { color: var(--slate-500); font-size: .68rem; letter-spacing: .04em; }
+.detail-grid strong { color: var(--slate-900); font-size: .8rem; font-weight: 600; text-transform: none; }
+.detail-grid .technical-value { color: var(--slate-500); font-size: .75rem; font-weight: 400; line-height: 1.5; }
+.detail-section,.changes { border-color: var(--borda-superficie);  }
 @media (max-width: 1100px) { .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .audit-summary { padding: .9rem; }.audit-details { padding: 0 .75rem .85rem; }.detail-grid { grid-template-columns: 1fr; }.event-title strong { white-space: normal; }.event-meta { align-items: flex-start; }.wide { grid-column: auto; } }
 </style>

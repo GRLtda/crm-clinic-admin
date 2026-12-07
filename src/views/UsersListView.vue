@@ -1,6 +1,6 @@
 <template>
   <div class="ad-page users-list-view">
-    <AppPageHeader title="Usuários" subtitle="Consulte as contas cadastradas na plataforma, suas funções e clínicas." :icon="PageIcon" />
+    <AppPageHeader title="Usuários" subtitle="Consulte as contas cadastradas na plataforma, suas funções e clínicas." />
 
     <AppDataTable
       :columns="columns"
@@ -82,7 +82,6 @@
 
 <script setup>
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
-import { Users as PageIcon } from 'lucide-vue-next'
 import { onMounted, ref, watch } from 'vue'
 import { useUsersStore } from '../stores/users.js'
 import { UserX, Filter, ArrowUpRight, Megaphone } from 'lucide-vue-next'

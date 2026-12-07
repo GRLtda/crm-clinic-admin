@@ -109,9 +109,9 @@ watch(search, (value) => {
   font-size: 0.8125rem;
   font-weight: 500;
 }
-.truncated-note { font-size: 0.8125rem; color: #64748b; }
+.truncated-note { font-size: 0.8125rem; color: var(--slate-500); }
 .nowrap { white-space: nowrap; }
-.muted { color: #64748b; }
+.muted { color: var(--slate-500); }
 .link-btn {
   padding: 0;
   border: 0;
@@ -122,9 +122,9 @@ watch(search, (value) => {
   text-align: left;
   cursor: pointer;
 }
-.link-btn:hover { color: #0047d6; text-decoration: underline; }
+.link-btn:hover { color: var(--azul-hover); text-decoration: underline; }
 .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-.stack small { font-size: 0.75rem; color: #64748b; }
+.stack small { font-size: 0.75rem; color: var(--slate-500); }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stack .refunded { color: #5b21b6; white-space: nowrap; }
 .chip {
@@ -140,7 +140,7 @@ watch(search, (value) => {
 .chip-refund { background: var(--roxo-fundo); color: #5b21b6; }
 .chip-danger { background: #fee2e2; color: var(--erro-texto); }
 .chip-warning { background: #fef3c7; color: var(--atencao-texto); }
-.chip-neutral { background: #f1f5f9; color: #475569; }
+.chip-neutral { background: var(--slate-100); color: var(--slate-600); }
 .actions { display: inline-flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
 .btn-outline,
 .btn-refund {
@@ -153,8 +153,8 @@ watch(search, (value) => {
   text-decoration: none;
   cursor: pointer;
 }
-.btn-outline { border: 1px solid #e5e7eb; color: var(--gray-700); background: #fff; font-weight: 500; }
-.btn-outline:hover { background: #f8fafc; }
+.btn-outline { border: 1px solid var(--borda-superficie); color: var(--gray-700); background: #fff; font-weight: 500; }
+.btn-outline:hover { background: var(--slate-50); }
 .btn-refund { border: 0; background: #fef2f2; color: var(--erro-texto); font-weight: 600; font-family: inherit; }
 .btn-refund:hover { background: #fee2e2; }
 </style>

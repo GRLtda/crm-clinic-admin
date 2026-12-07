@@ -213,7 +213,7 @@ textarea.ad-control { padding: 0.625rem 0.75rem; min-height: 96px; resize: verti
 .ad-control:disabled { background: var(--cinza-claro); color: #6b7280; }
 .ad-field-error { display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 500; color: var(--erro-texto); margin: 0; }
 
-.ad-page > .page-heading { margin-bottom: 0; }
+.ad-page > .page-heading.page-heading { margin-bottom: 0; }
 
 /* Botões para HTML simples (mesmo visual do AppButton) */
 .ad-btn {

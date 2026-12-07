@@ -1,6 +1,6 @@
 <template>
     <div class="ad-page invitations-list-view">
-      <AppPageHeader title="Convites" subtitle="Convide novos usuários e acompanhe os convites pendentes." :icon="PageIcon">
+      <AppPageHeader title="Convites" subtitle="Convide novos usuários e acompanhe os convites pendentes.">
         <template #actions>
           <button class="ad-btn pri" @click="isInviteModalOpen = true">
             <UserPlus :size="16" />
@@ -67,7 +67,6 @@
   
   <script setup>
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
-import { MailPlus as PageIcon } from 'lucide-vue-next'
   import { onMounted, ref, watch } from 'vue'
   import { useRoute } from 'vue-router'
   import { useInvitationsStore } from '../stores/invitations.js'

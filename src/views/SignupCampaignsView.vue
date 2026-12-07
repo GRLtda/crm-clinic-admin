@@ -1,6 +1,6 @@
 <template>
   <div class="ad-page campaigns-view">
-    <AppPageHeader title="Campanhas de cadastro" subtitle="Links de eventos com dias grátis. Acompanhe acessos, cadastros e assinaturas." :icon="PageIcon">
+    <AppPageHeader title="Campanhas de cadastro" subtitle="Links de eventos com dias grátis. Acompanhe acessos, cadastros e assinaturas.">
       <template #actions>
         <button v-if="canWrite" class="ad-btn pri" type="button" @click="openCreate">
           <Plus :size="18" aria-hidden="true" /> Nova campanha
@@ -68,7 +68,6 @@
 
 <script setup>
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
-import { Megaphone as PageIcon } from 'lucide-vue-next'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
