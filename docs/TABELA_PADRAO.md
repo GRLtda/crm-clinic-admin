@@ -4,7 +4,13 @@ O cabeçalho da página acima da tabela segue o [cabeçalho padrão](PADRAO_CABE
 
 **Regra obrigatória:** todas as páginas do admin que listam dados em linhas **devem** usar `src/components/global/AppDataTable.vue`. Não crie `<table>` próprias nem CSS de tabela por página. Se faltar algo, estenda o componente.
 
-O visual é o da tabela de **Pacientes** do `crm-clinica` (`PatientsListView.vue` com `AppTableList`): um único contêiner branco de borda arredondada, com a barra de filtros no topo, cabeçalho cinza fixo (`#f5f6f8`), linhas separadas por divisórias, hover azul claro (`#f0f4fc`) e paginação no rodapé do próprio contêiner.
+O visual segue o [style guide](STYLE_GUIDE.md): contêiner branco com borda `--borda-superficie` e raio de 16px, barra de filtros no topo, cabeçalho de 42px em maiúsculas sobre `#f9fafb`, linhas de 60px separadas por divisórias e paginação numerada no rodapé. Em telas de até 720px cada linha vira um cartão com rótulo e valor.
+
+## Estados
+
+- `loading`: linhas em skeleton.
+- vazio: `empty-title`, `empty-text`, `empty-icon` e o slot `empty-actions` (ex.: "Limpar filtros").
+- `error` (texto) + `error-title`: troca o vazio por um estado de erro com o botão **Tentar de novo**, que emite `retry`.
 
 ## Condição obrigatória: altura fixa, sem rolagem na página
 

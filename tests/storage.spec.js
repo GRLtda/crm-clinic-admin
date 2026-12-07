@@ -1,11 +1,13 @@
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
+import { createPinia, setActivePinia } from "pinia";
 import StoragePanel from "@/components/pages/storage/StoragePanel.vue";
 import AppSelect from "@/components/global/AppSelect.vue";
 import AppButton from "@/components/global/AppButton.vue";
 import { formatGB, formatSize, storageError } from "@/utils/storage";
 const mocks = vi.hoisted(() => ({ get: vi.fn() }));
 vi.mock("@/utils/api", () => ({ default: { get: mocks.get } }));
+beforeEach(() => setActivePinia(createPinia()));
 const GiB = 1024 ** 3;
 const totals = {
   totalBytes: 3 * GiB,
@@ -132,7 +134,7 @@ it("atualização falha preserva totais anteriores", async () => {
   expect(wrapper.text()).toContain("3,00 GB");
   expect(wrapper.find("[role=alert]").exists()).toBe(true);
 });
-it("vazio bem-sucedido tem ilustração SVG e texto contextual", async () => {
+it("vazio bem-sucedido tem ícone e texto contextual", async () => {
   mocks.get.mockResolvedValue({
     data: {
       summary: totals,
@@ -146,7 +148,7 @@ it("vazio bem-sucedido tem ilustração SVG e texto contextual", async () => {
   const wrapper = open();
   await flushPromises();
   expect(wrapper.text()).toContain("Nenhuma clínica encontrada");
-  expect(wrapper.find(".storage-art svg").exists()).toBe(true);
+  expect(wrapper.find(".state-cell .disc svg").exists()).toBe(true);
 });
 it("carregar mais envia cursor e acrescenta arquivos", async () => {
   mocks.get.mockImplementation(async (url) => ({

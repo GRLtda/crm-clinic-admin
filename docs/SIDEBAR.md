@@ -1,36 +1,43 @@
-# Sidebar do admin
+# Navegação do admin (sidebar, topbar e barra inferior)
 
-`src/components/layout/Sidebar.vue`, no mesmo padrão da sidebar oficial do `crm-clinica`: itens com **▾** agrupam páginas parecidas e **expandem ao clicar**; item sem ▾ vai direto para a página.
+Uma fonte só: `src/config/navigation.js` (`NAV_SECTIONS`). Dela saem a sidebar do desktop, a barra inferior do celular e o menu "Mais". Visual e medidas em [STYLE_GUIDE.md](STYLE_GUIDE.md).
+
+## Peças
+
+| Peça | Arquivo | Quando aparece |
+| --- | --- | --- |
+| Sidebar (256px, seções com título) | `components/layout/Sidebar.vue` | ≥ 1024px |
+| Topbar (breadcrumb, busca de clínica, menu do usuário) | `components/layout/AdminTopbar.vue` | sempre (compacta no celular) |
+| Barra inferior (4 destinos + "Mais") | `components/layout/MobileBottomNav.vue` | < 1024px |
+
+- A busca da topbar leva a `/clinics?search=termo`; a lista de clínicas lê esse parâmetro.
+- O menu do usuário tem "Trocar senha" (`/change-password`) e "Sair".
+- "Mais" abre uma folha com todas as seções e o botão Sair.
 
 ## Regras
 
-- **Categoria nova (título em cinza) só para algo muito importante e diferente** do resto. Hoje existem apenas: sem título (Dashboard), **Gestão**, **Lia** (produto de IA próprio) e **Super admin** (poderes exclusivos do super admin, que não fazem parte da operação do sistema; só aparece para ele). Não crie categoria para agrupar páginas comuns: crie um item expansível.
-- Páginas relacionadas viram **filhos** de um item expansível (`children`). Um item com uma única página fica simples, sem ▾.
-- O grupo da página atual abre sozinho ao entrar na rota (por exemplo, `/clinics/123` abre Clínicas) e mais de um grupo pode ficar aberto.
-- Permissão: itens e filhos são filtrados por papel dentro do `computed` do menu; um grupo sem filhos visíveis não aparece.
-- Com a sidebar recolhida não há submenu: clicar no grupo abre a primeira página dele.
-- O grupo é um `<button>` com `aria-expanded` e `aria-controls`; o submenu fecha/abre com animação de altura.
+- Seções atuais: sem título (Dashboard), **Gestão**, **Pessoas**, **Comunicação**, **Lia** e **Auditoria**. Só crie seção nova para um grupo grande e diferente do resto.
+- Permissão por link com `roles` (`ADMIN` = super admin + admin; `SUPER` = só super admin). Seção sem link visível some.
+- Link ativo: exato para `/` e para links com `exact: true` (ex.: `/lia`); por prefixo nos demais (`/clinics/123` ativa Clínicas).
+- As abas da barra inferior saem de `bottomTabsFor(role)`: Início, Clínicas, Financeiro (super admin) ou Assinaturas, Lia (admin) ou Usuários, Mais.
 
 ## Estrutura atual
 
-| Onde | Item | Páginas |
-| --- | --- | --- |
-| sem título | Dashboard | `/` |
-| Gestão | Clínicas ▾ | Todas as clínicas (`/clinics`), Assinaturas (`/subscriptions`), Armazenamento (`/storage`, admin) |
-| Gestão | Usuários ▾ | Usuários (`/users`), Convites (`/invitations`) |
-| Gestão | Central Financeira | `/finance` (super admin) |
-| Gestão | Campanhas | `/campaigns` |
-| Gestão | Comunicação ▾ | Notificações (`/notifications`), WhatsApp (`/whatsapp`), Avaliações (`/surveys`) |
-| Gestão | Auditoria ▾ | Sistema (`/audit/system`, admin), Financeira (`/audit/financial`, super admin) |
-| Lia | Uso e tokens, Erros e qualidade, Feedbacks | `/lia`, `/lia/quality`, `/lia/feedback` (admin) |
-| Super admin | Equipe Admin | `/team` (somente super admin) |
+| Seção | Links |
+| --- | --- |
+| — | Dashboard `/` |
+| Gestão | Clínicas, Assinaturas, Central Financeira (super), Planos (admin), Campanhas, Armazenamento (admin), Blog (admin) |
+| Pessoas | Usuários, Convites, Equipe admin (super) |
+| Comunicação | Notificações, WhatsApp, Avaliações |
+| Lia | Uso e tokens, Erros e qualidade, Feedbacks (admin) |
+| Auditoria | Sistema (admin), Financeira (super) |
 
 ## Como adicionar uma página
 
-1. Crie a rota em `src/router/index.js` com `meta.roles` se houver restrição.
-2. Em `sidebarSections`, adicione o item como filho do grupo mais próximo (ou como item simples se for único e importante).
-3. Atualize esta tabela e o [cabeçalho da página](PADRAO_CABECALHO_PAGINA.md) se houver ícone novo.
+1. Crie a rota em `src/router/index.js` (com `meta.roles` se houver restrição).
+2. Adicione o link em `NAV_SECTIONS` com ícone do `lucide-vue-next` e `roles` se preciso.
+3. Atualize esta tabela.
 
 ## Verificação
 
-`npm run build` e conferir no navegador: o grupo da rota atual abre sozinho, clicar em outro grupo expande com a seta girando, e o indicador azul acompanha o item ativo.
+`npm run build` e conferir em 1440px (link ativo azul, breadcrumb correto) e em 390px (barra inferior, "Mais" abre a folha, conteúdo não fica atrás da barra).

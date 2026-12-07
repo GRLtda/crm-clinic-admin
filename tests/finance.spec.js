@@ -97,7 +97,7 @@ describe("validateRefund", () => {
 describe("RefundDrawer", () => {
   const wrappers = [];
   const open = (props = {}) => {
-    const wrapper = mount(RefundDrawer, { props: { charge: charge(), ...props } });
+    const wrapper = mount(RefundDrawer, { props: { charge: charge(), ...props }, global: { stubs: { teleport: true } } });
     wrappers.push(wrapper);
     return wrapper;
   };

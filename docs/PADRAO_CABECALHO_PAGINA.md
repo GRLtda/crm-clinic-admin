@@ -1,51 +1,29 @@
-# Cabeçalho padrão de página do admin (`AppPageHeader`)
+# Cabeçalho padrão de página (`AppPageHeader`)
 
-**Regra obrigatória:** toda página do admin começa com `src/components/global/AppPageHeader.vue`, com **ícone, título e subtítulo**. O padrão é o da **Auditoria do sistema** (`/audit/system`): ícone de 46×46px em quadrado arredondado azul claro (`#eff6ff`, ícone `#2563eb`, tamanho 24), título `h1` de 1.75rem e subtítulo cinza (`#64748b`, 0.9rem). Não crie `<h1>`/`<h2 class="page-title">` próprios.
-
-## Uso
+**Regra:** toda página do painel começa com `src/components/global/AppPageHeader.vue` dentro de `.ad-page`. Título `h1` de 26px (peso 650; 22px no celular) e subtítulo de 14px em `--slate-500`. O breadcrumb da topbar já mostra a seção, então o cabeçalho **não tem ícone**. Não crie `<h1>` próprios. Ver [STYLE_GUIDE.md](STYLE_GUIDE.md).
 
 ```vue
-<AppPageHeader title="Clínicas" subtitle="Acompanhe as clínicas, seus planos e o status da assinatura." :icon="Building2">
-  <template #actions>
-    <button class="btn-primary">Ação da página</button>
-  </template>
-</AppPageHeader>
+<div class="ad-page">
+  <AppPageHeader title="Clínicas" subtitle="Acompanhe as clínicas, seus planos e o status da assinatura.">
+    <template #actions>
+      <AppSegmented v-model="period" :options="PERIODS" label="Período" />
+      <button class="ad-btn pri"><Plus :size="16" /> Convidar clínica</button>
+    </template>
+  </AppPageHeader>
+  …
+</div>
 ```
 
 | Prop / slot | Descrição |
 | --- | --- |
-| `title` | Obrigatório. Nome da página (igual ao item do menu). |
-| `subtitle` | Uma frase curta dizendo o que a página mostra. |
-| `icon` | Obrigatório. Componente do `lucide-vue-next`. |
-| slot `actions` | Botões/filtros da página, alinhados à direita (abaixo do título no celular). |
+| `title` | Obrigatório. Igual ao nome do item no menu. |
+| `subtitle` | Uma frase curta sobre o que a página mostra. |
+| slot `actions` | Filtros de período e ações da página, à direita (abaixo do título no celular). |
 
-## Ícones e textos atuais
-
-| Página | Ícone |
-| --- | --- |
-| Resumo Geral (`/`, ver [Dashboard](DASHBOARD.md)) | `LayoutDashboard` |
-| Usuários (`/users`) | `Users` |
-| Convites (`/invitations`) | `MailPlus` |
-| Clínicas (`/clinics`) | `Building2` |
-| Campanhas (`/campaigns`) | `Megaphone` |
-| Armazenamento (`/storage`) | `HardDrive` |
-| Assinaturas (`/subscriptions`) | `CreditCard` |
-| Central Financeira (`/finance`) | `Landmark` |
-| Planos (`/plans`) | `Layers` |
-| Equipe Admin (`/team`) | `ShieldCheck` |
-| Notificações (`/notifications`) | `Bell` |
-| WhatsApp (`/whatsapp`) | `MessageCircle` |
-| Avaliações (`/surveys`) | `Star` |
-| Lia: uso e tokens (`/lia`) | `Sparkles` |
-| Lia: erros e qualidade (`/lia/quality`) | `ShieldAlert` |
-| Auditoria do sistema / financeira | `ShieldCheck` / `WalletCards` |
+A prop `icon` continua aceita por compatibilidade, mas não é exibida.
 
 ## Exceções
 
-- Páginas de detalhe (`/clinics/:id`, `/campaigns/:id`) têm cabeçalho próprio com botão de voltar e a identidade do registro.
+- Detalhes (`/clinics/:id`, `/campaigns/:id`) usam um cartão de cabeçalho com avatar, nome, badges e meta.
 - Login e troca de senha ficam fora do layout do painel.
-- A aba de armazenamento dentro do detalhe da clínica (`StoragePanel` com `clinicId`) mantém o título de seção, não o de página.
-
-## Verificação
-
-`npm run build` em `crm-clinica-admin` e conferir que cada rota acima mostra ícone, título e subtítulo no mesmo tamanho e posição da Auditoria do sistema, inclusive no celular.
+- `StoragePanel` dentro do detalhe da clínica usa título de seção, não de página.

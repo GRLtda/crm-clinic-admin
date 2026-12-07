@@ -268,11 +268,11 @@ const catShare = (item) => {
         <KPICard title="Total ocupado" :value="formatSize(summary.totalBytes)" :icon="Database">
           <span class="ad-hint">{{ summary.files }} arquivos inventariados</span>
         </KPICard>
-        <KPICard title="Consome cota" :value="formatSize(summary.billableBytes)" :icon="Gauge">
+        <KPICard title="Arquivos que consomem cota" :value="formatSize(summary.billableBytes)" :icon="Gauge">
           <div class="ad-stack thin" role="img" :aria-label="`${billableShare}% do total consome cota`"><i :style="{ width: billableShare + '%', background: 'var(--serie-1)' }" /><i :style="{ width: (100 - billableShare) + '%', background: '#cbd5e1' }" /></div>
           <span class="ad-hint">{{ billableShare }}% do total · imagens, documentos e outros</span>
         </KPICard>
-        <KPICard title="Isento de cota" :value="formatSize(summary.exemptBytes)" :icon="BadgeCheck" tone="success">
+        <KPICard title="Arquivos isentos de cota" :value="formatSize(summary.exemptBytes)" :icon="BadgeCheck" tone="success">
           <span class="ad-hint">Assinaturas, identidade visual e fotos de perfil</span>
         </KPICard>
       </div>
