@@ -15,8 +15,8 @@
     </div>
 
     <template #footer>
-      <button type="button" class="btn-secondary" :disabled="deleting" @click="emit('close')">Cancelar</button>
-      <button type="button" class="btn-danger" :disabled="deleting" @click="confirm">
+      <button type="button" class="ad-btn" :disabled="deleting" @click="emit('close')">Cancelar</button>
+      <button type="button" class="ad-btn danger" :disabled="deleting" @click="confirm">
         {{ deleting ? 'Excluindo...' : 'Excluir campanha' }}
       </button>
     </template>

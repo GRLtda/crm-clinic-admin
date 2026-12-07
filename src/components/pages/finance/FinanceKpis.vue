@@ -1,7 +1,7 @@
 <template>
   <section class="finance-kpis" aria-label="Indicadores financeiros">
     <template v-if="loading && !summary">
-      <SkeletonLoader v-for="n in 4" :key="n" height="132px" radius="1rem" />
+      <SkeletonLoader v-for="n in 4" :key="n" height="132px" radius="14px" />
     </template>
     <template v-else-if="summary">
       <KPICard
@@ -78,7 +78,10 @@ const overdueText = computed(() => {
 <style scoped>
 .finance-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1100px) { .finance-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .finance-kpis { gap: 0.75rem; }
   gap: 1rem;
 }
 </style>

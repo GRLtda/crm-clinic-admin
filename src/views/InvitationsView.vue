@@ -2,7 +2,7 @@
     <div class="invitations-list-view">
       <AppPageHeader title="Convites de Registro" subtitle="Convide novos usuários e acompanhe os convites pendentes." :icon="PageIcon">
         <template #actions>
-          <button class="btn-primary-invite" @click="isInviteModalOpen = true">
+          <button class="ad-btn pri" @click="isInviteModalOpen = true">
             <UserPlus :size="18" />
             Convidar Usuário
           </button>

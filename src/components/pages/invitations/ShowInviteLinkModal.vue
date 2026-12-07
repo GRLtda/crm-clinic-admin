@@ -1,152 +1,61 @@
 <template>
-    <AppModal :show="show" @close="$emit('close')" width="550px">
-      <template #title>Link de Registro Gerado!</template>
-      
-      <div v-if="invitation">
-        <p class="modal-subtitle">
-          Envie o link abaixo para <strong>{{ invitation.email }}</strong>.
-          <br>
-          Este link é de uso único e expira em <strong>{{ formatRelativeDate(invitation.expiresAt) }}</strong>.
-        </p>
-  
-        <label class="form-label">Link de Registro</label>
-        <div class="link-wrapper">
-          <input
-            type="text"
-            :value="registrationLink"
-            readonly
-            class="link-input"
-            @focus="$event.target.select()"
-          />
-          <button class="copy-button" @click="copy(registrationLink)" title="Copiar link">
-            <Check :size="18" v-if="copied" />
-            <Copy :size="18" v-else />
-          </button>
+  <AppModal :show="show" width="560px" :icon="CircleCheck" tone="success" title="Link de registro gerado" :subtitle="invitation ? `Envie para ${invitation.name || invitation.email}. O link é de uso único e vale por ${formatRelativeDate(invitation.expiresAt)}.` : ''" @close="$emit('close')">
+    <template v-if="invitation">
+      <div class="ad-field">
+        <label for="invite-link" class="ad-label">Link de registro</label>
+        <div class="link-box">
+          <Link2 :size="16" class="ad-muted" />
+          <input id="invite-link" :value="registrationLink" readonly class="ad-mono" @focus="$event.target.select()" />
+          <AppButton size="sm" variant="primary" @click="copy(registrationLink)"><Check v-if="copied" :size="14" /><Copy v-else :size="14" />{{ copied ? 'Copiado' : 'Copiar' }}</AppButton>
         </div>
+        <span v-if="copied" class="ok-hint"><Check :size="14" />Link copiado para a área de transferência.</span>
       </div>
-  
-      <div class="modal-footer">
-        <button type="button" class="btn-primary" @click="$emit('close')">
-          Concluir
-        </button>
-      </div>
-    </AppModal>
-  </template>
-  
-  <script setup>
-  import { computed } from 'vue'
-  import { useClipboard } from '../../../composables/useClipboard.js'
-  import { Copy, Check } from 'lucide-vue-next'
-  import AppModal from '../../global/AppModal.vue'
-  
-  const props = defineProps({
-    show: Boolean,
-    invitation: {
-      type: Object,
-      default: null
-    }
-  })
-  
-  defineEmits(['close'])
-  
-  const { copied, copy } = useClipboard()
-  
-  const registrationLink = computed(() => {
-    if (!props.invitation) return ''
-    
-    // Constrói a URL do frontend. Assume que o app de registro
-    // está na mesma origem (ex: crm.com) e a rota é /register
-    const clientUrl = 'https://agendadoutor.com'
-    
-    return `${clientUrl}/r/${props.invitation.token}`
-  })
-  
-  // Helper simples para data relativa
-  const formatRelativeDate = (dateString) => {
-    const expires = new Date(dateString).getTime()
-    const now = new Date().getTime()
-    const diff = expires - now
-    
-    const days = Math.ceil(diff / (1000 * 60 * 60 * 24))
-    
-    if (days > 1) return `${days} dias`
-    if (days === 1) return `1 dia`
-    return 'menos de 1 dia'
-  }
-  </script>
-  
-  <style scoped>
-  .modal-subtitle {
-    font-size: 0.875rem;
-    color: #64748b;
-    margin-top: -0.5rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
-  }
-  .form-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #333;
-  }
-  
-  .link-wrapper {
-    display: flex;
-    width: 100%;
-  }
-  .link-input {
-    flex: 1;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    font-family: var(--fonte-mono);
-    color: #111;
-    background-color: #f8f9fa;
-    border: 1px solid #ced4da;
-    border-radius: 0.5rem 0 0 0.5rem;
-    border-right: none;
-    outline: none;
-  }
-  
-  .copy-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 50px;
-    background-color: #f8f9fa;
-    border: 1px solid #ced4da;
-    border-radius: 0 0.5rem 0.5rem 0;
-    color: var(--color-primary, #0284c7);
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  .copy-button:hover {
-    background-color: #f1f3f5;
-  }
-  .copy-button svg {
-    color: var(--color-primary, #0284c7);
-  }
-  .copy-button:deep(svg.icon-check) {
-    color: var(--sucesso-texto); /* Verde sucesso */
-  }
-  
-  
-  /* Estilos de Botões */
-  .modal-footer {
-    padding-top: 1.5rem;
-  }
-  .btn-primary {
-    padding: 0.625rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    border: 1px solid transparent;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    color: #fff;
-    background-color: var(--color-primary, #0284c7);
-  }
-  .btn-primary:hover {
-    background-color: var(--color-primary-dark, #0369a1);
-  }
-  </style>
+      <dl class="ad-kv facts">
+        <div v-if="invitation.plan"><dt>Plano</dt><dd>{{ PLAN_LABELS[invitation.plan] || invitation.plan }}</dd></div>
+        <div v-if="invitation.trialDays != null"><dt>Teste</dt><dd>{{ invitation.trialDays ? `${invitation.trialDays} dias grátis` : 'Sem teste' }}</dd></div>
+        <div><dt>E-mail</dt><dd>{{ invitation.email }}</dd></div>
+        <div><dt>Expira em</dt><dd class="ad-num">{{ new Date(invitation.expiresAt).toLocaleDateString('pt-BR') }}</dd></div>
+      </dl>
+    </template>
+    <template #footer>
+      <a v-if="whatsappUrl" :href="whatsappUrl" target="_blank" rel="noopener" class="ad-btn"><MessageSquare :size="16" />Enviar por WhatsApp</a>
+      <AppButton variant="primary" @click="$emit('close')">Concluir</AppButton>
+    </template>
+  </AppModal>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import { Check, CircleCheck, Copy, Link2, MessageSquare } from 'lucide-vue-next'
+import { useClipboard } from '../../../composables/useClipboard.js'
+import AppModal from '../../global/AppModal.vue'
+import AppButton from '../../global/AppButton.vue'
+
+const props = defineProps({ show: Boolean, invitation: { type: Object, default: null } })
+defineEmits(['close'])
+const { copied, copy } = useClipboard()
+const PLAN_LABELS = { basic: 'Basic', premium: 'Premium', enterprise: 'Enterprise', enterprise_plus: 'Enterprise Plus' }
+
+const registrationLink = computed(() => (props.invitation ? `https://agendadoutor.com/r/${props.invitation.token}` : ''))
+// Abre o WhatsApp com a mensagem pronta (só quando o convite tem telefone).
+const whatsappUrl = computed(() => {
+  const phone = String(props.invitation?.phone || '').replace(/\D/g, '')
+  if (!phone) return ''
+  const text = `Olá${props.invitation.name ? `, ${props.invitation.name.split(' ')[0]}` : ''}! Este é o seu link para criar a conta no Agenda Doutor: ${registrationLink.value}`
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+})
+
+const formatRelativeDate = (dateString) => {
+  const days = Math.ceil((new Date(dateString).getTime() - Date.now()) / 86400000)
+  if (days > 1) return `${days} dias`
+  if (days === 1) return '1 dia'
+  return 'menos de 1 dia'
+}
+</script>
+
+<style scoped>
+.link-box { display: flex; align-items: center; gap: 0.5rem; min-height: 42px; padding: 0 4px 0 0.75rem; border: 1px solid var(--borda-controle); border-radius: var(--radius-md); background: var(--cinza-claro); }
+.link-box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--slate-700); }
+.ok-hint { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--sucesso-texto); }
+.facts { background: var(--slate-50); border-radius: var(--radius-md); padding: 0.875rem; }
+</style>

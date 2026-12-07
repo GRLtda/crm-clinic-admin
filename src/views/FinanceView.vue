@@ -1,24 +1,15 @@
 <template>
-  <div class="finance-view">
-    <AppPageHeader title="Central Financeira" subtitle="Assinaturas, cobranças, reembolsos e histórico em um só lugar." :icon="Landmark">
+  <div class="ad-page finance-view">
+    <AppPageHeader title="Central Financeira" subtitle="Assinaturas, cobranças, reembolsos e histórico em um só lugar." >
       <template #actions>
-        <div role="group" aria-label="Período" class="period">
-          <button
-            v-for="option in PERIODS"
-            :key="option.value"
-            type="button"
-            :aria-pressed="store.period === option.value"
-            :class="{ active: store.period === option.value }"
-            @click="setPeriod(option.value)"
-          >{{ option.label }}</button>
-        </div>
+        <AppSegmented :model-value="store.period" :options="PERIODS" label="Período" @update:model-value="setPeriod" />
       </template>
     </AppPageHeader>
 
     <FinanceKpis :summary="store.summary" :loading="store.summaryLoading" />
 
     <section class="panel">
-      <div role="tablist" aria-label="Visões" class="tabs">
+      <div role="tablist" aria-label="Visões" class="ad-tabs tabs">
         <button
           v-for="item in TABS"
           :id="`tab-${item.value}`"
@@ -27,7 +18,7 @@
           role="tab"
           :aria-selected="tab === item.value"
           :aria-controls="`panel-${item.value}`"
-          :class="{ active: tab === item.value }"
+          :class="{ 'is-active': tab === item.value }"
           @click="setTab(item.value)"
         >{{ item.label }}</button>
         <span v-if="store.chargesFilters.clinicId" class="clinic-filter">
@@ -86,8 +77,7 @@
             <StatusBadge v-if="clinic.subscriptionStatus" :variant="statusVariant(clinic)" :label="statusLabel(clinic)" />
             <WithdrawalBadge v-if="clinic.withdrawal" :withdrawal="clinic.withdrawal" />
           </div>
-          <button type="button" class="close-btn-header" aria-label="Fechar" @click="clinic = null"><X :size="20" /></button>
-        </header>
+                  </header>
       </template>
 
       <dl v-if="clinic.planLabel" class="facts">
@@ -110,6 +100,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { Landmark, X } from 'lucide-vue-next'
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
 import AppButton from '@/components/global/AppButton.vue'
+import AppSegmented from '@/components/global/AppSegmented.vue'
 import SideDrawer from '@/components/global/SideDrawer.vue'
 import StatusBadge from '@/components/global/StatusBadge.vue'
 import FinanceKpis from '@/components/pages/finance/FinanceKpis.vue'
@@ -188,98 +179,19 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.finance-view { display: flex; flex-direction: column; gap: 1.5rem; }
-.finance-view :deep(.page-heading) { margin-bottom: 0; }
-.period { display: flex; padding: 4px; border-radius: 12px; background: #f1f5f9; }
-.period button {
-  min-height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #64748b;
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.period button.active { background: #fff; color: #0047d6; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
-.panel { display: flex; flex-direction: column; gap: 0; min-width: 0; }
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid #e5e7eb;
-}
-.tabs [role='tab'] {
-  margin-bottom: -1px;
-  padding: 12px 14px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: #64748b;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.tabs [role='tab'].active { color: #0047d6; border-bottom-color: #0057ff; }
-.clinic-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  padding: 4px 6px 4px 12px;
-  border-radius: 999px;
-  background: #eff6ff;
-  color: #0047d6;
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-.clinic-filter button {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-.clinic-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.5rem 1.5rem 1.25rem;
-  border-bottom: 1px solid #e5e7eb;
-}
-.clinic-id { display: flex; align-items: center; gap: 14px; }
-.clinic-id h2 { margin: 0; font-size: 1.375rem; }
-.clinic-id p { margin: 4px 0 0; color: #64748b; font-size: 0.875rem; }
-.initial {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--azul-50);
-  color: var(--azul-principal);
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.badges { display: flex; flex-wrap: wrap; gap: 8px; }
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px;
-  margin: 0;
-}
-.facts dt { color: #64748b; font-size: 0.75rem; font-weight: 500; }
-.facts dd { margin: 4px 0 0; font-weight: 600; }
-.clinic-links { display: flex; gap: 8px; margin-top: -1rem; }
+.panel { display: flex; flex-direction: column; min-width: 0; }
+.tabs { align-items: center; margin-bottom: 1rem; }
+.clinic-filter { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 6px 4px 12px; border-radius: 999px; background: var(--azul-50); color: var(--azul-principal); font-size: 0.8125rem; font-weight: 500; border: 0 !important; cursor: default !important; }
+.clinic-filter button { display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.clinic-filter button:hover { background: var(--azul-100); }
+.clinic-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 1.25rem 1.5rem 1.125rem; }
+.clinic-id { display: flex; align-items: center; gap: 0.875rem; min-width: 0; }
+.clinic-id h2 { font-size: 1.125rem; font-weight: 650; color: var(--slate-900); }
+.clinic-id p { margin-top: 3px; color: var(--slate-500); font-size: 0.84rem; }
+.initial { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--radius-card); background: var(--azul-100); color: var(--azul-principal); font-size: 1.0625rem; font-weight: 600; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.875rem 1.25rem; margin: 0; }
+.facts dt { color: var(--slate-500); font-size: 0.75rem; font-weight: 500; }
+.facts dd { margin: 3px 0 0; font-size: 0.875rem; font-weight: 500; color: var(--slate-900); }
+.clinic-links { display: flex; gap: 0.5rem; margin-top: -0.5rem; }
 </style>

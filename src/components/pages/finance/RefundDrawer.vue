@@ -96,10 +96,10 @@
 
     <template #footer>
       <footer class="rd-footer">
-        <button type="button" class="btn-secondary" @click="close">Cancelar</button>
+        <button type="button" class="ad-btn" @click="close">Cancelar</button>
         <button
           type="button"
-          class="btn-danger"
+          class="ad-btn danger"
           data-test="submit"
           :disabled="!form.confirmed || submitting"
           :aria-busy="submitting"

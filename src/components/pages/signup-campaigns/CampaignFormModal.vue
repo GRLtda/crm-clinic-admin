@@ -75,8 +75,8 @@
     </form>
 
     <template #footer>
-      <button type="button" class="btn-secondary" :disabled="saving" @click="emit('close')">Cancelar</button>
-      <button type="submit" form="campaign-form" class="btn-primary" :disabled="saving">
+      <button type="button" class="ad-btn" :disabled="saving" @click="emit('close')">Cancelar</button>
+      <button type="submit" form="campaign-form" class="ad-btn pri" :disabled="saving">
         {{ saving ? 'Salvando...' : isEdit ? 'Salvar alterações' : 'Criar campanha' }}
       </button>
     </template>

@@ -2,7 +2,7 @@
   <div class="campaigns-view">
     <AppPageHeader title="Campanhas de cadastro" subtitle="Links de eventos com dias grátis. Acompanhe acessos, cadastros e assinaturas." :icon="PageIcon">
       <template #actions>
-        <button v-if="canWrite" class="btn-primary" type="button" @click="openCreate">
+        <button v-if="canWrite" class="ad-btn pri" type="button" @click="openCreate">
           <Plus :size="18" aria-hidden="true" /> Nova campanha
         </button>
       </template>

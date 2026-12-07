@@ -261,3 +261,8 @@ textarea.ad-control { padding: 0.625rem 0.75rem; min-height: 96px; resize: verti
   .ad-card-body { padding: 1rem; }
   .ad-page { gap: 1.125rem; }
 }
+
+.ad-btn.danger-outline { color: var(--erro-texto); border-color: #fecaca; }
+.ad-btn.danger-outline:hover:not(:disabled) { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+.ad-btn.danger-soft { background: #fef2f2; border-color: #fecaca; color: var(--erro-texto); box-shadow: none; }
+.ad-btn.danger-soft:hover:not(:disabled) { background: var(--erro-fundo); color: #b91c1c; }

@@ -28,8 +28,8 @@
           </button>
         </div>
         <div v-if="canWrite" class="header-actions">
-          <button type="button" class="btn-secondary" @click="formOpen = true"><Pencil :size="16" /> Editar</button>
-          <button type="button" class="btn-danger-outline" @click="deleteOpen = true"><Trash2 :size="16" /> Excluir</button>
+          <button type="button" class="ad-btn" @click="formOpen = true"><Pencil :size="16" /> Editar</button>
+          <button type="button" class="ad-btn danger-outline" @click="deleteOpen = true"><Trash2 :size="16" /> Excluir</button>
         </div>
       </header>
 

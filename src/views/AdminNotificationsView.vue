@@ -188,7 +188,7 @@ const submitNotification = async () => {
             <AppButton 
                 type="submit" 
                 :disabled="isSubmitting" 
-                class="btn-send"
+                class="ad-btn pri"
             >
                 <template v-if="!isSubmitting">
                     <Send :size="18" /> Disparar Notificação

@@ -45,8 +45,8 @@
     </template>
     <template #cell-actions="{ row }">
       <div class="actions">
-        <a v-if="row.receiptUrl" :href="row.receiptUrl" target="_blank" rel="noopener noreferrer" class="btn-outline">Ver recibo</a>
-        <button v-if="row.refundable && canRefund" type="button" class="btn-refund" @click="$emit('refund', row)">Reembolsar</button>
+        <a v-if="row.receiptUrl" :href="row.receiptUrl" target="_blank" rel="noopener noreferrer" class="ad-btn sm">Ver recibo</a>
+        <button v-if="row.refundable && canRefund" type="button" class="ad-btn sm danger-soft" @click="$emit('refund', row)">Reembolsar</button>
       </div>
     </template>
   </AppDataTable>
