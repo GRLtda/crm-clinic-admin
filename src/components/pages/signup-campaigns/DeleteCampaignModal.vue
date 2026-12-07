@@ -1,6 +1,5 @@
 <template>
-  <AppModal :show="Boolean(campaign)" width="420px" @close="emit('close')">
-    <template #title>Excluir campanha</template>
+  <AppModal :show="Boolean(campaign)" width="480px" :icon="Trash2" tone="danger" title="Excluir campanha?" subtitle="O link para de conceder o benefício. Essa ação não pode ser desfeita." @close="emit('close')">
 
     <div v-if="campaign" class="delete-body">
       <p>
@@ -11,19 +10,20 @@
         Os {{ campaign.stats?.registrations || 0 }} cadastros já feitos e a origem das clínicas continuam
         salvos e aparecem nos filtros de Clínicas e Usuários. O código fica reservado e não pode ser reutilizado.
       </p>
-      <p v-if="errorMessage" class="general-error" role="alert">{{ errorMessage }}</p>
+      <AppAlert v-if="errorMessage" tone="error">{{ errorMessage }}</AppAlert>
     </div>
 
     <template #footer>
-      <button type="button" class="ad-btn" :disabled="deleting" @click="emit('close')">Cancelar</button>
-      <button type="button" class="ad-btn danger" :disabled="deleting" @click="confirm">
-        {{ deleting ? 'Excluindo...' : 'Excluir campanha' }}
-      </button>
+      <AppButton :disabled="deleting" @click="emit('close')">Cancelar</AppButton>
+      <AppButton variant="dangerous" :loading="deleting" @click="confirm">Excluir campanha</AppButton>
     </template>
   </AppModal>
 </template>
 
 <script setup>
+import { Trash2 } from 'lucide-vue-next'
+import AppAlert from '@/components/global/AppAlert.vue'
+import AppButton from '@/components/global/AppButton.vue'
 import { ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import AppModal from '../../global/AppModal.vue'
@@ -53,12 +53,7 @@ async function confirm() {
 </script>
 
 <style scoped>
-.delete-body p { color: var(--gray-700); font-size: 0.9rem; line-height: 1.55; margin: 0 0 0.85rem; }
-.delete-body code { background: #f1f5f9; border-radius: 4px; font-size: 0.8rem; padding: 1px 4px; word-break: break-all; }
-.general-error { color: #dc2626 !important; }
-.btn-secondary, .btn-danger { border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; font-weight: 600; padding: 0.625rem 1rem; }
-.btn-secondary { background: #fff; border: 1px solid #e5e7eb; color: var(--gray-700); }
-.btn-danger { background: #dc2626; border: none; color: #fff; }
-.btn-danger:hover { background: var(--erro-texto); }
-.btn-secondary:disabled, .btn-danger:disabled { cursor: not-allowed; opacity: 0.6; }
+.delete-body { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; color: var(--slate-600); line-height: 1.5; }
+.delete-body strong { color: var(--slate-900); font-weight: 600; }
+.delete-body code { font-family: var(--fonte-mono); font-size: 0.78rem; background: var(--slate-100); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 </style>

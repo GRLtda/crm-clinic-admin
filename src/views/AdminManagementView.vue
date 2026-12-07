@@ -1,4 +1,8 @@
 <script setup>
+import KPICard from '@/components/layout/KPICard.vue'
+import { Users as UsersIcon, Headset, Clock, UserCog, CircleCheck } from 'lucide-vue-next'
+const Users = UsersIcon
+const ROLE_LABELS = { 'super admin': 'Super admin', admin: 'Admin', support: 'Suporte', suporte: 'Suporte' }
 import { computed, onMounted, ref, watch } from 'vue'
 import { ShieldCheck, Plus, Trash2, Copy, Check, UserX, Filter } from 'lucide-vue-next'
 import { useToast } from 'vue-toastification'
@@ -69,6 +73,7 @@ const filteredAdmins = computed(() => {
 const stats = computed(() => ({
   total: admins.value.length,
   superAdmins: admins.value.filter((a) => a.role === 'super admin').length,
+  support: admins.value.filter((a) => !['super admin', 'admin'].includes(a.role)).length,
   pending: admins.value.filter((a) => a.firstLogin).length,
 }))
 
@@ -189,24 +194,25 @@ onMounted(fetchTeam)
 </script>
 
 <template>
-  <div class="team-view">
+  <div class="ad-page team-view">
     <AppPageHeader
-      title="Gestão de Equipe"
-      subtitle="Gerencie os administradores e níveis de permissão da plataforma."
+      title="Equipe admin"
+      subtitle="Quem acessa este painel e com qual nível de permissão."
       :icon="ShieldCheck"
     >
       <template #actions>
         <AppButton v-if="isSuperAdmin" variant="primary" @click="openCreate">
-          <Plus :size="18" /> Novo Administrador
+          <Plus :size="16" />Novo administrador
         </AppButton>
       </template>
     </AppPageHeader>
 
-    <div class="team-stats">
-      <div class="stat"><span>Total de membros</span><strong>{{ stats.total }}</strong></div>
-      <div class="stat"><span>Super admins</span><strong>{{ stats.superAdmins }}</strong></div>
-      <div class="stat"><span>Convites pendentes</span><strong>{{ stats.pending }}</strong></div>
-    </div>
+    <section class="team-stats" aria-label="Resumo da equipe">
+      <KPICard title="Membros" :value="stats.total" :icon="Users" :loading="loading" />
+      <KPICard title="Super admins" :value="stats.superAdmins" :icon="ShieldCheck" tone="violet" :loading="loading" />
+      <KPICard title="Suporte" :value="stats.support ?? 0" :icon="Headset" :loading="loading" />
+      <KPICard title="Convites pendentes" :value="stats.pending" :icon="Clock" tone="warning" :loading="loading" />
+    </section>
 
     <AppDataTable
       height="calc(100vh - 28rem)"
@@ -219,7 +225,7 @@ onMounted(fetchTeam)
       :empty-text="search || roleFilter ? 'Ajuste a busca ou o filtro de papel.' : 'Convide um novo membro para começar.'"
     >
       <template #filters>
-        <SearchInput v-model="search" placeholder="Buscar por nome, e-mail ou telefone..." />
+        <SearchInput v-model="search" class="grow-search" placeholder="Buscar por nome, e-mail ou telefone" aria-label="Buscar membro" />
         <AppSelect
           v-model="roleFilter"
           :icon="Filter"
@@ -230,7 +236,7 @@ onMounted(fetchTeam)
 
       <template #cell-member="{ row: admin }">
         <div class="member-cell">
-          <AvatarPlaceholder :name="admin.name" size="40px" font-size="0.875rem" />
+          <AvatarPlaceholder :name="admin.name" size="36px" font-size="0.8rem" />
           <div class="member-info">
             <span class="member-name">{{ admin.name }}</span>
             <span class="member-id">ID: {{ admin._id.slice(-6) }}</span>
@@ -247,7 +253,7 @@ onMounted(fetchTeam)
       </template>
 
       <template #cell-role="{ row: admin }">
-        <span class="role-chip" :class="`role-${admin.role.replace(' ', '-')}`">{{ admin.role }}</span>
+        <StatusBadge :variant="admin.role === 'super admin' ? 'violet' : admin.role === 'admin' ? 'info' : 'neutral'" :label="ROLE_LABELS[admin.role] || admin.role" />
       </template>
 
       <template #cell-contact="{ row: admin }">
@@ -272,8 +278,9 @@ onMounted(fetchTeam)
       <template #cell-actions="{ row: admin }">
         <AppButton
           v-if="canRemove(admin)"
-          variant="dangerous"
+          variant="ghost"
           size="sm"
+          class="del"
           title="Remover acesso"
           aria-label="Remover acesso"
           @click="askRemove(admin)"
@@ -284,10 +291,8 @@ onMounted(fetchTeam)
     </AppDataTable>
 
     <!-- Novo administrador -->
-    <AppModal :show="createOpen" width="450px" @close="createOpen = false">
-      <template #title>Novo Administrador</template>
+    <AppModal :show="createOpen" width="520px" :icon="UserCog" title="Novo administrador" subtitle="Uma senha temporária é gerada para o primeiro acesso." @close="createOpen = false">
       <form id="team-create-form" class="team-form" novalidate @submit.prevent="submitCreate">
-        <p class="form-hint">Convide um novo administrador. Uma senha temporária será gerada para o primeiro acesso.</p>
         <FormInput v-model="form.name" label="Nome completo" placeholder="Ex: Maria Souza" required :error="errors.name" />
         <FormInput v-model="form.email" type="email" label="E-mail corporativo" placeholder="nome@agendadoutor.com" required :error="errors.email" />
         <FormInput v-model="form.phone" phone-mask label="Telefone / WhatsApp" placeholder="(00) 00000-0000" required :error="errors.phone" />
@@ -301,8 +306,7 @@ onMounted(fetchTeam)
     </AppModal>
 
     <!-- Senha temporária -->
-    <AppModal :show="!!createdAdmin" width="450px" @close="createdAdmin = null">
-      <template #title>Administrador criado</template>
+    <AppModal :show="!!createdAdmin" width="480px" :icon="CircleCheck" tone="success" title="Administrador criado" @close="createdAdmin = null">
       <div v-if="createdAdmin" class="password-box">
         <p class="form-hint">Copie a senha temporária e envie para <strong>{{ createdAdmin.name || 'o novo membro' }}</strong>. Ela não será exibida novamente.</p>
         <div class="password-row">
@@ -318,8 +322,7 @@ onMounted(fetchTeam)
     </AppModal>
 
     <!-- Confirmar remoção -->
-    <AppModal :show="!!adminToRemove" width="420px" @close="adminToRemove = null">
-      <template #title>Remover acesso</template>
+    <AppModal :show="!!adminToRemove" width="460px" :icon="Trash2" tone="danger" title="Remover acesso?" @close="adminToRemove = null">
       <p v-if="adminToRemove" class="form-hint">
         Deseja realmente remover o acesso de <strong>{{ adminToRemove.name }}</strong>? Essa pessoa deixará de entrar no painel.
       </p>
@@ -332,14 +335,13 @@ onMounted(fetchTeam)
 </template>
 
 <style scoped>
+.team-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.grow-search { flex: 1 1 260px; width: auto; }
+.del { color: var(--erro-texto); }
+@media (max-width: 900px) { .team-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
+
 .team-view { width: 100%; }
 
-.team-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
 .stat {
   display: flex;
   flex-direction: column;

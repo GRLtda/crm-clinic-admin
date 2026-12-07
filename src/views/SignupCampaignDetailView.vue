@@ -1,10 +1,10 @@
 <template>
-  <div class="campaign-detail">
+  <div class="ad-page campaign-detail">
     <RouterLink :to="{ name: 'signup-campaigns' }" class="back-link">
       <ArrowLeft :size="16" aria-hidden="true" /> Campanhas
     </RouterLink>
 
-    <div v-if="loading" class="loading"><Loader2 :size="28" class="spin" aria-label="Carregando" /></div>
+    <div v-if="loading" class="ad-grid"><SkeletonLoader height="120px" radius="14px" /><SkeletonLoader height="96px" radius="14px" /><SkeletonLoader height="280px" radius="14px" /></div>
 
     <AppEmptyState
       v-else-if="!campaign"
@@ -14,7 +14,7 @@
     />
 
     <template v-else>
-      <header class="detail-header">
+      <header class="ad-card detail-header">
         <div>
           <div class="title-row">
             <h1>{{ campaign.name }}</h1>
@@ -61,10 +61,21 @@
         </article>
       </section>
 
+      <article class="ad-card">
+        <div class="ad-card-head"><div><h3>Funil da campanha</h3><p>Do acesso ao link até a assinatura · barras em relação aos visitantes únicos</p></div></div>
+        <div class="ad-card-body funnel">
+          <div v-for="step in funnel" :key="step.label" class="funnel-row">
+            <span class="f-label">{{ step.label }}</span>
+            <div class="ad-meter big"><span :style="{ width: step.pct + '%' }"></span></div>
+            <span class="f-val ad-num"><b>{{ step.value }}</b> <span class="ad-muted">· {{ step.pctLabel }}</span></span>
+          </div>
+        </div>
+      </article>
+
       <section class="registrations">
         <div class="section-header">
           <h2>Quem se cadastrou</h2>
-          <SearchInput v-model="search" placeholder="Buscar por nome, e-mail ou telefone..." />
+          <SearchInput v-model="search" placeholder="Buscar por nome, e-mail ou telefone" aria-label="Buscar cadastro" />
         </div>
 
         <AppDataTable
@@ -91,7 +102,7 @@
             <span v-else class="muted">Não concluiu o onboarding</span>
           </template>
           <template #cell-subscription="{ row }">
-            <span class="status-chip" :class="subscriptionClass(row)">{{ subscriptionLabel(row) }}</span>
+            <StatusBadge :variant="subscriptionClass(row)" :label="subscriptionLabel(row)" />
           </template>
         </AppDataTable>
       </section>
@@ -107,6 +118,8 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, ArrowUpRight, Link2, Loader2, Megaphone, Pencil, Trash2, UserX } from 'lucide-vue-next'
 import StatusBadge from '../components/global/StatusBadge.vue'
+import SkeletonLoader from '../components/global/SkeletonLoader.vue'
+import AppEmptyState from '../components/global/AppEmptyState.vue'
 import SearchInput from '../components/global/SearchInput.vue'
 import AppDataTable from '../components/global/AppDataTable.vue'
 import CampaignFormModal from '../components/pages/signup-campaigns/CampaignFormModal.vue'
@@ -157,6 +170,18 @@ const periodLabel = computed(() => {
 
 const SUBSCRIPTION_LABELS = { trialing: 'Em teste', active: 'Ativa', lifetime: 'Vitalícia', past_due: 'Em atraso', canceled: 'Cancelada', unpaid: 'Não paga', incomplete: 'Incompleta', incomplete_expired: 'Expirada' }
 const SUBSCRIPTION_CLASSES = { trialing: 'info', active: 'success', lifetime: 'success', past_due: 'warning', canceled: 'danger', unpaid: 'danger' }
+// Funil: visitantes únicos → cadastros → clínicas → cartão cadastrado → assinantes.
+const funnel = computed(() => {
+  const st = campaign.value?.stats || {}
+  const base = st.uniqueVisitors || st.visits || 0
+  return [
+    { label: 'Visitantes únicos', value: st.uniqueVisitors ?? st.visits ?? 0 },
+    { label: 'Cadastros', value: st.registrations || 0 },
+    { label: 'Clínicas criadas', value: st.clinics || 0 },
+    { label: 'Cartão cadastrado', value: st.trialsStarted || 0 },
+    { label: 'Assinantes', value: st.paying || 0 },
+  ].map((r) => ({ ...r, pct: base ? Math.min((r.value / base) * 100, 100) : 0, pctLabel: base ? `${((r.value / base) * 100).toFixed(1).replace('.', ',')}%` : '—' }))
+})
 const subscriptionLabel = (row) => (row.clinic ? SUBSCRIPTION_LABELS[row.clinic.subscriptionStatus] || 'Sem assinatura' : '—')
 const subscriptionClass = (row) => (row.clinic ? SUBSCRIPTION_CLASSES[row.clinic.subscriptionStatus] || 'neutral' : 'neutral')
 
@@ -206,45 +231,37 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.back-link { align-items: center; color: #4b5563; display: inline-flex; font-size: 0.875rem; font-weight: 600; gap: 0.35rem; margin-bottom: 1rem; text-decoration: none; }
-.back-link:hover { color: var(--gray-900); }
-.loading { display: flex; justify-content: center; padding: 4rem 0; color: #64748b; }
-.spin { animation: spin 1s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.detail-header { align-items: flex-start; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-bottom: 1.5rem; }
-.title-row { align-items: center; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.title-row h1 { color: var(--gray-900); font-size: 1.75rem; margin: 0; }
-.meta { color: #64748b; font-size: 0.9rem; margin: 0.4rem 0 0.75rem; }
-.link-pill { align-items: center; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; color: #0047d6; cursor: pointer; display: inline-flex; font-size: 0.82rem; gap: 0.4rem; max-width: 100%; padding: 0.35rem 0.8rem; word-break: break-all; text-align: left; }
-.link-pill:hover { background: #dbeafe; }
-.header-actions { display: flex; gap: 0.5rem; }
-.btn-secondary, .btn-danger-outline { align-items: center; border-radius: 0.5rem; cursor: pointer; display: inline-flex; font-size: 0.875rem; font-weight: 600; gap: 0.4rem; padding: 0.55rem 0.9rem; background: #fff; }
-.btn-secondary { border: 1px solid #e5e7eb; color: var(--gray-700); }
-.btn-secondary:hover { background: #f9fafb; }
-.btn-danger-outline { border: 1px solid #fecaca; color: #dc2626; }
-.btn-danger-outline:hover { background: #fef2f2; }
-.stats-grid { display: grid; gap: 1rem; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 2rem; }
-.stat-card { background: #fff; border: 1px solid var(--borda-superficie); border-radius: 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; box-shadow: var(--shadow-card);}
-.stat-card span { color: #64748b; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; }
-.stat-card strong { color: #0f172a; font-size: 1.75rem; line-height: 1.1; }
-.stat-card small { color: #64748b; font-size: 0.78rem; }
-.stat-card.highlight { border-color: #bbf7d0; background: #f0fdf4; }
-.section-header { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-bottom: 1rem; }
-.section-header h2 { color: var(--gray-900); font-size: 1.2rem; margin: 0; }
-.name { color: #0f172a; }
+.back-link { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.84rem; font-weight: 500; color: var(--slate-500); text-decoration: none; width: fit-content; }
+.back-link:hover { color: var(--azul-principal); }
+.detail-header { padding: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
+.title-row h1 { font-size: 1.375rem; font-weight: 650; color: var(--slate-900); }
+.meta { margin-top: 0.25rem; font-size: 0.84rem; color: var(--slate-500); }
+.link-pill { margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.375rem; max-width: 100%; padding: 0.375rem 0.75rem; border: 1px solid var(--azul-100); border-radius: var(--radius-pill); background: var(--azul-50); color: var(--azul-principal); font: 500 0.8125rem var(--fonte-mono); cursor: pointer; overflow-wrap: anywhere; text-align: left; }
+.link-pill:hover { background: var(--azul-100); }
+.header-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.stat-card { background: var(--branco); border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 1rem 1.125rem; display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+.stat-card span { font-size: 0.8125rem; font-weight: 500; color: var(--slate-500); }
+.stat-card strong { font-size: 1.375rem; font-weight: 600; color: var(--gray-900); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat-card small { font-size: 0.75rem; color: var(--slate-500); }
+.stat-card.highlight { border-color: var(--azul-principal); }
+.funnel { display: flex; flex-direction: column; gap: 0.75rem; }
+.funnel-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 0.75rem; align-items: center; font-size: 0.84rem; color: var(--slate-700); }
+.ad-meter.big { height: 10px; }
+.f-val { text-align: right; }
+.f-val b { font-weight: 600; color: var(--slate-900); }
+.registrations { display: flex; flex-direction: column; gap: 0.75rem; }
+.section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.section-header h2 { font-size: 1rem; font-weight: 600; color: var(--slate-900); }
+.name { font-weight: 500; color: var(--slate-700); }
 .stack { display: flex; flex-direction: column; gap: 2px; }
-.stack small, .muted { color: #64748b; font-size: 0.8rem; }
-.clinic-link { align-items: center; color: #0057ff; display: inline-flex; font-weight: 600; gap: 3px; text-decoration: none; }
-.status-chip { border-radius: 999px; font-size: 11px; font-weight: 600; padding: 4px 8px; white-space: nowrap; }
-.status-chip.success { color: var(--sucesso-texto); background: var(--sucesso-fundo); }
-.status-chip.info { color: #0047d6; background: #dbeafe; }
-.status-chip.warning { color: var(--atencao-texto); background: #fef3c7; }
-.status-chip.danger { color: var(--erro-texto); background: #fee2e2; }
-.status-chip.neutral { color: #475569; background: #f1f5f9; }
+.stack small, .muted { color: var(--slate-500); font-size: 0.78rem; }
+.clinic-link { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 500; }
 @media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 768px) {
-  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stack { align-items: flex-end; }
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .funnel-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .funnel-row .ad-meter { grid-column: 1 / -1; grid-row: 2; }
 }
-@media (max-width: 420px) { .stats-grid { grid-template-columns: 1fr; } }
 </style>

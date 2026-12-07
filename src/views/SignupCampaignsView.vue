@@ -1,5 +1,5 @@
 <template>
-  <div class="campaigns-view">
+  <div class="ad-page campaigns-view">
     <AppPageHeader title="Campanhas de cadastro" subtitle="Links de eventos com dias grátis. Acompanhe acessos, cadastros e assinaturas." :icon="PageIcon">
       <template #actions>
         <button v-if="canWrite" class="ad-btn pri" type="button" @click="openCreate">
@@ -22,12 +22,12 @@
       @page-change="fetchCampaigns"
     >
       <template #filters>
-    <SearchInput v-model="search" placeholder="Buscar por nome ou código..." />
+    <SearchInput v-model="search" class="grow-search" placeholder="Buscar por nome ou código" aria-label="Buscar campanha" />
       </template>
       <template #cell-name="{ row: campaign }">
         <div class="campaign-cell">
           <strong>{{ campaign.name }}</strong>
-          <span class="link-text">{{ campaignLink(campaign.code) }}</span>
+          <span class="link-text ad-mono">{{ campaign.code }}</span>
           <small>{{ campaign.trialDays }} dias grátis · {{ periodLabel(campaign) }}</small>
         </div>
       </template>
@@ -152,23 +152,14 @@ onMounted(() => fetchCampaigns(1))
 </script>
 
 <style scoped>
-.page-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
-.page-title { font-size: 1.875rem; font-weight: 600; color: var(--gray-900); margin: 0; }
-.page-subtitle { color: #64748b; font-size: 0.9rem; margin: 0.35rem 0 0; }
-.header-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-.btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; font-size: 0.875rem; font-weight: 600; color: #fff; background: var(--color-primary, #0284c7); border: none; border-radius: 0.5rem; cursor: pointer; }
-.btn-primary:hover { background: var(--color-primary-dark, #0369a1); }
-.campaign-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.campaign-cell strong { color: #0f172a; font-size: 0.95rem; }
-.link-text { color: #0057ff; font-size: 0.8rem; word-break: break-all; }
-.campaign-cell small, .metric-sub { color: #64748b; font-size: 0.75rem; }
-.metric { display: block; color: #0f172a; font-size: 1rem; font-weight: 700; }
-.row-actions { display: flex; gap: 0.25rem; }
-.icon-btn { background: transparent; border: none; border-radius: 0.375rem; color: #4b5563; cursor: pointer; padding: 0.45rem; }
-.icon-btn:hover { background: #f1f5f9; color: var(--gray-900); }
-.icon-btn.danger { color: #dc2626; }
-.icon-btn.danger:hover { background: #fee2e2; color: var(--erro-texto); }
-@media (max-width: 768px) {
-  .campaign-cell { text-align: right; align-items: flex-end; }
-}
+.grow-search { flex: 1 1 280px; width: auto; }
+.campaign-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.campaign-cell strong { color: var(--slate-700); font-weight: 500; }
+.link-text { color: var(--slate-500); word-break: break-all; }
+.campaign-cell small, .metric-sub { display: block; color: var(--slate-500); font-size: 0.75rem; }
+.metric { display: block; color: var(--slate-900); font-weight: 600; font-variant-numeric: tabular-nums; }
+.row-actions { display: flex; gap: 0.25rem; justify-content: flex-end; }
+.icon-btn { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--slate-500); cursor: pointer; }
+.icon-btn:hover { background: var(--slate-100); color: var(--slate-900); }
+.icon-btn.danger:hover { background: #fef2f2; color: var(--erro-texto); }
 </style>

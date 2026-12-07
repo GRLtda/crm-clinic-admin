@@ -1,4 +1,5 @@
 <script setup>
+import AppAlert from '@/components/global/AppAlert.vue'
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
 import { Bell as PageIcon } from 'lucide-vue-next'
 import { ref, onMounted } from 'vue'
@@ -90,22 +91,18 @@ const submitNotification = async () => {
 </script>
 
 <template>
-  <div class="notifications-view page-container">
-    <AppPageHeader title="Disparar Notificações Push" subtitle="Envie alertas em tempo real para os usuários da aplicação AgendaDoutor." :icon="PageIcon" />
+  <div class="ad-page notifications-view">
+    <AppPageHeader title="Notificações" subtitle="Envie avisos para o sino e o celular dos usuários do Agenda Doutor." :icon="PageIcon" />
 
     <!-- Alert de Feedback -->
-    <div v-if="notificationFeedback" class="feedback-alert" :class="notificationFeedback.type">
-        <CheckCircle v-if="notificationFeedback.type === 'success'" :size="20" />
-        <AlertCircle v-else :size="20" />
-        {{ notificationFeedback.message }}
-    </div>
+    <AppAlert v-if="notificationFeedback" :tone="notificationFeedback.type === 'success' ? 'success' : 'error'" :title="notificationFeedback.message" />
 
     <div class="content-grid">
       <!-- Form Column -->
-      <div class="form-card card-shadow">
+      <div class="ad-card form-card">
         <form @submit.prevent="submitNotification" class="notification-form">
           <div class="form-section">
-            <h3 class="section-title">Público Alvo</h3>
+            <h3 class="section-title">Público</h3>
             
             <div class="target-options">
                 <label v-for="opt in targetOptions" :key="opt.value" class="target-radio-wrapper" :class="{'is-active': form.targetGroup === opt.value}">
@@ -124,7 +121,7 @@ const submitNotification = async () => {
             </div>
 
             <div v-if="form.targetGroup === 'specific_clinic'" class="form-group slide-down">
-              <label class="form-label">Selecione a Clínica</label>
+              <label class="form-label">Clínica</label>
               <select v-model="form.clinicId" class="form-input" :disabled="isLoadingClinics">
                 <option value="" disabled>Escolha uma clínica...</option>
                 <option v-for="clinic in clinics" :key="clinic._id" :value="clinic._id">
@@ -136,27 +133,27 @@ const submitNotification = async () => {
           </div>
 
           <div class="form-section">
-             <h3 class="section-title">Conteúdo da Notificação</h3>
+             <h3 class="section-title">Conteúdo</h3>
              
              <div class="form-group">
-                <label class="form-label">Título da Notificação *</label>
+                <label class="form-label">Título <span class="count">{{ form.title.length }}/100</span></label>
                 <input type="text" v-model="form.title" class="form-input" placeholder="Ex: Novo Recurso Disponível!" required maxlength="100"/>
              </div>
 
              <div class="form-group">
-                <label class="form-label">Mensagem *</label>
+                <label class="form-label">Mensagem <span class="count">{{ form.body.length }}/250</span></label>
                 <textarea v-model="form.body" class="form-input" placeholder="Descreva o conteúdo. Ex: Conheça nossa nova ferramenta de Gestão de Estoque V2." required rows="3" maxlength="250"></textarea>
              </div>
           </div>
 
           <div class="form-section row-2">
              <div class="form-group">
-                <label class="form-label">Cor / Tipo</label>
+                <label class="form-label">Tipo</label>
                 <select v-model="form.type" class="form-input">
-                    <option value="info">Info / Padrão (Azul)</option>
-                    <option value="success">Sucesso (Verde)</option>
-                    <option value="warning">Aviso / Importante (Amarelo)</option>
-                    <option value="error">Alerta Crítico (Vermelho)</option>
+                    <option value="info">Informação (azul)</option>
+                    <option value="success">Sucesso (verde)</option>
+                    <option value="warning">Aviso importante (amarelo)</option>
+                    <option value="error">Alerta crítico (vermelho)</option>
                 </select>
              </div>
              <div class="form-group">
@@ -167,17 +164,14 @@ const submitNotification = async () => {
 
           <div class="form-section row-2">
              <div class="form-group">
-                <label class="form-label">URL de Ação <span class="badge-optional">Opcional</span></label>
+                <label class="form-label">Link ao tocar <span class="badge-optional">Opcional</span></label>
                 <input type="url" v-model="form.url" class="form-input" placeholder="Ex: https://agendadoutor.com/app/financas"/>
                 <span class="field-hint">Se preenchido, o usuário será redirecionado para esta página ao clicar na notificação nativa.</span>
              </div>
              
              <div class="form-group toggle-group">
-                <label class="form-label">Notificação Push (Sistema Operacional)</label>
-                <label class="toggle-switch">
-                  <input type="checkbox" v-model="form.sendPush">
-                  <span class="slider round"></span>
-                </label>
+                <label class="form-label">Push no celular e navegador</label>
+                <input v-model="form.sendPush" type="checkbox" role="switch" class="ad-switch" aria-label="Enviar notificação push" />
                 <span class="field-hint">
                   Se desativado, o aviso aparecerá <b>apenas</b> no Sino do site, silenciosamente.
                 </span>
@@ -185,24 +179,13 @@ const submitNotification = async () => {
           </div>
 
           <div class="form-actions">
-            <AppButton 
-                type="submit" 
-                :disabled="isSubmitting" 
-                class="ad-btn pri"
-            >
-                <template v-if="!isSubmitting">
-                    <Send :size="18" /> Disparar Notificação
-                </template>
-                <template v-else>
-                    <LoaderCircle class="animate-spin" :size="18" /> Enviando...
-                </template>
-            </AppButton>
+            <AppButton type="submit" variant="primary" :loading="isSubmitting"><Send :size="16" />Enviar notificação</AppButton>
           </div>
         </form>
       </div>
 
       <!-- Preview Column -->
-      <div class="preview-card card-shadow">
+      <div class="ad-card preview-card">
           <h3 class="section-title">Preview</h3>
           <p class="preview-hint">Exibição estimada no app e navegador do usuário.</p>
           
@@ -225,394 +208,52 @@ const submitNotification = async () => {
 </template>
 
 <style scoped>
-.page-container {
-    padding-bottom: 2rem;
-}
-.page-header {
-    margin-bottom: 2rem;
-}
-.page-title {
-    font-size: 1.875rem;
-    font-weight: 600;
-    color: var(--gray-900);
-    margin: 0 0 0.5rem 0;
-}
-.page-description {
-    color: #64748b;
-    font-size: 0.9375rem;
-    margin: 0;
-    max-width: 600px;
-    line-height: 1.5;
-}
-
-.card-shadow {
-    background-color: white;
-    border: 1px solid var(--borda-superficie);
-    border-radius: var(--radius-card);
-    padding: 2rem;
-    box-shadow: var(--shadow-card);
-}
-
-.content-grid {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 2rem;
-    align-items: start;
-}
-
-.form-section {
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--borda-separacao);
-}
-.form-section:last-of-type {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-.section-title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--gray-900);
-    margin: 0 0 1.25rem 0;
-}
-
-/* Redesigned Target Cards */
-.target-options {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-}
-
-.hidden-radio {
-    display: none;
-}
-.target-radio-wrapper {
-    display: block;
-    cursor: pointer;
-    height: 100%;
-}
-.radio-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.25rem;
-    background-color: #ffffff;
-    border: 1px solid var(--borda-superficie);
-    border-radius: var(--radius-card);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    height: 100%;
-    box-shadow: var(--shadow-card);
-}
-.target-radio-wrapper:hover .radio-content {
-    border-color: #cbd5e1;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-    transform: translateY(-2px);
-}
-.target-radio-wrapper.is-active .radio-content {
-    border-color: #0057ff;
-    background-color: #f8fafc;
-    box-shadow: 0 0 0 1px #0057ff, 0 4px 6px -1px rgba(59, 130, 246, 0.1);
-}
-.radio-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.opt-icon {
-    color: #94a3b8;
-    transition: color 0.2s;
-}
-.target-radio-wrapper.is-active .opt-icon {
-    color: #0057ff;
-}
-.radio-check {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 2px solid #cbd5e1;
-    position: relative;
-    transition: all 0.2s;
-}
-.target-radio-wrapper.is-active .radio-check {
-    border-color: #0057ff;
-    background-color: #0057ff;
-}
-.target-radio-wrapper.is-active .radio-check::after {
-    content: '';
-    position: absolute;
-    width: 6px;
-    height: 10px;
-    border: solid white;
-    border-width: 0 2px 2px 0;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -60%) rotate(45deg);
-}
-
-.radio-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-.radio-label {
-    font-weight: 600;
-    color: var(--slate-900);
-    font-size: 0.9375rem;
-}
-.radio-desc {
-    font-size: 0.8125rem;
-    color: #64748b;
-    line-height: 1.4;
-}
-
-/* Inputs Premium */
-.form-group {
-    margin-bottom: 1.25rem;
-}
-.row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-}
-.form-label {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--gray-700);
-    margin-bottom: 0.5rem;
-}
-.badge-optional {
-    font-size: 0.65rem;
-    background: #f1f5f9;
-    color: #64748b;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 6px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-.form-input {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    background-color: #f8fafc;
-    border: 1px solid var(--borda-superficie);
-    border-radius: 0.75rem;
-    font-size: 0.9375rem;
-    color: #1e293b;
-    transition: all 0.2s ease;
-}
-.form-input:focus {
-    background-color: #ffffff;
-    outline: none;
-    border-color: #0057ff;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-}
-.form-input::placeholder {
-    color: #94a3b8;
-}
-.field-hint {
-    display: block;
-    font-size: 0.75rem;
-    color: #64748b;
-    margin-top: 0.375rem;
-}
-
-.form-actions {
-    margin-top: 1.5rem;
-    display: flex;
-    justify-content: flex-end;
-}
-.btn-send {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background-color: #0057ff;
-    color: white;
-}
-.btn-send:hover {
-    background-color: #0057ff;
-}
-
-.animate-spin {
-    animation: spin 1s linear infinite;
-}
-@keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* Custom Toggle Switch CSS */
-.toggle-group {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-.toggle-switch {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-  margin-top: 0.25rem;
-  margin-bottom: 0.25rem;
-}
-.toggle-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #e5e7eb;
-  transition: .2s;
-}
-.slider:before {
-  position: absolute;
-  content: "";
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  bottom: 3px;
-  background-color: white;
-  transition: .2s;
-}
-input:checked + .slider {
-  background-color: #0057ff;
-}
-input:checked + .slider:before {
-  transform: translateX(20px);
-}
-.slider.round {
-  border-radius: 24px;
-}
-.slider.round:before {
-  border-radius: 50%;
-}
-
-/* Feedback Alert */
-.feedback-alert {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1.5rem;
-    font-weight: 500;
-}
-.feedback-alert.success {
-    background-color: #ecfdf5;
-    color: #065f46;
-    border: 1px solid #a7f3d0;
-}
-.feedback-alert.error {
-    background-color: #fef2f2;
-    color: var(--erro-texto);
-    border: 1px solid #fecaca;
-}
-
-/* Preview Styles */
-.preview-card {
-    position: sticky;
-    top: 24px;
-    background-color: #f9fafb;
-}
-.preview-hint {
-    font-size: 0.8125rem;
-    color: #64748b;
-    margin: 0 0 1.5rem;
-}
-
-.dummy-app-notification {
-    display: flex;
-    gap: 1rem;
-    padding: 1rem;
-    background: white;
-    border-radius: var(--radius-card);
-    border: 1px solid var(--borda-superficie);
-    box-shadow: var(--shadow-card);
-    position: relative;
-    overflow: hidden;
-}
-
-/* Indicadores de Cor Visual */
-.dummy-app-notification::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background-color: #0057ff; /* info - padrao */
-}
-.dummy-app-notification.success::before {
-    background-color: #10b981;
-}
-.dummy-app-notification.warning::before {
-    background-color: #f59e0b;
-}
-.dummy-app-notification.error::before {
-    background-color: #ef4444;
-}
-
-.dummy-icon-container {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    background: #f1f5f9;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.dummy-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-.dummy-default-icon {
-    font-weight: bold;
-    color: #94a3b8;
-    font-size: 1.125rem;
-}
-.dummy-content h4 {
-    margin: 0 0 0.25rem 0;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--slate-900);
-}
-.dummy-content p {
-    margin: 0;
-    font-size: 0.875rem;
-    color: #4b5563;
-    line-height: 1.4;
-}
-.dummy-link-indicator {
-    display: inline-block;
-    margin-top: 0.5rem;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    color: #0057ff;
-    font-weight: 600;
-    background: #eff6ff;
-    padding: 2px 6px;
-    border-radius: 4px;
-}
-
-@media (max-width: 1024px) {
-    .content-grid {
-        grid-template-columns: 1fr;
-    }
-    .preview-card {
-        position: static;
-    }
-}
+.content-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 1rem; align-items: start; }
+.form-card { padding: 1.25rem; }
+.notification-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-section { display: flex; flex-direction: column; gap: 0.75rem; }
+.form-section.row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.section-title { font-size: 0.9375rem; font-weight: 600; color: var(--slate-900); }
+.target-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.625rem; }
+.target-radio-wrapper { border: 1px solid var(--borda-controle); border-radius: var(--radius-md); padding: 0.875rem; cursor: pointer; transition: border-color .15s, background .15s; }
+.target-radio-wrapper:hover { border-color: var(--borda-hover); }
+.target-radio-wrapper.is-active { border-color: var(--azul-principal); background: var(--azul-50); }
+.target-radio-wrapper:focus-within { box-shadow: var(--shadow-foco); }
+.hidden-radio { position: absolute; opacity: 0; width: 0; height: 0; }
+.radio-content { display: flex; flex-direction: column; gap: 0.625rem; }
+.radio-header { display: flex; justify-content: space-between; align-items: center; }
+.opt-icon { color: var(--slate-500); }
+.is-active .opt-icon { color: var(--azul-principal); }
+.radio-check { width: 16px; height: 16px; border-radius: 999px; border: 1.5px solid var(--borda-hover); background: #fff; }
+.is-active .radio-check { border: 5px solid var(--azul-principal); }
+.radio-text { display: flex; flex-direction: column; gap: 2px; }
+.radio-label { font-size: 0.875rem; font-weight: 600; color: var(--slate-700); }
+.radio-desc { font-size: 0.75rem; color: var(--slate-500); }
+.form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.form-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--slate-700); }
+.count { margin-left: auto; font-weight: 400; font-size: 0.75rem; color: var(--slate-400); font-variant-numeric: tabular-nums; }
+.form-input { width: 100%; min-height: 42px; padding: 0 0.75rem; border: 1px solid var(--borda-controle); border-radius: var(--radius-md); background: #fff; font: inherit; font-size: 0.875rem; color: var(--slate-900); }
+textarea.form-input { padding: 0.625rem 0.75rem; min-height: 96px; resize: vertical; line-height: 1.5; }
+.form-input:hover { border-color: var(--borda-hover); }
+.form-input:focus { outline: none; border-color: var(--azul-principal); box-shadow: var(--shadow-foco); }
+.form-input:disabled { background: var(--cinza-claro); }
+.field-hint { font-size: 0.75rem; color: var(--slate-500); }
+.badge-optional { font-size: 0.6875rem; font-weight: 500; color: var(--slate-500); background: var(--slate-100); padding: 1px 6px; border-radius: 6px; }
+.toggle-group { align-items: flex-start; }
+.form-actions { display: flex; justify-content: flex-end; padding-top: 0.25rem; border-top: 1px solid var(--borda-separacao); padding-top: 1rem; }
+.preview-card { padding: 1.25rem; position: sticky; top: calc(var(--topbar-h) + 1rem); display: flex; flex-direction: column; gap: 0.5rem; }
+.preview-hint { font-size: 0.78rem; color: var(--slate-500); margin-bottom: 0.5rem; }
+.dummy-app-notification { display: flex; gap: 0.75rem; padding: 0.875rem 1rem; border-radius: var(--radius-md); background: #fff; border: 1px solid var(--borda-superficie); border-left: 4px solid var(--azul-principal); box-shadow: var(--shadow-pop); }
+.dummy-app-notification.success { border-left-color: var(--sucesso-forte); }
+.dummy-app-notification.warning { border-left-color: var(--atencao-forte); }
+.dummy-app-notification.error { border-left-color: var(--erro-forte); }
+.dummy-icon-container { flex: none; }
+.dummy-img, .dummy-default-icon { width: 40px; height: 40px; border-radius: var(--radius-ui); object-fit: cover; }
+.dummy-default-icon { display: grid; place-items: center; background: var(--azul-principal); color: #fff; font-weight: 700; font-size: 0.8125rem; }
+.dummy-content { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dummy-content h4 { font-size: 0.875rem; font-weight: 600; color: var(--slate-900); }
+.dummy-content p { font-size: 0.8125rem; color: var(--slate-600); overflow-wrap: anywhere; }
+.dummy-link-indicator { font-size: 0.72rem; color: var(--azul-principal); font-weight: 500; margin-top: 0.25rem; }
+@media (max-width: 1000px) { .content-grid { grid-template-columns: 1fr; } .preview-card { position: static; order: -1; } }
+@media (max-width: 720px) { .form-section.row-2 { grid-template-columns: 1fr; } .form-actions > * { flex: 1; } }
 </style>

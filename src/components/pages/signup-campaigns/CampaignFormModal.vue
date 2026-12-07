@@ -1,6 +1,5 @@
 <template>
-  <AppModal :show="show" width="500px" @close="emit('close')">
-    <template #title>{{ isEdit ? 'Editar campanha' : 'Nova campanha' }}</template>
+  <AppModal :show="show" width="640px" :icon="Megaphone" :title="isEdit ? 'Editar campanha' : 'Nova campanha'" subtitle="Quem se cadastrar pelo link ganha os dias grátis definidos aqui." @close="emit('close')">
 
     <form id="campaign-form" class="campaign-form" novalidate @submit.prevent="submit">
       <FormInput
@@ -26,6 +25,7 @@
         @update:model-value="onCodeInput"
       />
 
+      <div class="date-row">
       <FormInput
         v-model="form.trialDays"
         label="Dias grátis"
@@ -36,11 +36,9 @@
         :required="true"
         :error="errors.trialDays"
         :disabled="saving"
-        hint="Teste na Stripe com cartão obrigatório. Vale para novos cadastros."
+        hint="Cartão obrigatório."
         @update:model-value="clearError('trialDays')"
       />
-
-      <div class="date-row">
         <FormInput
           v-model="form.startsAt"
           label="Início"
@@ -63,27 +61,22 @@
         />
       </div>
 
-      <FormInput
-        v-model="form.active"
-        type="checkbox"
-        name="active"
-        label="Campanha ativa (o link concede o benefício)"
-        :disabled="saving"
-      />
+      <label class="toggle-row"><span><b>Campanha ativa</b><small>Enquanto ativa, o link concede o benefício.</small></span><input v-model="form.active" type="checkbox" role="switch" class="ad-switch" :disabled="saving" /></label>
 
-      <p v-if="generalError" class="general-error" role="alert">{{ generalError }}</p>
+      <AppAlert v-if="generalError" tone="error">{{ generalError }}</AppAlert>
     </form>
 
     <template #footer>
-      <button type="button" class="ad-btn" :disabled="saving" @click="emit('close')">Cancelar</button>
-      <button type="submit" form="campaign-form" class="ad-btn pri" :disabled="saving">
-        {{ saving ? 'Salvando...' : isEdit ? 'Salvar alterações' : 'Criar campanha' }}
-      </button>
+      <AppButton :disabled="saving" @click="emit('close')">Cancelar</AppButton>
+      <AppButton type="submit" form="campaign-form" variant="primary" :loading="saving">{{ isEdit ? 'Salvar alterações' : 'Criar campanha' }}</AppButton>
     </template>
   </AppModal>
 </template>
 
 <script setup>
+import { Megaphone } from 'lucide-vue-next'
+import AppAlert from '@/components/global/AppAlert.vue'
+import AppButton from '@/components/global/AppButton.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import AppModal from '../../global/AppModal.vue'
@@ -191,46 +184,12 @@ async function submit() {
 </script>
 
 <style scoped>
-.campaign-form {
-  display: flex;
-  flex-direction: column;
-}
-.date-row {
-  display: grid;
-  gap: 0 1rem;
-  grid-template-columns: 1fr 1fr;
-}
-.general-error {
-  color: #dc2626;
-  font-size: 0.875rem;
-  margin: 0.5rem 0 0;
-}
-.btn-primary,
-.btn-secondary {
-  border-radius: 0.5rem;
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.625rem 1rem;
-}
-.btn-primary {
-  background: var(--color-primary, #0284c7);
-  border: none;
-  color: #fff;
-}
-.btn-secondary {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  color: var(--gray-700);
-}
-.btn-primary:disabled,
-.btn-secondary:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-@media (max-width: 480px) {
-  .date-row {
-    grid-template-columns: 1fr;
-  }
-}
+.campaign-form { display: flex; flex-direction: column; gap: 0.25rem; }
+.campaign-form :deep(.form-group) { margin-bottom: 0.75rem; }
+.date-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0.875rem; border: 1px solid var(--borda-controle); border-radius: var(--radius-md); cursor: pointer; margin-bottom: 0.5rem; }
+.toggle-row span { display: flex; flex-direction: column; gap: 2px; }
+.toggle-row b { font-size: 0.875rem; font-weight: 600; color: var(--slate-700); }
+.toggle-row small { font-size: 0.75rem; color: var(--slate-500); }
+@media (max-width: 720px) { .date-row { grid-template-columns: 1fr; gap: 0; } }
 </style>

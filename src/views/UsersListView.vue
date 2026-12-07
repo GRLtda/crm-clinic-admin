@@ -1,6 +1,6 @@
 <template>
-  <div class="users-list-view">
-    <AppPageHeader title="Usuários do Sistema" subtitle="Consulte as contas cadastradas na plataforma, suas funções e clínicas." :icon="PageIcon" />
+  <div class="ad-page users-list-view">
+    <AppPageHeader title="Usuários" subtitle="Consulte as contas cadastradas na plataforma, suas funções e clínicas." :icon="PageIcon" />
 
     <AppDataTable
       :columns="columns"
@@ -16,12 +16,13 @@
       <template #filters>
         <SearchInput
           v-model="localSearch"
-          placeholder="Buscar por nome, email, tel..."
+          placeholder="Buscar por nome, e-mail ou telefone"
+          class="grow-search"
         />
         <AppSelect
           v-model="localRole"
           :icon="Filter"
-          defaultOption="Todas as Funções"
+          defaultOption="Todas as funções"
           :options="roleOptions"
         />
         <AppSelect
@@ -33,10 +34,10 @@
       </template>
       <template #cell-name="{ row: user }">
         <div class="user-cell">
-          <AvatarPlaceholder :name="user.name" size="40px" fontSize="0.875rem" />
+          <AvatarPlaceholder :name="user.name" size="36px" fontSize="0.8rem" />
           <div class="user-info">
             <span class="user-name">{{ user.name }}</span>
-            <span class="user-id">ID: {{ user._id }}</span>
+            <span class="user-id ad-mono">{{ user._id }}</span>
             <span v-if="user.signupCampaign?.code" class="campaign-chip">
               {{ campaignLabel(user.signupCampaign.code, user.signupCampaign.label) }}
             </span>
@@ -183,12 +184,13 @@ const formatDate = (dateString) => {
   display: flex;
   flex-direction: column;
 }
+.grow-search { flex: 1 1 260px; width: auto; }
 .user-name {
   font-weight: 500;
-  color: var(--gray-900);
+  color: var(--slate-700);
 }
 .user-id {
-  font-size: 0.875rem;
+  font-size: 0.72rem;
   color: #64748b;
 }
 

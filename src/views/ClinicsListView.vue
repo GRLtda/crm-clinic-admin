@@ -2,7 +2,7 @@
   <div class="ad-page clinics-list-view">
     <AppPageHeader title="Clínicas" subtitle="Acompanhe as clínicas, seus planos e o status da assinatura.">
       <template #actions>
-        <AppButton variant="primary" to="/invitations"><UserPlus :size="16" />Convidar clínica</AppButton>
+        <AppButton variant="primary" :to="{ path: '/invitations', query: { novo: '1' } }"><UserPlus :size="16" />Convidar clínica</AppButton>
       </template>
     </AppPageHeader>
 

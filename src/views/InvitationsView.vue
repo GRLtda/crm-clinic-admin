@@ -1,10 +1,10 @@
 <template>
-    <div class="invitations-list-view">
-      <AppPageHeader title="Convites de Registro" subtitle="Convide novos usuários e acompanhe os convites pendentes." :icon="PageIcon">
+    <div class="ad-page invitations-list-view">
+      <AppPageHeader title="Convites" subtitle="Convide novos usuários e acompanhe os convites pendentes." :icon="PageIcon">
         <template #actions>
           <button class="ad-btn pri" @click="isInviteModalOpen = true">
-            <UserPlus :size="18" />
-            Convidar Usuário
+            <UserPlus :size="16" />
+            Convidar usuário
           </button>
         </template>
       </AppPageHeader>
@@ -30,7 +30,7 @@
         </template>
         <template #cell-email="{ row: invite }"><span class="email-cell">{{ invite.email }}</span></template>
         <template #cell-phone="{ row: invite }">{{ invite.phone || 'N/A' }}</template>
-        <template #cell-plan="{ row: invite }"><span class="plan-cell">{{ invite.plan }}</span></template>
+        <template #cell-plan="{ row: invite }"><span class="ad-tag">{{ invite.plan }}</span></template>
         <template #cell-status="{ row: invite }">
           <StatusBadge
             :variant="invite.status === 'pending' ? 'neutral' : 'success'"
@@ -41,11 +41,12 @@
         <template #cell-actions="{ row: invite }">
           <button
             v-if="invite.status === 'pending'"
-            class="btn-action-delete"
+            class="ad-btn ghost sm icon del"
             title="Excluir convite"
+            :aria-label="`Excluir convite de ${invite.email}`"
             @click="handleDelete(invite._id, invite.email)"
           >
-            <Trash2 :size="18" />
+            <Trash2 :size="16" />
           </button>
         </template>
       </AppDataTable>
@@ -68,6 +69,7 @@
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
 import { MailPlus as PageIcon } from 'lucide-vue-next'
   import { onMounted, ref, watch } from 'vue'
+  import { useRoute } from 'vue-router'
   import { useInvitationsStore } from '../stores/invitations.js'
   import { UserPlus, Trash2, Filter, MailX } from 'lucide-vue-next'
   import AppPagination from '../components/global/AppPagination.vue'
@@ -78,9 +80,11 @@ import { MailPlus as PageIcon } from 'lucide-vue-next'
   import ShowInviteLinkModal from '../components/pages/invitations/ShowInviteLinkModal.vue'
   
   const store = useInvitationsStore()
+  const route = useRoute()
   const skeletonRows = ref(10)
   
-  const isInviteModalOpen = ref(false)
+  // /invitations?novo=1 (botão "Convidar clínica" da lista de clínicas) já abre o formulário.
+  const isInviteModalOpen = ref(route.query.novo === '1')
   const isLinkModalOpen = ref(false)
   const generatedInvitation = ref(null)
   
@@ -181,6 +185,7 @@ import { MailPlus as PageIcon } from 'lucide-vue-next'
   }
   
   /* Botão de Deletar */
+  .del { color: var(--erro-texto); }
   .btn-action-delete {
     background: transparent;
     border: none;
