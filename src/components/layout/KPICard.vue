@@ -30,7 +30,7 @@ defineProps({
   },
   // Linha pequena abaixo do valor (ex.: "2 vencem em 7 dias"); `tone` colore a dica.
   hint: { type: String, default: '' },
-  tone: { type: String, default: 'neutral' } // neutral | warning | danger
+  tone: { type: String, default: 'neutral' } // neutral | success | warning | danger
 })
 </script>
 
@@ -95,6 +95,7 @@ defineProps({
 .kpi-hint { font-size: 0.85rem; font-weight: 500; color: #64748b; margin-top: -0.35rem; }
 .kpi-hint.tone-warning { color: #a16207; }
 .kpi-hint.tone-danger { color: #b91c1c; }
+.kpi-hint.tone-success { color: #15803d; }
 
 .kpi-trend {
   display: flex;

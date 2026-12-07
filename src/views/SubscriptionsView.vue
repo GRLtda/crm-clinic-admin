@@ -1,7 +1,11 @@
 <template>
   <div class="subscriptions-view">
     <!-- Header da Página -->
-    <AppPageHeader title="Assinaturas" subtitle="Gerencie as assinaturas das clínicas." :icon="PageIcon" />
+    <AppPageHeader title="Assinaturas" subtitle="Gerencie as assinaturas das clínicas." :icon="PageIcon">
+      <template v-if="isSuperAdmin" #actions>
+        <AppButton to="/finance" variant="secondary" size="sm">Cobranças e reembolsos na Central Financeira</AppButton>
+      </template>
+    </AppPageHeader>
 
     <!-- Cards de Resumo -->
     <div class="summary-cards">
@@ -421,6 +425,8 @@
 
 <script setup>
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
+import AppButton from '@/components/global/AppButton.vue'
+import { useAuthStore } from '@/stores/auth'
 import { CreditCard as PageIcon } from 'lucide-vue-next'
 import { ref, onMounted, computed } from 'vue'
 import { useSubscriptionsStore } from '../stores/subscriptions.js'
@@ -441,6 +447,8 @@ import {
   Calendar
 } from 'lucide-vue-next'
 
+// A Central Financeira (cobranças e reembolsos) é exclusiva de super admin.
+const isSuperAdmin = computed(() => useAuthStore().user?.role === 'super admin')
 const store = useSubscriptionsStore()
 const clinicsStore = useClinicsStore()
 

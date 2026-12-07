@@ -18,6 +18,7 @@
 | sem título | Dashboard | `/` |
 | Gestão | Clínicas ▾ | Todas as clínicas (`/clinics`), Assinaturas (`/subscriptions`), Armazenamento (`/storage`, admin) |
 | Gestão | Usuários ▾ | Usuários (`/users`), Convites (`/invitations`) |
+| Gestão | Central Financeira | `/finance` (super admin) |
 | Gestão | Campanhas | `/campaigns` |
 | Gestão | Comunicação ▾ | Notificações (`/notifications`), WhatsApp (`/whatsapp`), Avaliações (`/surveys`) |
 | Gestão | Auditoria ▾ | Sistema (`/audit/system`, admin), Financeira (`/audit/financial`, super admin) |

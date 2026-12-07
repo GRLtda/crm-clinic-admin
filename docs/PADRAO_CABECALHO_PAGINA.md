@@ -30,6 +30,7 @@
 | Campanhas (`/campaigns`) | `Megaphone` |
 | Armazenamento (`/storage`) | `HardDrive` |
 | Assinaturas (`/subscriptions`) | `CreditCard` |
+| Central Financeira (`/finance`) | `Landmark` |
 | Planos (`/plans`) | `Layers` |
 | Equipe Admin (`/team`) | `ShieldCheck` |
 | Notificações (`/notifications`) | `Bell` |

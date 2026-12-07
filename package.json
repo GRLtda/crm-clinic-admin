@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test:storage": "vitest run",
+    "test:finance": "vitest run tests/finance.spec.js",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

@@ -27,6 +27,7 @@ import {
   MessageSquareHeart,
   ClipboardList
   , BookOpen
+  , Landmark
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -161,6 +162,7 @@ const sidebarSections = computed(() => {
       links: [
         { icon: Building, text: 'Clínicas', key: 'clinicas', children: clinicChildren },
         { icon: Users, text: 'Usuários', key: 'usuarios', children: userChildren },
+        ...(isSuper ? [{ icon: Landmark, text: 'Central Financeira', to: '/finance' }] : []),
         { icon: Megaphone, text: 'Campanhas', to: '/campaigns' },
         ...(isAdmin ? [{ icon: BookOpen, text: 'Blog', to: '/blog' }] : []),
         { icon: Send, text: 'Comunicação', key: 'comunicacao', children: communicationChildren },

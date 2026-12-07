@@ -102,6 +102,12 @@ const routes = [
         }
       },
       {
+        path: '/finance',
+        name: 'finance',
+        component: () => import('../views/FinanceView.vue'),
+        meta: { title: 'Central Financeira', roles: ['super admin'] }
+      },
+      {
         path: '/whatsapp',
         name: 'whatsapp-connection',
         component: () => import('../views/WhatsappView.vue'),
