@@ -42,11 +42,11 @@
     font-weight: 500;
     text-align: left;
     border: none;
-    border-radius: 0.375rem; /* 6px */
+    border-radius: var(--radius-sm);
     cursor: pointer;
     transition: background-color 0.2s ease;
     background-color: transparent;
-    color: #333;
+    color: var(--slate-700);
   }
   
   .icon {

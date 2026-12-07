@@ -61,31 +61,42 @@ const getGradient = (ctx, chartArea, colorStart, colorEnd) => {
   return gradient
 }
 
+// Ordem fixa das séries (validada para daltonismo) — docs/STYLE_GUIDE.md › Gráficos.
+const SERIES = ['#0057ff', '#e8590c', '#0f9d8a', '#9b5de5']
+const hexA = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16)
+  return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`
+}
+
 const chartData = computed(() => {
   return {
     labels: props.categories,
-    datasets: props.series.map(s => ({
-      label: s.name,
-      data: s.data,
-      borderColor: '#3b82f6',
-      backgroundColor: (context) => {
-        const chart = context.chart
-        const { ctx, chartArea } = chart
-        if (!chartArea) return null
-        return getGradient(ctx, chartArea, 'rgba(59, 130, 246, 0.0)', 'rgba(59, 130, 246, 0.2)')
-      },
-      tension: 0.4,
-      fill: true,
-      pointRadius: 4,
-      pointHoverRadius: 6,
-      pointBackgroundColor: '#3b82f6',
-      pointBorderColor: '#fff',
-      pointBorderWidth: 2
-    }))
+    datasets: props.series.map((s, i) => {
+      const color = s.color || SERIES[i % SERIES.length]
+      return {
+        label: s.name,
+        data: s.data,
+        borderColor: color,
+        borderWidth: 2,
+        backgroundColor: (context) => {
+          const { ctx, chartArea } = context.chart
+          if (!chartArea || i > 0) return 'transparent'
+          return getGradient(ctx, chartArea, hexA(color, 0), hexA(color, 0.16))
+        },
+        tension: 0.35,
+        fill: i === 0,
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        pointHitRadius: 12,
+        pointBackgroundColor: color,
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+      }
+    }),
   }
 })
 
-const chartOptions = {
+const chartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
   plugins: {
@@ -98,27 +109,28 @@ const chartOptions = {
       borderWidth: 1,
       padding: 12,
       cornerRadius: 8,
-      displayColors: false,
+      displayColors: props.series.length > 1,
+      titleFont: { family: "'DM Sans', sans-serif", weight: '600' },
+      bodyFont: { family: "'DM Sans', sans-serif" },
     }
   },
   scales: {
     y: {
       beginAtZero: true,
       grid: {
-        color: '#f1f5f9',
-        borderDash: [5, 5]
+        color: '#edf2f7'
       },
       ticks: {
-        font: { family: "'Montserrat', sans-serif", size: 11 },
-        color: '#94a3b8'
+        font: { family: "'DM Sans', sans-serif", size: 11 },
+        color: '#64748b'
       },
       border: { display: false }
     },
     x: {
       grid: { display: false },
       ticks: {
-        font: { family: "'Montserrat', sans-serif", size: 11 },
-        color: '#94a3b8'
+        font: { family: "'DM Sans', sans-serif", size: 11 },
+        color: '#64748b'
       },
       border: { display: false }
     }
@@ -127,53 +139,14 @@ const chartOptions = {
     intersect: false,
     mode: 'index',
   }
-}
+}))
 </script>
 
 <style scoped>
-.chart-card {
-  background-color: var(--branco);
-  border: 1px solid #f3f4f6;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-  transition: all 0.3s ease;
-}
-
-.chart-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-  border-color: #e5e7eb;
-}
-
-.chart-card.bare {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  box-shadow: none;
-  transform: none;
-}
-
-.chart-header {
-  margin-bottom: 1.5rem;
-}
-
-.chart-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--preto);
-  margin: 0;
-  font-family: var(--fonte-titulo);
-  letter-spacing: -0.01em;
-}
-
-.chart-body {
-  flex-grow: 1;
-  min-height: 300px;
-  position: relative;
-}
+.chart-card { background: var(--branco); border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); box-shadow: var(--shadow-card); display: flex; flex-direction: column; height: 100%; min-width: 0; }
+.chart-card.bare { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.chart-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--borda-separacao); }
+.chart-title { font-size: 0.9375rem; font-weight: 600; color: var(--slate-900); margin: 0; }
+.chart-body { flex-grow: 1; min-height: 260px; position: relative; padding: 1.25rem; }
+.chart-card.bare .chart-body { padding: 0; }
 </style>

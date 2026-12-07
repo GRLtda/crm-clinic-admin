@@ -221,7 +221,7 @@ async function submit() {
 .btn-secondary {
   background: #fff;
   border: 1px solid #e5e7eb;
-  color: #374151;
+  color: var(--gray-700);
 }
 .btn-primary:disabled,
 .btn-secondary:disabled {

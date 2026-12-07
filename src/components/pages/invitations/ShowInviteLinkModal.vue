@@ -78,7 +78,7 @@
   <style scoped>
   .modal-subtitle {
     font-size: 0.875rem;
-    color: #6b7280;
+    color: #64748b;
     margin-top: -0.5rem;
     margin-bottom: 1.5rem;
     line-height: 1.5;
@@ -99,7 +99,7 @@
     flex: 1;
     padding: 0.75rem 1rem;
     font-size: 0.875rem;
-    font-family: monospace;
+    font-family: var(--fonte-mono);
     color: #111;
     background-color: #f8f9fa;
     border: 1px solid #ced4da;
@@ -128,7 +128,7 @@
     color: var(--color-primary, #0284c7);
   }
   .copy-button:deep(svg.icon-check) {
-    color: #16a34a; /* Verde sucesso */
+    color: var(--sucesso-texto); /* Verde sucesso */
   }
   
   

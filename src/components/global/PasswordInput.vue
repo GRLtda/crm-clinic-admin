@@ -135,14 +135,14 @@ function handleInput(event) {
   border-radius: 0.75rem;
   border: 1px solid #e5e7eb;
   background-color: white;
-  font-size: 1rem;
+  font-size: 0.875rem;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 .form-input:focus {
   outline: none;
-  border-color: #3b82f6; /* Fallback for var(--azul-principal) */
+  border-color: #0057ff; /* Fallback for var(--azul-principal) */
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
 }
 .visibility-toggle {
@@ -153,7 +153,7 @@ function handleInput(event) {
   background: none;
   border: none;
   cursor: pointer;
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 /* 2. Lógica da animação de altura (max-height) */

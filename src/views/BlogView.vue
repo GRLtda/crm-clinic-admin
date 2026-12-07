@@ -279,7 +279,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #2563eb;
+  color: #0057ff;
   font-size: 13px;
   text-decoration: none;
 }
@@ -296,7 +296,7 @@ onBeforeUnmount(() => {
   padding: 16px;
   border: 1px solid #fecaca;
   border-radius: 12px;
-  color: #b91c1c;
+  color: var(--erro-texto);
   margin-bottom: 20px;
 }
 @media (max-width: 700px) {

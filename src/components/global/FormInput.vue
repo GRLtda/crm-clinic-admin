@@ -2,7 +2,7 @@
 import { formatPhone } from '../../directives/phone-mask.js'
 import { formatCPF } from '../../directives/cpf-mask.js'
 import { formatCNPJ } from '../../directives/cnpj-mask.js'
-import { Check } from 'lucide-vue-next' // ✨ Importa o ícone
+import { Check, CircleAlert } from 'lucide-vue-next'
 import { ref, useId, computed } from 'vue'
 
 const props = defineProps({
@@ -118,69 +118,27 @@ function handleBlur(event) {
       :aria-invalid="error ? 'true' : undefined"
       :aria-describedby="error ? `${inputId}-error` : undefined"
     />
-    <p v-if="error && type !== 'checkbox'" :id="`${inputId}-error`" class="field-error" role="alert">{{ error }}</p>
+    <p v-if="error && type !== 'checkbox'" :id="`${inputId}-error`" class="field-error" role="alert"><CircleAlert :size="14" aria-hidden="true" />{{ error }}</p>
     <p v-else-if="hint && type !== 'checkbox'" class="field-hint">{{ hint }}</p>
   </div>
 </template>
 
 <style scoped>
-/* Estilos permanecem os mesmos */
-.form-group {
-  text-align: left;
-  margin-bottom: 1.25rem;
-}
-.form-label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  width: 100%;
-}
+.form-group { text-align: left; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.form-label { display: block; font-weight: 600; font-size: 0.8125rem; color: var(--slate-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
 .form-input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid #e5e7eb;
-  background-color: var(--branco);
-  font-size: 1rem;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  width: 100%; min-height: 42px; padding: 0 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--borda-controle);
+  background: var(--branco); color: var(--slate-900); font: inherit; font-size: 0.875rem; transition: border-color .15s, box-shadow .15s;
 }
-.form-input:focus {
-  outline: none;
-  border-color: var(--azul-principal);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
-}
-.form-input:disabled {
-  background-color: #f3f4f6;
-  color: #9ca3af;
-  cursor: not-allowed;
-}
-.required-asterisk {
-  color: #ef4444;
-  margin-left: 0.25rem;
-}
-.form-input.has-error {
-  border-color: #ef4444;
-}
-.form-input.has-error:focus {
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
-}
-.field-error,
-.field-hint {
-  font-size: 0.8rem;
-  margin: 0.35rem 0 0;
-}
-.field-error {
-  color: #dc2626;
-}
-.field-hint {
-  color: #6b7280;
-}
+.form-input:hover:not(:disabled) { border-color: var(--borda-hover); }
+.form-input:focus { outline: none; border-color: var(--azul-principal); box-shadow: var(--shadow-foco); }
+.form-input:disabled { background: var(--cinza-claro); color: var(--cinza-texto); cursor: not-allowed; }
+.form-input::placeholder { color: var(--slate-400); }
+.required-asterisk { color: var(--erro-texto); margin-left: 0.2rem; }
+.form-input.has-error { border-color: var(--borda-erro); box-shadow: var(--shadow-erro); }
+.field-error, .field-hint { font-size: 0.75rem; margin: 0; }
+.field-error { display: flex; align-items: center; gap: 6px; color: var(--erro-texto); font-weight: 500; }
+.field-hint { color: var(--slate-500); }
 
 /* --- Styled Custom Checkbox --- */
 .checkbox-group {
@@ -212,7 +170,7 @@ function handleBlur(event) {
 .custom-checkbox-box {
   width: 1.25rem;
   height: 1.25rem;
-  border: 2px solid #e5e7eb;
+  border: 1.5px solid var(--borda-hover);
   border-radius: 6px;
   background-color: var(--branco);
   display: flex;
@@ -232,7 +190,7 @@ function handleBlur(event) {
 
 /* Estado Disabled */
 .hidden-native-checkbox:disabled + .custom-checkbox-box {
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
   border-color: #d1d5db;
   cursor: not-allowed;
 }

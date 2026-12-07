@@ -233,7 +233,7 @@ const getNpsTextClass = (score) => {
 /* Globals & Layout */
 .surveys-view {
   font-family: inherit;
-  color: #111827;
+  color: var(--gray-900);
 }
 
 .header-area {
@@ -253,14 +253,14 @@ const getNpsTextClass = (score) => {
 
 .page-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
-  color: #111827;
+  color: var(--gray-900);
 }
 
 .page-subtitle {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
   margin-top: 0.25rem;
   margin-bottom: 0;
 }
@@ -275,8 +275,8 @@ const getNpsTextClass = (score) => {
   background-color: #ffffff;
   padding: 0.75rem 1.5rem;
   border-radius: 0.75rem;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--borda-superficie);
+  box-shadow: var(--shadow-card);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -286,8 +286,8 @@ const getNpsTextClass = (score) => {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.5rem;
-  background-color: #eef2ff;
-  color: #4f46e5;
+  background-color: var(--azul-50);
+  color: #0057ff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -296,7 +296,7 @@ const getNpsTextClass = (score) => {
 
 .stat-label {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #64748b;
   font-weight: 500;
   margin: 0;
 }
@@ -304,7 +304,7 @@ const getNpsTextClass = (score) => {
 .stat-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--gray-900);
   margin: 0;
 }
 
@@ -313,9 +313,8 @@ const getNpsTextClass = (score) => {
 }
 .loading-state, .empty-state {
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.75rem;
-}
+  border: 1px solid var(--borda-superficie);
+  border-radius: 0.75rem; box-shadow: var(--shadow-card);}
 
 .loading-state, .empty-state {
   display: flex;
@@ -346,7 +345,7 @@ const getNpsTextClass = (score) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #9ca3af;
+  color: #94a3b8;
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
@@ -354,12 +353,12 @@ const getNpsTextClass = (score) => {
 .empty-state h3 {
   font-size: 1.125rem;
   font-weight: 500;
-  color: #111827;
+  color: var(--gray-900);
   margin: 0 0 0.25rem 0;
 }
 
 .empty-state p {
-  color: #6b7280;
+  color: #64748b;
   max-width: 24rem;
   margin: 0;
 }
@@ -375,8 +374,8 @@ const getNpsTextClass = (score) => {
 
 .col-id {
   width: 3rem;
-  color: #9ca3af;
-  font-family: monospace;
+  color: #94a3b8;
+  font-family: var(--fonte-mono);
   font-size: 0.875rem;
 }
 
@@ -385,7 +384,7 @@ const getNpsTextClass = (score) => {
 }
 
 .text-muted {
-  color: #6b7280;
+  color: #64748b;
   font-size: 0.875rem;
 }
 
@@ -400,8 +399,8 @@ const getNpsTextClass = (score) => {
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background-color: #eef2ff;
-  color: #4f46e5;
+  background-color: var(--azul-50);
+  color: #0057ff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -412,12 +411,12 @@ const getNpsTextClass = (score) => {
 .user-name {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #111827;
+  color: var(--gray-900);
   transition: color 0.2s ease;
 }
 
 .data-row:hover .user-name {
-  color: #4f46e5;
+  color: #0057ff;
 }
 
 /* Badges */
@@ -445,13 +444,13 @@ const getNpsTextClass = (score) => {
 
 .badge-recep {
   background-color: #eff6ff;
-  color: #1d4ed8;
+  color: #0047d6;
   border-color: #bfdbfe;
 }
 
 .badge-dono {
   background-color: #faf5ff;
-  color: #7e22ce;
+  color: var(--roxo-texto);
   border-color: #e9d5ff;
 }
 
@@ -471,7 +470,7 @@ const getNpsTextClass = (score) => {
 .nps-score {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--gray-700);
 }
 
 .dot-red { background-color: #ef4444; }
@@ -514,14 +513,14 @@ const getNpsTextClass = (score) => {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--borda-separacao);
   background-color: #ffffff;
 }
 
 .sidebar-header h2 {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--gray-900);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -529,13 +528,13 @@ const getNpsTextClass = (score) => {
 }
 
 .sidebar-header h2 i {
-  color: #4f46e5;
+  color: #0057ff;
   margin-top: 0.25rem;
 }
 
 .close-btn {
   padding: 0.5rem;
-  color: #9ca3af;
+  color: #94a3b8;
   background: none;
   border: none;
   border-radius: 0.5rem;
@@ -548,7 +547,7 @@ const getNpsTextClass = (score) => {
 
 .close-btn:hover {
   color: #4b5563;
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
 }
 
 .sidebar-content {
@@ -561,7 +560,7 @@ const getNpsTextClass = (score) => {
 .user-profile-section {
   padding: 1.5rem;
   background-color: #ffffff;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--borda-separacao);
 }
 
 .profile-header {
@@ -575,8 +574,8 @@ const getNpsTextClass = (score) => {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
-  background-color: #eef2ff;
-  color: #4f46e5;
+  background-color: var(--azul-50);
+  color: #0057ff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -586,14 +585,14 @@ const getNpsTextClass = (score) => {
 
 .profile-info h3 {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--gray-900);
   margin: 0 0 0.25rem 0;
 }
 
 .profile-meta {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -613,7 +612,7 @@ const getNpsTextClass = (score) => {
 .nps-label {
   font-size: 0.75rem;
   font-weight: 500;
-  color: #6b7280;
+  color: #64748b;
 }
 
 .nps-value-wrapper {
@@ -629,7 +628,7 @@ const getNpsTextClass = (score) => {
 
 .nps-max {
   font-size: 0.875rem;
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 /* QA Section */
@@ -643,17 +642,17 @@ const getNpsTextClass = (score) => {
 .qa-item h4 {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--gray-900);
   margin: 0 0 0.5rem 0;
 }
 
 .qa-item p {
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--gray-700);
   background-color: #ffffff;
   padding: 0.75rem;
   border-radius: 0.5rem;
-  border: 1px solid #f3f4f6;
+  border: 1px solid #f1f5f9;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   line-height: 1.625;
   margin: 0;
@@ -672,10 +671,10 @@ const getNpsTextClass = (score) => {
 
 .lgpd-section h4 {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #9ca3af;
+  color: #94a3b8;
   margin: 0 0 0.75rem 0;
   display: flex;
   align-items: center;
@@ -686,11 +685,11 @@ const getNpsTextClass = (score) => {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
   padding: 0.75rem;
   border-radius: 0.5rem;
   font-size: 0.75rem;
-  font-family: monospace;
+  font-family: var(--fonte-mono);
   color: #4b5563;
   word-break: break-all;
 }

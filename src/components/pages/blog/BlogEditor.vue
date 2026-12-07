@@ -806,7 +806,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   color: #1e293b;
-  background: #f3f4f6;
+  background: #f1f5f9;
 }
 .field-error {
   font-size: 13px;
@@ -842,10 +842,9 @@ onBeforeUnmount(() => {
 .article-preview {
   width: 100%;
   height: 70dvh;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borda-superficie);
   border-radius: 12px;
-  background: #fff;
-}
+  background: #fff; box-shadow: var(--shadow-card);}
 .dialog-actions {
   justify-content: flex-end;
   margin-top: 24px;
@@ -873,15 +872,14 @@ onBeforeUnmount(() => {
   margin-bottom: 24px;
 }
 .media-option {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borda-superficie);
   padding: 8px;
   border-radius: 12px;
   background: #fff;
   color: #1e293b;
   text-align: left;
   min-width: 0;
-  cursor: pointer;
-}
+  cursor: pointer; box-shadow: var(--shadow-card);}
 .media-option.selected {
   outline: 2px solid var(--azul-principal);
 }

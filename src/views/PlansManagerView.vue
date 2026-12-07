@@ -243,7 +243,7 @@ onMounted(() => {
 
 .page-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1e293b;
 }
 
@@ -255,7 +255,7 @@ onMounted(() => {
 
 .plan-card {
   background: white;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--borda-superficie);
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
@@ -305,8 +305,8 @@ onMounted(() => {
 }
 
 .module-tag.active {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--sucesso-fundo);
+  color: var(--sucesso-texto);
 }
 
 .plan-actions {
@@ -316,7 +316,7 @@ onMounted(() => {
 }
 
 .btn-primary {
-  background: #2563eb;
+  background: #0057ff;
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -329,7 +329,7 @@ onMounted(() => {
   flex: 1;
   padding: 0.5rem;
   border-radius: 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--borda-superficie);
   cursor: pointer;
   background: white;
 }
@@ -387,7 +387,7 @@ onMounted(() => {
 
 .form-section {
   margin-top: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--borda-superficie);
   padding-top: 1rem;
 }
 
@@ -405,7 +405,7 @@ onMounted(() => {
 }
 
 .btn-save {
-  background: #2563eb;
+  background: #0057ff;
   color: white;
   border: none;
   padding: 0.5rem 1.5rem;

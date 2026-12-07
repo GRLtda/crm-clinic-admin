@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import axios from 'axios'
 import { useAuthStore } from './auth.js'
-import { useToast } from 'vue-toastification'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
@@ -14,7 +13,6 @@ export const useDashboardStore = defineStore('dashboard-admin', () => {
   const summary = ref(null)
 
   const authStore = useAuthStore()
-  const toast = useToast()
   let requestId = 0
 
   /** @param {'7d'|'1m'|'6m'|'12m'} period */
@@ -30,7 +28,6 @@ export const useDashboardStore = defineStore('dashboard-admin', () => {
       if (current !== requestId) return
       console.error('Erro ao buscar resumo do dashboard:', err)
       error.value = 'Não foi possível carregar os dados do dashboard.'
-      toast.error(error.value)
       summary.value = null
     } finally {
       if (current === requestId) loading.value = false

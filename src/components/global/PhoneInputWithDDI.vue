@@ -285,7 +285,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   width: 100%;
-  height: 48px;
+  height: 42px;
   background-color: var(--branco);
   border: 1px solid #e5e7eb;
   border-radius: 0.75rem;
@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
 
 .styled-wrapper:focus-within,
 .styled-wrapper.is-focused {
-  border-color: var(--azul-principal, #3b82f6);
+  border-color: var(--azul-principal, #0057ff);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
 }
 
@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
 }
 
 .styled-wrapper.is-disabled {
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
   cursor: not-allowed;
 }
 
@@ -366,7 +366,7 @@ onBeforeUnmount(() => {
   background: transparent;
   padding: 0 1rem 0 0;
   height: 100%;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: #111827;
   outline: none;
   border-top-right-radius: 0.75rem;
@@ -375,7 +375,7 @@ onBeforeUnmount(() => {
 }
 
 .phone-input::placeholder {
-  color: #9ca3af;
+  color: #94a3b8;
 }
 
 /* Dropdown Menu */
@@ -411,12 +411,12 @@ onBeforeUnmount(() => {
 }
 
 .country-item:hover {
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
 }
 
 .country-item.is-selected {
   background-color: #eff6ff;
-  color: var(--azul-principal, #3b82f6);
+  color: var(--azul-principal, #0057ff);
 }
 
 .flag-icon-small {
@@ -436,14 +436,14 @@ onBeforeUnmount(() => {
 
 .country-ddi {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: #64748b;
 }
 
 .no-results {
   padding: 1rem;
   text-align: center;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
 }
 
 .error-text {

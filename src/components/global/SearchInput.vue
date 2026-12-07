@@ -2,7 +2,8 @@
     <div class="search-input-wrapper">
       <Search :size="18" class="search-icon" />
       <input
-        type="text"
+        type="search"
+        :aria-label="ariaLabel || placeholder"
         :placeholder="placeholder"
         :value="modelValue"
         @input="$emit('update:modelValue', $event.target.value)"
@@ -22,54 +23,22 @@
     placeholder: {
       type: String,
       default: 'Buscar...'
-    }
+    },
+    ariaLabel: { type: String, default: '' }
   })
   
   defineEmits(['update:modelValue'])
   </script>
   
   <style scoped>
-.search-input-wrapper {
-  position: relative;
-  width: 320px;
+.search-input-wrapper { position: relative; width: 320px; max-width: 100%; }
+.search-icon { position: absolute; top: 50%; left: 0.75rem; transform: translateY(-50%); color: var(--slate-400); pointer-events: none; }
+.search-input {
+  width: 100%; min-height: 42px; padding: 0 0.875rem 0 2.375rem; font: inherit; font-size: 0.875rem; color: var(--slate-900);
+  background: var(--branco); border: 1px solid var(--borda-controle); border-radius: var(--radius-md); transition: border-color .15s, box-shadow .15s;
 }
-  .search-icon {
-    position: absolute;
-    top: 50%;
-    left: 0.875rem; /* 14px */
-    transform: translateY(-50%);
-    color: #9ca3af; /* Cinza */
-    pointer-events: none; /* Permite clicar no input através do ícone */
-  }
-  
-  .search-input {
-    width: 100%;
-    padding: 0.625rem 1rem 0.625rem 2.5rem; /* 10px 16px 10px 40px */
-    font-size: 0.875rem; /* 14px */
-    line-height: 1.5;
-    color: #111;
-    background-color: #fff;
-    border: 1px solid #d1d5db; /* Borda cinza */
-    border-radius: 0.5rem; /* 8px */
-    transition:
-      border-color 0.15s ease-in-out,
-      box-shadow 0.15s ease-in-out;
-    box-sizing: border-box;
-  }
-  
-  .search-input:focus {
-    outline: none;
-    border-color: var(--color-primary, #007bff);
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-  }
-  
-  .search-input::placeholder {
-    color: #9ca3af;
-  }
-
-  @media (max-width: 768px) {
-  .search-input-wrapper {
-    width: 100%;
-  }
-}
-  </style>
+.search-input:hover { border-color: var(--borda-hover); }
+.search-input:focus { outline: none; border-color: var(--azul-principal); box-shadow: var(--shadow-foco); }
+.search-input::placeholder { color: var(--slate-400); }
+@media (max-width: 720px) { .search-input-wrapper { width: 100%; } }
+</style>

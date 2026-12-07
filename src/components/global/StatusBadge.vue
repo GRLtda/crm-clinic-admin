@@ -1,77 +1,22 @@
 <template>
-    <span :class="['status-badge', variantClass]">
-      <span class="dot"></span>
-      {{ label }}
-    </span>
-  </template>
-  
-  <script setup>
-  import { computed } from 'vue'
-  
-  const props = defineProps({
-    variant: {
-      type: String,
-      default: 'neutral' // 'success', 'danger', 'warning', 'neutral'
-    },
-    label: {
-      type: String,
-      required: true
-    }
-  })
-  
-  const variantClass = computed(() => `variant-${props.variant}`)
-  </script>
-  
-  <style scoped>
-  .status-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.25rem 0.625rem; /* 4px 10px */
-    font-size: 0.75rem; /* 12px */
-    font-weight: 500;
-    border-radius: 9999px; /* Pill shape */
-    white-space: nowrap;
-  }
-  
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    margin-right: 0.375rem; /* 6px */
-  }
-  
-  /* Success (Ativo) */
-  .variant-success {
-    background-color: #dcfce7; /* Verde claro */
-    color: #166534; /* Verde escuro */
-  }
-  .variant-success .dot {
-    background-color: #22c55e; /* Verde */
-  }
-  
-  /* Danger (Inativo) */
-  .variant-danger {
-    background-color: #fee2e2; /* Vermelho claro */
-    color: #991b1b; /* Vermelho escuro */
-  }
-  .variant-danger .dot {
-    background-color: #ef4444; /* Vermelho */
-  }
-  
-  .variant-warning {
-    background-color: #fef3c7;
-    color: #92400e;
-  }
-  .variant-warning .dot {
-    background-color: #f59e0b;
-  }
+  <span :class="['status-badge', `variant-${variant}`]">{{ label }}</span>
+</template>
 
-  /* Neutral */
-  .variant-neutral {
-    background-color: #f3f4f6; /* Cinza claro */
-    color: #4b5563; /* Cinza escuro */
-  }
-  .variant-neutral .dot {
-    background-color: #9ca3af; /* Cinza */
-  }
-  </style>
+<script setup>
+// Status sempre com palavra + cor (nunca só cor). Ver docs/STYLE_GUIDE.md.
+defineProps({
+  variant: { type: String, default: 'neutral' }, // success | danger | warning | neutral | info | violet
+  label: { type: String, required: true },
+})
+</script>
+
+<style scoped>
+.status-badge { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: currentColor; flex: none; }
+.variant-success { background: var(--sucesso-fundo); color: var(--sucesso-texto); }
+.variant-warning { background: var(--atencao-fundo); color: var(--atencao-texto); }
+.variant-danger { background: var(--erro-fundo); color: var(--erro-texto); }
+.variant-info { background: var(--azul-50); color: var(--azul-principal); }
+.variant-violet { background: var(--roxo-fundo); color: var(--roxo-texto); }
+.variant-neutral { background: var(--slate-100); color: var(--slate-500); }
+</style>

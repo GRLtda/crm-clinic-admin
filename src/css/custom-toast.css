@@ -1,67 +1,25 @@
-/* Sobrescreve o container principal do toast */
-.Vue-Toastification__container {
-  right: 1.5rem !important;
-  bottom: 1.5rem !important;
-}
-
-/* Estilo base para cada toast individual */
+/* Toasts — canto inferior direito, cartão branco com ícone colorido (ver docs/STYLE_GUIDE.md). */
+.Vue-Toastification__container { right: 1.5rem !important; bottom: 1.5rem !important; }
 .Vue-Toastification__toast {
-  min-height: 60px;
-  padding: 1rem 1.25rem;
-  border-radius: 0.75rem; /* Bordas mais arredondadas */
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); /* Sombra sutil */
-  border: 1px solid #e5e7eb;
-  background-color: var(--branco);
-  color: #374151; /* Cor de texto mais suave */
-  font-family: var(--fonte-principal);
-  font-weight: 500;
+  width: 360px; max-width: calc(100vw - 2rem); min-height: 56px; padding: 0.875rem 1rem;
+  border-radius: 12px; border: 1px solid var(--borda-superficie); background: var(--branco);
+  box-shadow: var(--shadow-pop); color: var(--slate-900); font-family: var(--fonte-principal);
+  font-size: 0.84rem; font-weight: 500; line-height: 1.45; align-items: flex-start;
 }
-
-/* Remove a barra colorida padrão */
-.Vue-Toastification__toast::before {
-  display: none;
+.Vue-Toastification__toast::before { display: none; }
+.Vue-Toastification__toast-icon { width: 20px !important; height: 20px !important; margin-right: 12px !important; flex: none; }
+.Vue-Toastification__toast--success, .Vue-Toastification__toast--error, .Vue-Toastification__toast--info, .Vue-Toastification__toast--warning, .Vue-Toastification__toast--default {
+  background: var(--branco); border-color: var(--borda-superficie); color: var(--slate-900);
 }
-
-/* Estiliza o ícone que vem por padrão */
-.Vue-Toastification__toast-icon {
-  width: 20px !important;
-  height: 20px !important;
-  margin-right: 12px !important;
+.Vue-Toastification__toast--success .Vue-Toastification__toast-icon { color: var(--sucesso-texto); }
+.Vue-Toastification__toast--error { border-left: 3px solid var(--erro-forte); }
+.Vue-Toastification__toast--error .Vue-Toastification__toast-icon { color: var(--erro-texto); }
+.Vue-Toastification__toast--warning .Vue-Toastification__toast-icon { color: var(--atencao-texto); }
+.Vue-Toastification__toast--info .Vue-Toastification__toast-icon { color: var(--azul-principal); }
+.Vue-Toastification__close-button { color: var(--slate-400); opacity: 1; font-size: 20px; }
+.Vue-Toastification__close-button:hover { color: var(--slate-900); }
+.Vue-Toastification__progress-bar { height: 2px; background: var(--slate-200); }
+@media (max-width: 1023px) {
+  .Vue-Toastification__container { right: 1rem !important; left: 1rem !important; bottom: calc(var(--bottomnav-h) + 0.75rem + env(safe-area-inset-bottom)) !important; }
+  .Vue-Toastification__toast { width: 100%; }
 }
-
-/* Cores específicas para cada tipo de toast */
-.Vue-Toastification__toast--success {
-  background-color: #f0fdf4;
-  border-color: #bbf7d0;
-  color: #15803d;
-}
-.Vue-Toastification__toast--success .Vue-Toastification__toast-icon {
-  color: #22c55e;
-}
-
-.Vue-Toastification__toast--error {
-  background-color: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
-}
-.Vue-Toastification__toast--error .Vue-Toastification__toast-icon {
-  color: #ef4444;
-}
-
-.Vue-Toastification__toast--info {
-  background-color: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1d4ed8;
-}
-.Vue-Toastification__toast--info .Vue-Toastification__toast-icon {
-  color: var(--azul-principal);
-}
-
-/* Estilo do botão de fechar */
-.Vue-Toastification__close-button {
-  color: #9ca3af;
-  opacity: 1;
-}
-.Vue-Toastification__close-button:hover {
-  color: var(--preto);
-} 

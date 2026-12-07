@@ -99,9 +99,9 @@
     display: flex;
     flex-direction: column;
     background-color: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--borda-superficie);
     border-radius: 0.75rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-card);
     transition: box-shadow 0.2s ease;
     overflow: hidden;
     text-decoration: none;
@@ -124,7 +124,7 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background-color: #f3f4f6;
+    background-color: #f1f5f9;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -137,7 +137,7 @@
     border-radius: 50%;
   }
   .logo-placeholder {
-    color: #9ca3af;
+    color: #94a3b8;
   }
   
   .info-header {
@@ -149,7 +149,7 @@
   .clinic-name {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #111827;
+    color: var(--gray-900);
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -179,12 +179,12 @@
     text-transform: capitalize;
   }
 
-  .status-green { color: #166534; background-color: #dcfce7; }
-  .status-blue { color: #1e40af; background-color: #dbeafe; }
+  .status-green { color: var(--sucesso-texto); background-color: var(--sucesso-fundo); }
+  .status-blue { color: #0047d6; background-color: #dbeafe; }
   .status-orange { color: #9a3412; background-color: #ffedd5; }
-  .status-red { color: #991b1b; background-color: #fee2e2; }
-  .status-gray { color: #374151; background-color: #f3f4f6; }
-  .status-purple { color: #6b21a8; background-color: #f3e8ff; border: 1px solid #d8b4fe; }
+  .status-red { color: var(--erro-texto); background-color: #fee2e2; }
+  .status-gray { color: var(--gray-700); background-color: #f1f5f9; }
+  .status-purple { color: #6b21a8; background-color: var(--roxo-fundo); border: 1px solid #d8b4fe; }
   
   .card-body {
     padding: 0 1.5rem 1.5rem;
@@ -199,14 +199,14 @@
   .label {
     font-size: 0.75rem;
     font-weight: 500;
-    color: #6b7280;
+    color: #64748b;
     text-transform: uppercase;
     margin-bottom: 0.25rem;
   }
   .value {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #374151;
+    color: var(--gray-700);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -225,6 +225,6 @@
     align-items: center;
     gap: 0.375rem;
     font-size: 0.75rem;
-    color: #6b7280;
+    color: #64748b;
   }
   </style>

@@ -126,10 +126,10 @@ input[type='radio'] {
   gap: 0.5rem;
   min-height: 44px;
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--gray-700);
   cursor: pointer;
 }
-.within-toggle input { width: 18px; height: 18px; accent-color: #15803d; }
+.within-toggle input { width: 18px; height: 18px; accent-color: var(--sucesso-texto); }
 .clinic-cell { display: flex; align-items: center; gap: 0.625rem; }
 .initial {
   display: grid;
@@ -138,12 +138,12 @@ input[type='radio'] {
   height: 34px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #eef2ff;
-  color: #3b5bdb;
+  background: var(--azul-50);
+  color: var(--azul-principal);
   font-weight: 600;
 }
 .clinic-text { display: flex; flex-direction: column; text-align: left; }
-.clinic-text strong { font-weight: 500; color: #111827; }
+.clinic-text strong { font-weight: 500; color: var(--gray-900); }
 .clinic-text small { font-size: 0.75rem; color: #64748b; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nowrap { white-space: nowrap; }

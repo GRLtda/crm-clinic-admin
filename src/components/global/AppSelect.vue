@@ -157,12 +157,12 @@ function selectOption(option) {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  height: 48px;
+  height: 42px;
   padding: 0 1rem;
   background-color: var(--branco, #fff);
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--borda-controle);
   border-radius: 0.75rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   cursor: pointer;
   text-align: left;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -174,7 +174,7 @@ function selectOption(option) {
 .select-button:focus,
 .select-button:focus-visible {
   outline: none;
-  border-color: var(--azul-principal, #3b82f6);
+  border-color: var(--azul-principal, #0057ff);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
 }
 
@@ -186,7 +186,7 @@ function selectOption(option) {
 }
 
 .select-icon {
-  color: #6b7280;
+  color: #64748b;
   flex-shrink: 0;
 }
 
@@ -227,16 +227,16 @@ function selectOption(option) {
   color: #374151;
 }
 .option-item:hover {
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
 }
 .option-item.is-selected {
   background-color: #eff6ff;
-  color: var(--azul-principal, #3b82f6);
+  color: var(--azul-principal, #0057ff);
 }
 
 .no-options {
   padding: 0.75rem;
-  color: #6b7280;
+  color: #64748b;
   text-align: center;
   font-size: 0.875rem;
 }

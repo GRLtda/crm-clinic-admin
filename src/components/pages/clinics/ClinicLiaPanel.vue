@@ -143,41 +143,41 @@ onBeforeUnmount(() => { version++ })
 <style scoped>
 .clinic-lia { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-.panel-head h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.15rem; color: #111827; }
+.panel-head h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.15rem; color: var(--gray-900); }
 .panel-head p { margin: 0.3rem 0 0; color: #64748b; font-size: 0.9rem; }
 .head-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .period { width: 190px; flex-shrink: 0; }
 .period :deep(.form-group) { margin-bottom: 0; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
-.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.1rem 1.25rem; min-width: 0; }
+.card { background: #fff; border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); padding: 1.1rem 1.25rem; min-width: 0; box-shadow: var(--shadow-card);}
 .card.flush { padding: 1.1rem 0 0; overflow: hidden; }
 .card.flush :deep(.app-data-table) { border: 0; border-radius: 0; border-top: 1px solid #e5e7eb; }
 .card header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.9rem; }
 .card header.pad { padding: 0 1.25rem; }
-.card h3 { margin: 0; font-size: 0.95rem; font-weight: 600; color: #1f2937; }
+.card h3 { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--slate-900); }
 .card header span, .muted { color: #64748b; font-size: 0.82rem; }
-.link { color: #2563eb; font-size: 0.82rem; font-weight: 500; text-decoration: none; }
+.link { color: #0057ff; font-size: 0.82rem; font-weight: 500; text-decoration: none; }
 .link:hover { text-decoration: underline; }
 .chart-box { height: 220px; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .sub { display: block; margin-top: 0.15rem; color: #64748b; font-size: 0.78rem; text-transform: capitalize; }
 .tool-list, .status-list, .error-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
-.tool-top { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: #1f2937; margin-bottom: 0.3rem; }
+.tool-top { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; color: var(--slate-900); margin-bottom: 0.3rem; }
 .tool-top strong { font-weight: 500; }
-.tool-top small { color: #b91c1c; }
+.tool-top small { color: var(--erro-texto); }
 .bar { height: 7px; border-radius: 99px; background: #f1f5f9; overflow: hidden; }
-.bar span { display: block; height: 100%; border-radius: 99px; background: #3b82f6; }
+.bar span { display: block; height: 100%; border-radius: 99px; background: #0057ff; }
 .status-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center; font-size: 0.9rem; color: #475569; }
-.status-list strong { color: #111827; font-weight: 600; }
+.status-list strong { color: var(--gray-900); font-weight: 600; }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
 .dot.success { background: #10b981; } .dot.failed { background: #ef4444; } .dot.pending { background: #f59e0b; } .dot.cancelled { background: #94a3b8; }
 .feedback-line { margin: 0 0 0.8rem; color: #475569; font-size: 0.9rem; }
-.feedback-line strong { color: #111827; }
-.feedback-line .new { color: #b91c1c; font-weight: 500; }
+.feedback-line strong { color: var(--gray-900); }
+.feedback-line .new { color: var(--erro-texto); font-weight: 500; }
 .error-list { gap: 0.55rem; }
 .error-list li { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; padding: 0.5rem 0.7rem; background: #fef2f2; border-radius: 0.6rem; color: #7f1d1d; }
-.error-list li span { color: #b91c1c; }
-.empty { background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; padding: 2rem 1rem; }
-.state-error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 0.6rem; padding: 0.7rem 1rem; font-size: 0.85rem; margin: 0; }
+.error-list li span { color: var(--erro-texto); }
+.empty { background: #fff; border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); padding: 2rem 1rem; box-shadow: var(--shadow-card);}
+.state-error { color: var(--erro-texto); background: #fef2f2; border: 1px solid #fecaca; border-radius: 0.6rem; padding: 0.7rem 1rem; font-size: 0.85rem; margin: 0; }
 @media (max-width: 1000px) { .two { grid-template-columns: 1fr; } }
 </style>

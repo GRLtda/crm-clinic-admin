@@ -105,7 +105,7 @@ watch(search, (value) => {
   padding: 0.5rem 0.75rem;
   border-radius: 10px;
   background: #fef3c7;
-  color: #92400e;
+  color: var(--atencao-texto);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -116,13 +116,13 @@ watch(search, (value) => {
   padding: 0;
   border: 0;
   background: none;
-  color: #111827;
+  color: var(--gray-900);
   font: inherit;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
 }
-.link-btn:hover { color: #1d4ed8; text-decoration: underline; }
+.link-btn:hover { color: #0047d6; text-decoration: underline; }
 .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
 .stack small { font-size: 0.75rem; color: #64748b; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -135,11 +135,11 @@ watch(search, (value) => {
   font-weight: 600;
   white-space: nowrap;
 }
-.chip-dup { padding: 2px 8px; background: #fef3c7; color: #92400e; font-size: 0.6875rem; }
-.chip-success { background: #dcfce7; color: #15803d; }
-.chip-refund { background: #ede9fe; color: #5b21b6; }
-.chip-danger { background: #fee2e2; color: #b91c1c; }
-.chip-warning { background: #fef3c7; color: #92400e; }
+.chip-dup { padding: 2px 8px; background: #fef3c7; color: var(--atencao-texto); font-size: 0.6875rem; }
+.chip-success { background: var(--sucesso-fundo); color: var(--sucesso-texto); }
+.chip-refund { background: var(--roxo-fundo); color: #5b21b6; }
+.chip-danger { background: #fee2e2; color: var(--erro-texto); }
+.chip-warning { background: #fef3c7; color: var(--atencao-texto); }
 .chip-neutral { background: #f1f5f9; color: #475569; }
 .actions { display: inline-flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
 .btn-outline,
@@ -153,8 +153,8 @@ watch(search, (value) => {
   text-decoration: none;
   cursor: pointer;
 }
-.btn-outline { border: 1px solid #e5e7eb; color: #374151; background: #fff; font-weight: 500; }
+.btn-outline { border: 1px solid #e5e7eb; color: var(--gray-700); background: #fff; font-weight: 500; }
 .btn-outline:hover { background: #f8fafc; }
-.btn-refund { border: 0; background: #fef2f2; color: #b91c1c; font-weight: 600; font-family: inherit; }
+.btn-refund { border: 0; background: #fef2f2; color: var(--erro-texto); font-weight: 600; font-family: inherit; }
 .btn-refund:hover { background: #fee2e2; }
 </style>

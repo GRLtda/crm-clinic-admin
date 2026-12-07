@@ -25,11 +25,10 @@
   
   <style scoped>
   .clinic-card-skeleton {
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--borda-superficie);
     border-radius: 0.75rem;
     background-color: #fff;
-    overflow: hidden;
-  }
+    overflow: hidden; box-shadow: var(--shadow-card);}
   .card-header {
     display: flex;
     align-items: center;

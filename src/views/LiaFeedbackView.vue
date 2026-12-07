@@ -157,47 +157,47 @@ onMounted(() => load())
 
 <style scoped>
 .lia-feedback-page { width: 100%; }
-.page-error { margin: 0 0 1rem; padding: 0.7rem 1rem; border: 1px solid #fecaca; border-radius: 0.6rem; background: #fef2f2; color: #b91c1c; font-size: 0.9rem; font-weight: 400; }
-.strong { color: #1f2937; font-weight: 500; }
+.page-error { margin: 0 0 1rem; padding: 0.7rem 1rem; border: 1px solid #fecaca; border-radius: 0.6rem; background: #fef2f2; color: var(--erro-texto); font-size: 0.9rem; font-weight: 400; }
+.strong { color: var(--slate-900); font-weight: 500; }
 
 .kind, .state { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 99px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
-.kind.positive { color: #15803d; background: #dcfce7; }
-.kind.negative { color: #a16207; background: #fef3c7; }
-.kind.report { color: #b91c1c; background: #fee2e2; }
+.kind.positive { color: var(--sucesso-texto); background: var(--sucesso-fundo); }
+.kind.negative { color: var(--atencao-texto); background: #fef3c7; }
+.kind.report { color: var(--erro-texto); background: #fee2e2; }
 .state { color: #475569; background: #f1f5f9; }
-.state.new { color: #1d4ed8; background: #dbeafe; }
-.state.reviewing { color: #a16207; background: #fef3c7; }
-.state.resolved { color: #15803d; background: #dcfce7; }
+.state.new { color: #0047d6; background: #dbeafe; }
+.state.reviewing { color: var(--atencao-texto); background: #fef3c7; }
+.state.resolved { color: var(--sucesso-texto); background: var(--sucesso-fundo); }
 
-.detail { display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.95rem; color: #1f2937; line-height: 1.55; }
+.detail { display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.95rem; color: var(--slate-900); line-height: 1.55; }
 .detail-note { margin: 0; color: #475569; font-weight: 400; }
 .summary { padding: 1rem 1.1rem; border: 1px solid #e5e7eb; border-radius: 0.9rem; background: #f8fafc; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
 .summary dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1.25rem; }
 .summary dt { display: flex; align-items: center; gap: 0.35rem; color: #64748b; font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
-.summary dd { margin: 0.2rem 0 0; color: #1f2937; font-weight: 500; overflow-wrap: anywhere; }
+.summary dd { margin: 0.2rem 0 0; color: var(--slate-900); font-weight: 500; overflow-wrap: anywhere; }
 
 .block { display: flex; flex-direction: column; gap: 0.6rem; }
-.block h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0; color: #1f2937; font-size: 1rem; font-weight: 600; }
-.quote { margin: 0; padding: 0.85rem 1rem; border-left: 4px solid #3b82f6; border-radius: 0 0.6rem 0.6rem 0; background: #eff6ff; color: #1e293b; font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
+.block h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0; color: var(--slate-900); font-size: 1rem; font-weight: 600; }
+.quote { margin: 0; padding: 0.85rem 1rem; border-left: 4px solid #0057ff; border-radius: 0 0.6rem 0.6rem 0; background: #eff6ff; color: #1e293b; font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
 .quote.empty { border-left-color: #cbd5e1; background: #f8fafc; color: #64748b; font-weight: 400; font-style: italic; }
 .turn { padding: 0.85rem 1rem; border: 1px solid #e5e7eb; border-radius: 0.8rem; background: #fff; }
 .turn.lia { background: #f8fafc; }
 .turn .who { display: block; margin-bottom: 0.3rem; color: #64748b; font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
-.turn p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #1f2937; font-weight: 400; }
+.turn p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--slate-900); font-weight: 400; }
 .callout { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; padding: 0.8rem 1rem; border: 1px solid #bfdbfe; border-radius: 0.7rem; background: #eff6ff; color: #1e3a8a; font-size: 0.9rem; font-weight: 400; }
 .callout svg { flex-shrink: 0; margin-top: 0.15rem; }
 .callout.subtle { border-color: #e5e7eb; background: #f8fafc; color: #475569; font-weight: 400; }
 
 .review { padding-top: 1.25rem; border-top: 1px solid #e5e7eb; }
-.note-field { display: flex; flex-direction: column; gap: 0.4rem; color: #374151; font-size: 0.9rem; font-weight: 500; }
-.note-field textarea { width: 100%; box-sizing: border-box; padding: 0.75rem 0.9rem; border: 1px solid #d1d5db; border-radius: 0.6rem; background: #fff; color: #111827; font: inherit; font-weight: 400; resize: vertical; }
-.note-field textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+.note-field { display: flex; flex-direction: column; gap: 0.4rem; color: var(--gray-700); font-size: 0.9rem; font-weight: 500; }
+.note-field textarea { width: 100%; box-sizing: border-box; padding: 0.75rem 0.9rem; border: 1px solid #d1d5db; border-radius: 0.6rem; background: #fff; color: var(--gray-900); font: inherit; font-weight: 400; resize: vertical; }
+.note-field textarea:focus { outline: none; border-color: #0057ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
 .note-field small { align-self: flex-end; color: #64748b; font-size: 0.78rem; font-weight: 500; }
-.history h4 { display: flex; align-items: center; gap: 0.4rem; margin: 0.25rem 0 0.6rem; color: #1f2937; font-size: 0.9rem; font-weight: 600; }
+.history h4 { display: flex; align-items: center; gap: 0.4rem; margin: 0.25rem 0 0.6rem; color: var(--slate-900); font-size: 0.9rem; font-weight: 600; }
 .history ol { margin: 0; padding: 0 0 0 1rem; list-style: none; border-left: 2px solid #e5e7eb; display: flex; flex-direction: column; gap: 0.9rem; }
 .history li { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
-.history li::before { content: ''; position: absolute; left: -1.38rem; top: 0.55rem; width: 10px; height: 10px; border-radius: 50%; background: #3b82f6; border: 2px solid #fff; }
+.history li::before { content: ''; position: absolute; left: -1.38rem; top: 0.55rem; width: 10px; height: 10px; border-radius: 50%; background: #0057ff; border: 2px solid #fff; }
 .history time { color: #64748b; font-size: 0.82rem; font-weight: 500; }
 .history p { flex-basis: 100%; margin: 0; color: #334155; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .summary dl { grid-template-columns: 1fr; } }

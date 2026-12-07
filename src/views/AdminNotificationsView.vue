@@ -233,12 +233,12 @@ const submitNotification = async () => {
 }
 .page-title {
     font-size: 1.875rem;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--gray-900);
     margin: 0 0 0.5rem 0;
 }
 .page-description {
-    color: #6b7280;
+    color: #64748b;
     font-size: 0.9375rem;
     margin: 0;
     max-width: 600px;
@@ -247,10 +247,10 @@ const submitNotification = async () => {
 
 .card-shadow {
     background-color: white;
-    border: 1px solid #f3f4f6;
-    border-radius: 1.25rem;
+    border: 1px solid var(--borda-superficie);
+    border-radius: var(--radius-card);
     padding: 2rem;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    box-shadow: var(--shadow-card);
 }
 
 .content-grid {
@@ -263,7 +263,7 @@ const submitNotification = async () => {
 .form-section {
     margin-bottom: 2rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid var(--borda-separacao);
 }
 .form-section:last-of-type {
     border-bottom: none;
@@ -273,8 +273,8 @@ const submitNotification = async () => {
 
 .section-title {
     font-size: 1.125rem;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--gray-900);
     margin: 0 0 1.25rem 0;
 }
 
@@ -300,11 +300,11 @@ const submitNotification = async () => {
     gap: 0.75rem;
     padding: 1.25rem;
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 1rem;
+    border: 1px solid var(--borda-superficie);
+    border-radius: var(--radius-card);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     height: 100%;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+    box-shadow: var(--shadow-card);
 }
 .target-radio-wrapper:hover .radio-content {
     border-color: #cbd5e1;
@@ -312,9 +312,9 @@ const submitNotification = async () => {
     transform: translateY(-2px);
 }
 .target-radio-wrapper.is-active .radio-content {
-    border-color: #3b82f6;
+    border-color: #0057ff;
     background-color: #f8fafc;
-    box-shadow: 0 0 0 1px #3b82f6, 0 4px 6px -1px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 1px #0057ff, 0 4px 6px -1px rgba(59, 130, 246, 0.1);
 }
 .radio-header {
     display: flex;
@@ -326,7 +326,7 @@ const submitNotification = async () => {
     transition: color 0.2s;
 }
 .target-radio-wrapper.is-active .opt-icon {
-    color: #3b82f6;
+    color: #0057ff;
 }
 .radio-check {
     width: 20px;
@@ -337,8 +337,8 @@ const submitNotification = async () => {
     transition: all 0.2s;
 }
 .target-radio-wrapper.is-active .radio-check {
-    border-color: #3b82f6;
-    background-color: #3b82f6;
+    border-color: #0057ff;
+    background-color: #0057ff;
 }
 .target-radio-wrapper.is-active .radio-check::after {
     content: '';
@@ -359,7 +359,7 @@ const submitNotification = async () => {
 }
 .radio-label {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--slate-900);
     font-size: 0.9375rem;
 }
 .radio-desc {
@@ -381,7 +381,7 @@ const submitNotification = async () => {
     display: block;
     font-size: 0.875rem;
     font-weight: 600;
-    color: #374151;
+    color: var(--gray-700);
     margin-bottom: 0.5rem;
 }
 .badge-optional {
@@ -399,7 +399,7 @@ const submitNotification = async () => {
     width: 100%;
     padding: 0.75rem 1rem;
     background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--borda-superficie);
     border-radius: 0.75rem;
     font-size: 0.9375rem;
     color: #1e293b;
@@ -408,7 +408,7 @@ const submitNotification = async () => {
 .form-input:focus {
     background-color: #ffffff;
     outline: none;
-    border-color: #3b82f6;
+    border-color: #0057ff;
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
 }
 .form-input::placeholder {
@@ -430,11 +430,11 @@ const submitNotification = async () => {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background-color: #3b82f6;
+    background-color: #0057ff;
     color: white;
 }
 .btn-send:hover {
-    background-color: #2563eb;
+    background-color: #0057ff;
 }
 
 .animate-spin {
@@ -485,7 +485,7 @@ const submitNotification = async () => {
   transition: .2s;
 }
 input:checked + .slider {
-  background-color: #3b82f6;
+  background-color: #0057ff;
 }
 input:checked + .slider:before {
   transform: translateX(20px);
@@ -514,7 +514,7 @@ input:checked + .slider:before {
 }
 .feedback-alert.error {
     background-color: #fef2f2;
-    color: #991b1b;
+    color: var(--erro-texto);
     border: 1px solid #fecaca;
 }
 
@@ -526,7 +526,7 @@ input:checked + .slider:before {
 }
 .preview-hint {
     font-size: 0.8125rem;
-    color: #6b7280;
+    color: #64748b;
     margin: 0 0 1.5rem;
 }
 
@@ -535,9 +535,9 @@ input:checked + .slider:before {
     gap: 1rem;
     padding: 1rem;
     background: white;
-    border-radius: 1rem;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--borda-superficie);
+    box-shadow: var(--shadow-card);
     position: relative;
     overflow: hidden;
 }
@@ -550,7 +550,7 @@ input:checked + .slider:before {
     top: 0;
     bottom: 0;
     width: 4px;
-    background-color: #3b82f6; /* info - padrao */
+    background-color: #0057ff; /* info - padrao */
 }
 .dummy-app-notification.success::before {
     background-color: #10b981;
@@ -566,7 +566,7 @@ input:checked + .slider:before {
     width: 48px;
     height: 48px;
     flex-shrink: 0;
-    background: #f3f4f6;
+    background: #f1f5f9;
     border-radius: 50%;
     overflow: hidden;
     display: flex;
@@ -580,14 +580,14 @@ input:checked + .slider:before {
 }
 .dummy-default-icon {
     font-weight: bold;
-    color: #9ca3af;
+    color: #94a3b8;
     font-size: 1.125rem;
 }
 .dummy-content h4 {
     margin: 0 0 0.25rem 0;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--slate-900);
 }
 .dummy-content p {
     margin: 0;
@@ -600,7 +600,7 @@ input:checked + .slider:before {
     margin-top: 0.5rem;
     font-size: 0.7rem;
     text-transform: uppercase;
-    color: #2563eb;
+    color: #0057ff;
     font-weight: 600;
     background: #eff6ff;
     padding: 2px 6px;

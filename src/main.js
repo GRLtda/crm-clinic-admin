@@ -40,7 +40,9 @@ app.use(Toast, {
   maxToasts: 5,
   newestOnTop: true,
   position: 'bottom-right',
-  timeout: 3000,
+  timeout: 5000,
+  // Erros ficam na tela até a pessoa fechar (docs/STYLE_GUIDE.md › Toasts).
+  filterBeforeCreate: (toast) => (toast.type === 'error' ? { ...toast, timeout: false } : toast),
   closeOnClick: true,
   pauseOnFocusLoss: true,
   pauseOnHover: true,

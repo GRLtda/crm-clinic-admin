@@ -99,7 +99,7 @@ watch(() => props.clinicId, (id) => {
   font-weight: 600;
   cursor: pointer;
 }
-.filter.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
+.filter.active { border-color: #0057ff; background: #eff6ff; color: #0047d6; }
 .events { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .event { display: flex; gap: 16px; }
 .rail { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
@@ -120,17 +120,17 @@ watch(() => props.clinicId, (id) => {
 .desc { color: #475569; font-size: 0.875rem; line-height: 1.45; }
 .origin { color: #64748b; font-size: 0.75rem; }
 .side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.value { font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; color: #111827; }
+.value { font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--gray-900); }
 .value-refund { color: #5b21b6; }
-.value-danger { color: #b91c1c; }
+.value-danger { color: var(--erro-texto); }
 time { color: #64748b; font-size: 0.8125rem; white-space: nowrap; }
-.tone-success { background: #dcfce7; color: #15803d; }
-.tone-danger { background: #fee2e2; color: #b91c1c; }
-.tone-refund { background: #ede9fe; color: #5b21b6; }
-.tone-info { background: #dbeafe; color: #1d4ed8; }
+.tone-success { background: var(--sucesso-fundo); color: var(--sucesso-texto); }
+.tone-danger { background: #fee2e2; color: var(--erro-texto); }
+.tone-refund { background: var(--roxo-fundo); color: #5b21b6; }
+.tone-info { background: #dbeafe; color: #0047d6; }
 .tone-trial { background: #e0f2fe; color: #0369a1; }
-.tone-gift { background: #fef3c7; color: #a16207; }
-.tone-warning { background: #fef3c7; color: #92400e; }
+.tone-gift { background: #fef3c7; color: var(--atencao-texto); }
+.tone-warning { background: #fef3c7; color: var(--atencao-texto); }
 .tone-neutral { background: #f1f5f9; color: #475569; }
 .loading { display: flex; flex-direction: column; gap: 10px; }
 .empty {
@@ -149,7 +149,7 @@ time { color: #64748b; font-size: 0.8125rem; white-space: nowrap; }
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   background: #fff;
-  color: #374151;
+  color: var(--gray-700);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;

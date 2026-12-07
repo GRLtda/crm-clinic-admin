@@ -139,8 +139,8 @@ import { MailPlus as PageIcon } from 'lucide-vue-next'
   }
   .page-title {
     font-size: 1.875rem;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--gray-900);
     margin: 0;
   }
   .header-actions {
@@ -173,7 +173,7 @@ import { MailPlus as PageIcon } from 'lucide-vue-next'
   
   .email-cell {
     font-weight: 500;
-    color: #111827;
+    color: var(--gray-900);
   }
   .plan-cell {
     text-transform: capitalize;
@@ -192,7 +192,7 @@ import { MailPlus as PageIcon } from 'lucide-vue-next'
   }
   .btn-action-delete:hover {
     background-color: #fee2e2;
-    color: #991b1b;
+    color: var(--erro-texto);
   }
   
   </style>

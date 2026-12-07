@@ -35,27 +35,11 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
   })
   
-  // Gera uma cor de fundo determinística baseada no nome
-  const getColorFromName = (name) => {
-    let hash = 0
-    for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash)
-    }
-  
-    let color = '#'
-    for (let i = 0; i < 3; i++) {
-      const value = (hash >> (i * 8)) & 0xff
-      color += ('00' + value.toString(16)).substr(-2)
-    }
-    return color
-  }
-  
   // Estilos dinâmicos para o avatar
   const avatarStyle = computed(() => ({
     width: props.size,
     height: props.size,
     fontSize: props.fontSize,
-    backgroundColor: getColorFromName(props.name),
     lineHeight: props.size, // Centraliza verticalmente o texto
   }))
   </script>
@@ -66,7 +50,8 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    color: white; /* Texto sempre branco para contraste */
+    background: var(--azul-100);
+    color: var(--azul-principal);
     font-weight: 600;
     text-transform: uppercase;
     user-select: none;

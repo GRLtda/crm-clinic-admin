@@ -136,7 +136,7 @@ const handleSubmit = () => {
 
 .title-text {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: #222; /* var(--preto-principal) fallback */
   margin-bottom: 0.75rem;
@@ -162,7 +162,7 @@ const handleSubmit = () => {
 
 /* Override global input styles for this view */
 :deep(.form-input:focus) {
-  border-color: #3b82f6 !important; /* var(--azul-principal) fallback */
+  border-color: #0057ff !important; /* var(--azul-principal) fallback */
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3) !important;
 }
 </style>

@@ -163,8 +163,8 @@ const formatDate = (dateString) => {
 }
 .page-title {
   font-size: 1.875rem;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--gray-900);
   margin: 0;
 }
 .header-actions {
@@ -185,18 +185,18 @@ const formatDate = (dateString) => {
 }
 .user-name {
   font-weight: 500;
-  color: #111827;
+  color: var(--gray-900);
 }
 .user-id {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
 }
 
 .campaign-chip {
   align-self: flex-start;
   background: #f0fdf4;
   border-radius: 999px;
-  color: #15803d;
+  color: var(--sucesso-texto);
   font-size: 0.72rem;
   font-weight: 600;
   margin-top: 0.2rem;
@@ -210,22 +210,22 @@ const formatDate = (dateString) => {
 }
 .user-email {
   font-weight: 500;
-  color: #111827;
+  color: var(--gray-900);
 }
 .user-phone {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
 }
 
 .user-role,
 .user-clinic,
 .user-date {
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--gray-700);
   text-transform: capitalize;
 }
 .user-clinic {
-  color: #6b7280;
+  color: #64748b;
 }
 .clinic-cell {
   display: flex;
@@ -237,13 +237,13 @@ const formatDate = (dateString) => {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: #2563eb;
+  color: #0057ff;
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
 }
 .clinic-link:hover { text-decoration: underline; }
-.clinic-link:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; border-radius: 2px; }
+.clinic-link:focus-visible { outline: 2px solid #0057ff; outline-offset: 3px; border-radius: 2px; }
 .user-id {
   text-transform: none;
 }

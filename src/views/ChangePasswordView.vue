@@ -217,7 +217,7 @@ const handleSubmit = async () => {
   position: relative;
   display: flex;
   align-items: center;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--borda-superficie);
   border-radius: 0.75rem;
   transition: all 0.2s ease;
   background: #fcfcfc;
@@ -268,7 +268,7 @@ const handleSubmit = async () => {
   background: #f8fafc;
   padding: 1rem;
   border-radius: 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--borda-superficie);
 }
 
 .requirements-header {

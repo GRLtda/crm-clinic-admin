@@ -270,13 +270,13 @@ const handleBroadcast = async () => {
 <style scoped>
 .page-title {
   font-size: 1.875rem;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--gray-900);
   margin: 0;
 }
 .page-subtitle {
   font-size: 1rem;
-  color: #6b7280;
+  color: #64748b;
   margin-top: 0.25rem;
   margin-bottom: 1.5rem;
   max-width: 600px;
@@ -293,21 +293,20 @@ const handleBroadcast = async () => {
 /* Card Genérico */
 .info-card {
   background-color: #fff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borda-superficie);
   border-radius: 0.75rem;
   padding: 1.5rem;
   position: relative;
-  overflow: hidden;
-}
+  overflow: hidden; box-shadow: var(--shadow-card);}
 .info-card h4 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--gray-900);
   margin: 0 0 1rem;
 }
 .card-subtitle {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
   margin-top: -0.5rem;
   margin-bottom: 1.25rem;
 }
@@ -319,12 +318,12 @@ const handleBroadcast = async () => {
   align-items: center;
   justify-content: center;
   padding: 3rem 1.5rem;
-  color: #6b7280;
+  color: #64748b;
 }
 .loading-card h3 {
   font-size: 1.25rem;
   margin: 1rem 0 0.25rem;
-  color: #111827;
+  color: var(--gray-900);
 }
 .loading-card p { margin: 0; }
 
@@ -344,14 +343,14 @@ const handleBroadcast = async () => {
   justify-content: center;
 }
 .status-icon.connected {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso-texto);
 }
 .status-info { flex: 1; }
 .status-info h4 { margin: 0 0 0.25rem; }
 .status-info p {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
   margin: 0;
 }
 .logout-button {
@@ -372,7 +371,7 @@ const handleBroadcast = async () => {
 
 /* Card do QR Code */
 .qr-card h4 {
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--borda-separacao);
   padding-bottom: 0.75rem;
 }
 .qr-code-wrapper {
@@ -403,11 +402,11 @@ const handleBroadcast = async () => {
   font-size: 0.875rem;
   font-weight: 500;
 }
-.qr-status-box.loading { background-color: #f3f4f6; color: #4b5563; }
-.qr-status-box.pending { background-color: #fefce8; color: #a16207; }
+.qr-status-box.loading { background-color: #f1f5f9; color: #4b5563; }
+.qr-status-box.pending { background-color: #fefce8; color: var(--atencao-texto); }
 .qr-help-text {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
   text-align: center;
   background-color: #f9fafb;
   padding: 0.75rem;
@@ -527,7 +526,7 @@ const handleBroadcast = async () => {
   height: 40px;
   border-radius: 0.5rem;
   background-color: #fef3c7;
-  color: #d97706;
+  color: var(--atencao-texto);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -547,7 +546,7 @@ const handleBroadcast = async () => {
   gap: 0.375rem;
   padding: 0.375rem 0.75rem;
   background-color: #fef9c3;
-  color: #92400e;
+  color: var(--atencao-texto);
   border: 1px solid #fde68a;
   border-radius: 99px;
   font-size: 0.75rem;
@@ -572,7 +571,7 @@ const handleBroadcast = async () => {
   font-size: 0.875rem;
   font-weight: 600;
   color: #fff;
-  background-color: #d97706;
+  background-color: var(--atencao-texto);
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -590,7 +589,7 @@ const handleBroadcast = async () => {
 .clear-result-button {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #6b7280;
+  color: #64748b;
   background: none;
   border: 1px solid #d1d5db;
   border-radius: 0.5rem;
@@ -599,8 +598,8 @@ const handleBroadcast = async () => {
   transition: all 0.15s ease;
 }
 .clear-result-button:hover {
-  background-color: #f3f4f6;
-  color: #374151;
+  background-color: #f1f5f9;
+  color: var(--gray-700);
 }
 
 /* Resultado do Broadcast */
@@ -638,9 +637,9 @@ const handleBroadcast = async () => {
   opacity: 0.8;
 }
 
-.result-stat.total { background-color: #f3f4f6; color: #374151; flex-direction: column; align-items: center; }
-.result-stat.success { background-color: #dcfce7; color: #166534; flex-direction: column; align-items: center; }
-.result-stat.failed { background-color: #fee2e2; color: #991b1b; flex-direction: column; align-items: center; }
+.result-stat.total { background-color: #f1f5f9; color: var(--gray-700); flex-direction: column; align-items: center; }
+.result-stat.success { background-color: var(--sucesso-fundo); color: var(--sucesso-texto); flex-direction: column; align-items: center; }
+.result-stat.failed { background-color: #fee2e2; color: var(--erro-texto); flex-direction: column; align-items: center; }
 
 .result-errors {
   background-color: #fef2f2;
@@ -654,7 +653,7 @@ const handleBroadcast = async () => {
   gap: 0.375rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #991b1b;
+  color: var(--erro-texto);
   margin: 0 0 0.75rem;
 }
 .errors-list {
@@ -673,7 +672,7 @@ const handleBroadcast = async () => {
 }
 .errors-list li:last-child { border-bottom: none; }
 .error-reason {
-  color: #b91c1c;
+  color: var(--erro-texto);
   font-style: italic;
   margin-left: 0.25rem;
 }
@@ -710,7 +709,7 @@ const handleBroadcast = async () => {
   height: 56px;
   border-radius: 50%;
   background-color: #fef3c7;
-  color: #d97706;
+  color: var(--atencao-texto);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -718,14 +717,14 @@ const handleBroadcast = async () => {
 
 .confirm-modal h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--gray-900);
   margin: 0;
 }
 
 .confirm-modal p {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
   margin: 0;
   line-height: 1.6;
 }
@@ -741,14 +740,14 @@ const handleBroadcast = async () => {
 .preview-label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #6b7280;
+  color: #64748b;
   margin: 0 0 0.35rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 .preview-text {
   font-size: 0.875rem;
-  color: #111827;
+  color: var(--gray-900);
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
@@ -770,13 +769,13 @@ const handleBroadcast = async () => {
   font-weight: 600;
   border: 1px solid #d1d5db;
   background-color: #fff;
-  color: #374151;
+  color: var(--gray-700);
   border-radius: 0.5rem;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 .cancel-modal-button:hover {
-  background-color: #f3f4f6;
+  background-color: #f1f5f9;
 }
 
 .confirm-modal-button {
@@ -790,7 +789,7 @@ const handleBroadcast = async () => {
   font-size: 0.875rem;
   font-weight: 600;
   color: #fff;
-  background-color: #d97706;
+  background-color: var(--atencao-texto);
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;

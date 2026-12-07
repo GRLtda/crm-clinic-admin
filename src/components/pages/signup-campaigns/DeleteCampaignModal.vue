@@ -53,12 +53,12 @@ async function confirm() {
 </script>
 
 <style scoped>
-.delete-body p { color: #374151; font-size: 0.9rem; line-height: 1.55; margin: 0 0 0.85rem; }
+.delete-body p { color: var(--gray-700); font-size: 0.9rem; line-height: 1.55; margin: 0 0 0.85rem; }
 .delete-body code { background: #f1f5f9; border-radius: 4px; font-size: 0.8rem; padding: 1px 4px; word-break: break-all; }
 .general-error { color: #dc2626 !important; }
 .btn-secondary, .btn-danger { border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; font-weight: 600; padding: 0.625rem 1rem; }
-.btn-secondary { background: #fff; border: 1px solid #e5e7eb; color: #374151; }
+.btn-secondary { background: #fff; border: 1px solid #e5e7eb; color: var(--gray-700); }
 .btn-danger { background: #dc2626; border: none; color: #fff; }
-.btn-danger:hover { background: #b91c1c; }
+.btn-danger:hover { background: var(--erro-texto); }
 .btn-secondary:disabled, .btn-danger:disabled { cursor: not-allowed; opacity: 0.6; }
 </style>

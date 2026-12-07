@@ -144,7 +144,7 @@
   <style scoped>
   .modal-subtitle {
     font-size: 0.875rem;
-    color: #6b7280;
+    color: #64748b;
     margin-top: -0.5rem;
     margin-bottom: 1.5rem;
   }
@@ -198,7 +198,7 @@
   }
 
   .checkbox-label:hover {
-    color: #1f2937;
+    color: var(--slate-900);
   }
 
   /* Custom Checkbox Input */
@@ -274,7 +274,7 @@
   }
   
   .btn-secondary {
-    color: #374151;
+    color: var(--gray-700);
     background-color: #fff;
     border-color: #d1d5db;
   }

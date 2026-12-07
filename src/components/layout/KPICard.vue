@@ -1,119 +1,62 @@
 <template>
-  <div class="kpi-card">
-    <div class="kpi-header">
-      <div class="kpi-icon-wrapper">
-        <component :is="icon" :size="20" class="kpi-icon" />
-      </div>
+  <div class="kpi-card" :class="{ 'is-loading': loading }">
+    <div class="kpi-top">
       <span class="kpi-title">{{ title }}</span>
+      <span v-if="icon" class="kpi-icon" :class="`tone-${iconTone}`"><component :is="icon" :size="18" /></span>
     </div>
-    <div class="kpi-body">
-      <span class="kpi-value">{{ value }}</span>
-      <div v-if="trend" class="kpi-trend" :class="{ 'positive': trend > 0, 'negative': trend < 0 }">
-        <component :is="trend > 0 ? ArrowUpRight : ArrowDownRight" :size="16" />
-        <span>{{ Math.abs(trend) }}%</span>
+    <template v-if="loading">
+      <SkeletonLoader width="60%" height="28px" />
+      <SkeletonLoader width="40%" height="12px" />
+    </template>
+    <template v-else>
+      <span class="kpi-value ad-num">{{ value }}</span>
+      <div v-if="trend || hint || $slots.default" class="kpi-foot">
+        <span v-if="trend" class="ad-delta" :class="trend > 0 ? 'up' : 'down'">
+          <component :is="trend > 0 ? ArrowUpRight : ArrowDownRight" :size="14" />{{ Math.abs(trend) }}%
+        </span>
+        <span v-if="hint" class="kpi-hint" :class="`tone-${tone}`">{{ hint }}</span>
+        <slot />
       </div>
-    </div>
-    <span v-if="hint" class="kpi-hint" :class="`tone-${tone}`">{{ hint }}</span>
+    </template>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { ArrowUpRight, ArrowDownRight } from 'lucide-vue-next'
+import SkeletonLoader from '../global/SkeletonLoader.vue'
 
-defineProps({
+const props = defineProps({
   title: String,
   value: [String, Number],
-  icon: Object,
-  trend: {
-    type: Number,
-    default: 0
-  },
-  // Linha pequena abaixo do valor (ex.: "2 vencem em 7 dias"); `tone` colore a dica.
+  icon: [Object, Function],
+  trend: { type: Number, default: 0 },
+  // Linha pequena abaixo do valor (ex.: "2 vencem em 7 dias"); `tone` colore a dica e o ícone.
   hint: { type: String, default: '' },
-  tone: { type: String, default: 'neutral' } // neutral | success | warning | danger
+  tone: { type: String, default: 'neutral' }, // neutral | success | warning | danger | violet
+  loading: { type: Boolean, default: false },
 })
+const iconTone = computed(() => (props.tone === 'neutral' ? 'info' : props.tone))
 </script>
 
 <style scoped>
-.kpi-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--branco);
-  border: 1px solid #f3f4f6;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-  transition: all 0.3s ease;
-  gap: 1rem;
-}
-
-.kpi-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-  border-color: #e5e7eb;
-}
-
-.kpi-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.kpi-icon-wrapper {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 0.5rem;
-  background-color: #f8fafc;
-  color: var(--cinza-texto);
-}
-
-.kpi-title {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #475569;
-  font-family: var(--fonte-principal);
-}
-
-.kpi-body {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-}
-
-.kpi-value {
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: #111827;
-  font-family: var(--fonte-principal);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
-
-.kpi-hint { font-size: 0.85rem; font-weight: 500; color: #64748b; margin-top: -0.35rem; }
-.kpi-hint.tone-warning { color: #a16207; }
-.kpi-hint.tone-danger { color: #b91c1c; }
-.kpi-hint.tone-success { color: #15803d; }
-
-.kpi-trend {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.25rem 0.5rem;
-  border-radius: 999px;
-}
-
-.kpi-trend.positive {
-  color: #10b981;
-  background-color: rgba(16, 185, 129, 0.1);
-}
-
-.kpi-trend.negative {
-  color: #ef4444;
-  background-color: rgba(239, 68, 68, 0.1);
+.kpi-card { background: var(--branco); border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 1.125rem 1.25rem; display: flex; flex-direction: column; gap: 0.625rem; min-width: 0; }
+.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.kpi-title { font-size: 0.8125rem; font-weight: 500; color: var(--slate-500); }
+.kpi-icon { width: 34px; height: 34px; border-radius: var(--radius-ui); display: grid; place-items: center; flex: none; }
+.tone-info { background: var(--azul-50); color: var(--azul-principal); }
+.kpi-icon.tone-success { background: #ecfdf5; color: var(--sucesso-texto); }
+.kpi-icon.tone-warning { background: #fffbeb; color: var(--atencao-texto); }
+.kpi-icon.tone-danger { background: #fef2f2; color: var(--erro-texto); }
+.kpi-icon.tone-violet { background: var(--roxo-fundo); color: var(--roxo-texto); }
+.kpi-value { font-size: 1.75rem; font-weight: 600; color: var(--gray-900); letter-spacing: -0.02em; line-height: 1.1; overflow-wrap: anywhere; }
+.kpi-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--slate-500); }
+.kpi-hint.tone-success { color: var(--sucesso-texto); font-weight: 500; }
+.kpi-hint.tone-warning { color: var(--atencao-texto); font-weight: 500; }
+.kpi-hint.tone-danger { color: var(--erro-texto); font-weight: 500; }
+@media (max-width: 720px) {
+  .kpi-card { padding: 0.875rem; }
+  .kpi-value { font-size: 1.375rem; }
+  .kpi-icon { width: 30px; height: 30px; }
 }
 </style>

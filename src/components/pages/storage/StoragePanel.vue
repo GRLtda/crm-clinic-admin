@@ -510,7 +510,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 20px;
   min-width: 0;
-  color: var(--cinza-escuro, #1f2937);
+  color: var(--cinza-escuro, var(--slate-900));
 }
 .storage-header,
 .capacity-heading {
@@ -545,13 +545,12 @@ onBeforeUnmount(() => {
 }
 .storage-card {
   padding: 20px;
-  border: 1px solid #e5e7eb;
-  border-radius: 1rem;
+  border: 1px solid var(--borda-superficie);
+  border-radius: var(--radius-card);
   background: white;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
+  gap: 12px; box-shadow: var(--shadow-card);}
 .stat-card {
   flex-direction: row;
   align-items: flex-start;
@@ -564,11 +563,11 @@ onBeforeUnmount(() => {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  color: #2563eb;
+  color: #0057ff;
   background: #eff6ff;
 }
 .stat-icon.exempt {
-  color: #15803d;
+  color: var(--sucesso-texto);
   background: #f0fdf4;
 }
 .stat-body {
@@ -620,7 +619,7 @@ onBeforeUnmount(() => {
 .storage-bar span {
   display: block;
   height: 100%;
-  background: var(--azul-principal, #2563eb);
+  background: var(--azul-principal, #0057ff);
   transition: width 0.6s;
 }
 .storage-categories {
@@ -652,14 +651,14 @@ small {
 .storage-badge {
   font-size: 11px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #0047d6;
   border-radius: 6px;
   padding: 5px 8px;
 }
 .storage-badge.warning,
 .storage-warning {
   background: #fffbeb;
-  color: #92400e;
+  color: var(--atencao-texto);
 }
 .storage-warning {
   padding: 12px;
@@ -675,7 +674,7 @@ small {
   white-space: nowrap;
   font-size: 13px;
   font-weight: 600;
-  color: #2563eb;
+  color: #0057ff;
   text-decoration: none;
 }
 .storage-link:hover {
@@ -690,7 +689,7 @@ small {
   border: 1px solid #fecaca;
   border-radius: 10px;
   background: #fef2f2;
-  color: #b91c1c;
+  color: var(--erro-texto);
 }
 .storage-skeleton {
   display: grid;

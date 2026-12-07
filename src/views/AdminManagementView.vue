@@ -346,17 +346,16 @@ onMounted(fetchTeam)
   gap: 0.25rem;
   padding: 1rem 1.25rem;
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.75rem;
-}
+  border: 1px solid var(--borda-superficie);
+  border-radius: 0.75rem; box-shadow: var(--shadow-card);}
 .stat span { color: #64748b; font-size: 0.8rem; }
-.stat strong { color: #111827; font-size: 1.5rem; }
+.stat strong { color: var(--gray-900); font-size: 1.5rem; }
 
 .member-cell { display: flex; align-items: center; gap: 0.75rem; }
 .member-info, .contact-cell, .status-cell { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .status-cell { align-items: flex-start; }
-.member-name, .contact-main { color: #111827; font-weight: 500; }
-.member-id, .contact-sub { color: #6b7280; font-size: 0.8rem; }
+.member-name, .contact-main { color: var(--gray-900); font-weight: 500; }
+.member-id, .contact-sub { color: #64748b; font-size: 0.8rem; }
 .contact-main { overflow: hidden; text-overflow: ellipsis; }
 
 .role-chip {
@@ -369,12 +368,12 @@ onMounted(fetchTeam)
   background: #f1f5f9;
   color: #475569;
 }
-.role-chip.role-super-admin { background: #fef3c7; color: #a16207; }
+.role-chip.role-super-admin { background: #fef3c7; color: var(--atencao-texto); }
 .role-chip.role-admin { background: #e0f2fe; color: #0369a1; }
-.role-chip.role-suporte { background: #f0fdf4; color: #16a34a; }
+.role-chip.role-suporte { background: #f0fdf4; color: var(--sucesso-texto); }
 
 .team-form { display: flex; flex-direction: column; }
-.form-hint { margin: 0 0 1rem; color: #6b7280; font-size: 0.875rem; line-height: 1.5; }
+.form-hint { margin: 0 0 1rem; color: #64748b; font-size: 0.875rem; line-height: 1.5; }
 .password-row {
   display: flex;
   align-items: center;
@@ -385,7 +384,7 @@ onMounted(fetchTeam)
   border: 1px solid #e5e7eb;
   border-radius: 0.5rem;
 }
-.password-row code { font-size: 1.05rem; font-weight: 600; color: #111827; word-break: break-all; }
+.password-row code { font-size: 1.05rem; font-weight: 600; color: var(--gray-900); word-break: break-all; }
 
 @media (max-width: 768px) {
   .team-stats { grid-template-columns: 1fr; }

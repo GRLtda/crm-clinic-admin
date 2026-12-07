@@ -203,7 +203,7 @@ onMounted(() => {
   font-weight: 600;
   cursor: pointer;
 }
-.period button.active { background: #fff; color: #1d4ed8; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.period button.active { background: #fff; color: #0047d6; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
 .panel { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .tabs {
   display: flex;
@@ -225,7 +225,7 @@ onMounted(() => {
   font-weight: 600;
   cursor: pointer;
 }
-.tabs [role='tab'].active { color: #1d4ed8; border-bottom-color: #3b82f6; }
+.tabs [role='tab'].active { color: #0047d6; border-bottom-color: #0057ff; }
 .clinic-filter {
   display: inline-flex;
   align-items: center;
@@ -234,7 +234,7 @@ onMounted(() => {
   padding: 4px 6px 4px 12px;
   border-radius: 999px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #0047d6;
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -267,8 +267,8 @@ onMounted(() => {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: #eef2ff;
-  color: #3b5bdb;
+  background: var(--azul-50);
+  color: var(--azul-principal);
   font-size: 1.25rem;
   font-weight: 700;
 }

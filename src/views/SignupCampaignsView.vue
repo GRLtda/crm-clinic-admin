@@ -153,21 +153,21 @@ onMounted(() => fetchCampaigns(1))
 
 <style scoped>
 .page-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
-.page-title { font-size: 1.875rem; font-weight: 700; color: #111827; margin: 0; }
-.page-subtitle { color: #6b7280; font-size: 0.9rem; margin: 0.35rem 0 0; }
+.page-title { font-size: 1.875rem; font-weight: 600; color: var(--gray-900); margin: 0; }
+.page-subtitle { color: #64748b; font-size: 0.9rem; margin: 0.35rem 0 0; }
 .header-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; font-size: 0.875rem; font-weight: 600; color: #fff; background: var(--color-primary, #0284c7); border: none; border-radius: 0.5rem; cursor: pointer; }
 .btn-primary:hover { background: var(--color-primary-dark, #0369a1); }
 .campaign-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .campaign-cell strong { color: #0f172a; font-size: 0.95rem; }
-.link-text { color: #2563eb; font-size: 0.8rem; word-break: break-all; }
-.campaign-cell small, .metric-sub { color: #6b7280; font-size: 0.75rem; }
+.link-text { color: #0057ff; font-size: 0.8rem; word-break: break-all; }
+.campaign-cell small, .metric-sub { color: #64748b; font-size: 0.75rem; }
 .metric { display: block; color: #0f172a; font-size: 1rem; font-weight: 700; }
 .row-actions { display: flex; gap: 0.25rem; }
 .icon-btn { background: transparent; border: none; border-radius: 0.375rem; color: #4b5563; cursor: pointer; padding: 0.45rem; }
-.icon-btn:hover { background: #f1f5f9; color: #111827; }
+.icon-btn:hover { background: #f1f5f9; color: var(--gray-900); }
 .icon-btn.danger { color: #dc2626; }
-.icon-btn.danger:hover { background: #fee2e2; color: #991b1b; }
+.icon-btn.danger:hover { background: #fee2e2; color: var(--erro-texto); }
 @media (max-width: 768px) {
   .campaign-cell { text-align: right; align-items: flex-end; }
 }

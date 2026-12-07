@@ -128,11 +128,10 @@ defineExpose({ insert });
 </template>
 <style scoped>
 .markdown-editor {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--borda-superficie);
   border-radius: 14px;
   overflow: hidden;
-  background: #fff;
-}
+  background: #fff; box-shadow: var(--shadow-card);}
 .markdown-editor.invalid {
   border-color: #dc2626;
 }
@@ -142,7 +141,7 @@ defineExpose({ insert });
   gap: 4px;
   padding: 8px;
   border-bottom: 1px solid #e5e7eb;
-  background: #f3f4f6;
+  background: #f1f5f9;
 }
 .editor-label {
   display: block;

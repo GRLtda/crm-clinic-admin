@@ -27,9 +27,9 @@ async function copyId(value) {
 
 <style scoped>
 .copy-id { display: inline-flex; max-width: 100%; align-items: center; gap: .35rem; padding: 0; border: 0; background: transparent; color: #475569; cursor: pointer; text-align: left; }
-.copy-id:hover .id-value { color: #2563eb; text-decoration: underline; }
-.copy-label { color: #111827; font-weight: 600; }
-.id-value { overflow: hidden; font-family: ui-monospace, monospace; font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+.copy-id:hover .id-value { color: #0057ff; text-decoration: underline; }
+.copy-label { color: var(--gray-900); font-weight: 600; }
+.id-value { overflow: hidden; font-family: var(--fonte-mono); font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
 .copy-label + .id-value::before { content: '· '; color: #94a3b8; }
 .missing { color: #94a3b8; }
 </style>
