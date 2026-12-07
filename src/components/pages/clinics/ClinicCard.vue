@@ -16,6 +16,7 @@
             >
               {{ statusLabels[clinic.subscriptionStatus] || clinic.subscriptionStatus }}
             </span>
+            <span v-if="clinic.overdue" class="status-tag status-orange">{{ overdueLabel(clinic.overdue) }}</span>
           </div>
         </div>
       </div>
@@ -54,6 +55,7 @@
   import { RouterLink } from 'vue-router'
   import { ref, watch } from 'vue'
   import { Building2, CalendarDays } from 'lucide-vue-next'
+  import { overdueLabel } from '../../../utils/overdue.js'
   
   const props = defineProps({
     clinic: {

@@ -8,6 +8,7 @@ import AppDataTable from '../components/global/AppDataTable.vue'
 import KPICard from '../components/layout/KPICard.vue'
 import AreaChart from '../components/layout/charts/AreaChart.vue'
 import DoughnutChart from '../components/layout/charts/DoughnutChart.vue'
+import { overdueShort } from '../utils/overdue'
 import { formatBrl, formatInt, formatPercent, formatTokens, formatUsd, plural } from '../utils/liaFormat'
 
 const store = useDashboardStore()
@@ -124,7 +125,7 @@ onMounted(() => store.fetchSummary(store.currentPeriod))
                 <strong :title="row.name">{{ row.name }}</strong>
                 <span class="meta">
                   <span v-if="panel.key === 'trials'" class="chip" :class="trialChip(row).tone">{{ trialChip(row).text }}</span>
-                  <span v-else-if="panel.key === 'pastDue'" class="chip danger">{{ row.status === 'unpaid' ? 'Não paga' : 'Atrasada' }}</span>
+                  <span v-else-if="panel.key === 'pastDue'" class="chip danger">{{ row.status === 'unpaid' ? 'Não paga' : 'Atrasada' }}{{ row.overdueDays != null ? ' ' + overdueShort(row.overdueDays) : '' }}</span>
                   <span v-else-if="panel.key === 'storage'" class="chip" :class="row.percent >= 95 ? 'danger' : 'warning'">{{ row.percent }}% usado</span>
                   <span v-else class="chip" :class="idleChip(row).tone">{{ idleChip(row).text }}</span>
                   <small v-if="panel.key === 'trials'">{{ row.plan }} · até {{ dayMonth(row.trialEndsAt) }}</small>

@@ -167,7 +167,7 @@
       <ClinicLiaPanel v-else-if="activeTab === 'lia' && canSeeAdminTabs" :clinic-id="String(clinic._id)" />
       <ClinicRetrospectivePanel v-else-if="activeTab === 'retrospective'" :clinic-id="String(clinic._id)" />
       <section v-else-if="activeTab === 'subscription'" class="subscription-panel">
-        <div class="subscription-panel-header"><div><h2>Assinatura</h2><p>Gerencie o plano, o status do pagamento e a taxa de instalação.</p></div><span class="status-tag" :class="statusClasses[displaySubscriptionStatus] || 'status-gray'">{{ statusLabels[displaySubscriptionStatus] || 'Sem assinatura' }}</span></div>
+        <div class="subscription-panel-header"><div><h2>Assinatura</h2><p>Gerencie o plano, o status do pagamento e a taxa de instalação.</p></div><span class="status-tag" :class="statusClasses[displaySubscriptionStatus] || 'status-gray'">{{ statusLabels[displaySubscriptionStatus] || 'Sem assinatura' }}</span><span v-if="clinic.overdue" class="status-tag status-orange">{{ overdueLabel(clinic.overdue) }}</span></div>
         <div class="subscription-form-grid">
           <div class="subscription-field"><label>Plano da clínica</label><p>Plano disponível para a clínica.</p><div class="subscription-input-row"><AppSelect v-model="selectedPlan" :options="planOptions" :disabled="loadingAction" class="subscription-select" /><button class="btn-save-status" :disabled="loadingAction || selectedPlan === clinic.plan" @click="handleSavePlan">Salvar plano</button></div></div>
           <div class="subscription-field"><label>Status do pagamento</label><p>Atualiza o status administrativo da assinatura.</p><div class="subscription-input-row"><AppSelect v-model="selectedSubscriptionStatus" :options="subscriptionStatusOptions" :disabled="loadingAction" class="subscription-select" /><button class="btn-save-status" :disabled="loadingAction || !hasSubscriptionStatusChange" @click="handleUpdateSubscriptionStatus">Salvar status</button></div></div>
@@ -266,6 +266,7 @@ import StoragePanel from '../components/pages/storage/StoragePanel.vue'
 import ClinicLiaPanel from '../components/pages/clinics/ClinicLiaPanel.vue'
 import ClinicRetrospectivePanel from '../components/pages/clinics/ClinicRetrospectivePanel.vue'
 import { campaignLabel } from '../utils/signupCampaigns.js'
+import { overdueLabel } from '../utils/overdue.js'
 import { ArrowLeft, Loader2, Building2, User, AlertTriangle, Crown, Edit2, X, ShieldCheck, HardDrive, Sparkles, Gift } from 'lucide-vue-next'
 
 const store = useClinicsStore()

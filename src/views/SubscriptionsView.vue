@@ -121,6 +121,10 @@
             <span class="info-label">Cadastro</span>
             <span class="info-value">{{ formatDate(clinic.createdAt) }}</span>
           </div>
+          <div v-if="clinic.overdue" class="info-row danger">
+            <span class="info-label">Atraso</span>
+            <span class="info-value">{{ overdueLabel(clinic.overdue) }} (desde {{ formatDate(clinic.overdue.since) }})</span>
+          </div>
           <div v-if="clinic.lastPaymentFailureDate" class="info-row danger">
             <span class="info-label">Último Erro</span>
             <span class="info-value">{{ formatDate(clinic.lastPaymentFailureDate) }}</span>
@@ -253,6 +257,10 @@
                     >
                       {{ getStatusLabel(store.selectedDetails.clinic.subscriptionStatus) }}
                     </span>
+                  </div>
+                  <div v-if="store.selectedDetails.clinic.overdue" class="detail-item">
+                    <span class="detail-label">Atraso</span>
+                    <span class="detail-value">{{ overdueLabel(store.selectedDetails.clinic.overdue) }} (desde {{ formatDate(store.selectedDetails.clinic.overdue.since) }})</span>
                   </div>
                   <div class="detail-item full-width installation-fee-detail">
                     <div>
@@ -417,6 +425,7 @@ import { CreditCard as PageIcon } from 'lucide-vue-next'
 import { ref, onMounted, computed } from 'vue'
 import { useSubscriptionsStore } from '../stores/subscriptions.js'
 import { useClinicsStore } from '../stores/clinics.js'
+import { overdueLabel } from '../utils/overdue.js'
 import { 
   Search, 
   X, 

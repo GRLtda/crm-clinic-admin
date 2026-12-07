@@ -35,7 +35,7 @@
         </template>
         <template #cell-responsible="{ row: clinic }">{{ clinic.responsibleName || clinic.owner?.name || 'Não informado' }}</template>
         <template #cell-plan="{ row: clinic }">
-          <span class="plan-status"><span class="plan-chip">{{ clinic.plan || 'Sem plano' }}</span><span class="status-chip" :class="statusClass(clinic.subscriptionStatus)">{{ statusLabel(clinic.subscriptionStatus) }}</span><span v-if="clinic.acquisition?.campaign" class="status-chip campaign">{{ campaignLabel(clinic.acquisition.campaign, clinic.acquisition.label) }}</span></span>
+          <span class="plan-status"><span class="plan-chip">{{ clinic.plan || 'Sem plano' }}</span><span class="status-chip" :class="statusClass(clinic.subscriptionStatus)">{{ statusLabel(clinic.subscriptionStatus) }}</span><span v-if="clinic.overdue" class="status-chip warning">{{ overdueLabel(clinic.overdue) }}</span><span v-if="clinic.acquisition?.campaign" class="status-chip campaign">{{ campaignLabel(clinic.acquisition.campaign, clinic.acquisition.label) }}</span></span>
         </template>
         <template #cell-location="{ row: clinic }">{{ clinic.address?.city ? `${clinic.address.city}${clinic.address.state ? `, ${clinic.address.state}` : ''}` : 'Não informada' }}</template>
         <template #cell-action>
@@ -49,6 +49,7 @@
   <script setup>
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
 import { Building2 as PageIcon } from 'lucide-vue-next'
+import { overdueLabel } from '../utils/overdue.js'
   import { onMounted, ref, watch } from 'vue'
   import { useClinicsStore } from '../stores/clinics.js' // (Ajuste o caminho)
   import { Building2, ArrowRight, Megaphone } from 'lucide-vue-next'
