@@ -19,7 +19,8 @@ import AppSelect from "@/components/global/AppSelect.vue";
 import SearchInput from "@/components/global/SearchInput.vue";
 import SkeletonLoader from "@/components/global/SkeletonLoader.vue";
 import AppEmptyState from "@/components/global/AppEmptyState.vue";
-import emptyArt from "@/assets/illustrations/storage-empty.svg?raw";
+import AppAlert from "@/components/global/AppAlert.vue";
+import KPICard from "@/components/layout/KPICard.vue";
 
 const props = defineProps({ clinicId: { type: String, default: "" } });
 const authStore = useAuthStore();
@@ -209,15 +210,21 @@ onBeforeUnmount(() => {
   requestId++;
   fileRequestId++;
 });
+const billableShare = computed(() =>
+  summary.value?.totalBytes ? Math.round((summary.value.billableBytes / summary.value.totalBytes) * 100) : 0,
+);
+const catShare = (item) => {
+  const max = Math.max(1, ...categories.value.map((c) => c.bytes || 0));
+  return Math.max(2, Math.round(((item.bytes || 0) / max) * 100));
+};
 </script>
 
 <template>
-  <section class="storage-panel">
+  <section class="storage-panel" :class="{ 'ad-page': !clinicId }">
     <AppPageHeader
       v-if="!clinicId"
       title="Armazenamento"
       subtitle="Espaço ocupado pelas clínicas, incluindo arquivos mantidos pela plataforma."
-      :icon="HardDrive"
     >
       <template #actions>
         <AppButton v-if="isSuperAdmin" :disabled="reconciling || loading" @click="runReconciliation"
@@ -230,7 +237,7 @@ onBeforeUnmount(() => {
     </AppPageHeader>
     <header v-else class="storage-header">
       <div>
-        <h2><HardDrive :size="22" /> Armazenamento</h2>
+        <h2>Armazenamento</h2>
         <p>
           {{
             clinicId
@@ -246,11 +253,8 @@ onBeforeUnmount(() => {
         ><RefreshCw :size="16" /> Atualizar</AppButton
       >
     </header>
-    <p v-if="reconcileMessage" class="storage-check-schedule" role="status">{{ reconcileMessage }}</p>
-    <div v-if="error" class="storage-error" role="alert">
-      {{ error }}
-      <AppButton size="sm" @click="load">Tentar novamente</AppButton>
-    </div>
+    <AppAlert v-if="reconcileMessage" tone="info">{{ reconcileMessage }}</AppAlert>
+    <AppAlert v-if="error" tone="error" title="Não foi possível carregar o armazenamento.">{{ error }}<template #actions><button type="button" class="ad-btn sm" @click="load">Tentar de novo</button></template></AppAlert>
     <div v-if="loading && !summary" class="storage-stats" aria-busy="true">
       <div v-for="n in 3" :key="n" class="storage-card">
         <SkeletonLoader width="130px" height="14px" /><SkeletonLoader
@@ -261,30 +265,16 @@ onBeforeUnmount(() => {
     </div>
     <template v-if="summary">
       <div class="storage-stats">
-        <div class="storage-card stat-card">
-          <div class="stat-icon"><Database :size="20" /></div>
-          <div class="stat-body">
-            <span>Total ocupado</span>
-            <strong>{{ formatSize(summary.totalBytes) }}</strong>
-            <small>{{ summary.files }} arquivos inventariados</small>
-          </div>
-        </div>
-        <div class="storage-card stat-card">
-          <div class="stat-icon"><Gauge :size="20" /></div>
-          <div class="stat-body">
-            <span>Arquivos que consomem cota</span>
-            <strong>{{ formatSize(summary.billableBytes) }}</strong>
-            <small>Imagens, documentos e outros arquivos clínicos</small>
-          </div>
-        </div>
-        <div class="storage-card stat-card">
-          <div class="stat-icon exempt"><BadgeCheck :size="20" /></div>
-          <div class="stat-body">
-            <span>Arquivos isentos de cota</span>
-            <strong>{{ formatSize(summary.exemptBytes) }}</strong>
-            <small>Assinaturas, identidade visual e fotos de perfil</small>
-          </div>
-        </div>
+        <KPICard title="Total ocupado" :value="formatSize(summary.totalBytes)" :icon="Database">
+          <span class="ad-hint">{{ summary.files }} arquivos inventariados</span>
+        </KPICard>
+        <KPICard title="Consome cota" :value="formatSize(summary.billableBytes)" :icon="Gauge">
+          <div class="ad-stack thin" role="img" :aria-label="`${billableShare}% do total consome cota`"><i :style="{ width: billableShare + '%', background: 'var(--serie-1)' }" /><i :style="{ width: (100 - billableShare) + '%', background: '#cbd5e1' }" /></div>
+          <span class="ad-hint">{{ billableShare }}% do total · imagens, documentos e outros</span>
+        </KPICard>
+        <KPICard title="Isento de cota" :value="formatSize(summary.exemptBytes)" :icon="BadgeCheck" tone="success">
+          <span class="ad-hint">Assinaturas, identidade visual e fotos de perfil</span>
+        </KPICard>
       </div>
       <p class="storage-note">
         <Info :size="14" aria-hidden="true" />
@@ -307,9 +297,7 @@ onBeforeUnmount(() => {
             {{ formatGB(summary.quotaBytes) }}</span
           >
         </div>
-        <div class="storage-bar">
-          <span :style="{ width: `${percent}%` }"></span>
-        </div>
+        <div class="ad-meter big" :class="percent >= 90 ? 'err' : percent >= 75 ? 'warn' : ''"><span :style="{ width: `${percent}%` }"></span></div>
         <div v-if="summary.blocked" class="storage-warning" role="status">
           <strong>Armazenamento bloqueado para verificação</strong>
           <p
@@ -374,6 +362,7 @@ onBeforeUnmount(() => {
               }}</small></span
             ><strong>{{ formatSize(item.bytes) }}</strong
             ><small>{{ item.files }} arquivos</small>
+            <div class="ad-meter" :class="{ ok: !item.billable }"><span :style="{ width: catShare(item) + '%' }"></span></div>
           </div>
         </div>
       </div>
@@ -388,6 +377,7 @@ onBeforeUnmount(() => {
         :skeleton-rows="5"
         empty-title="Nenhuma clínica encontrada"
         empty-text="Ajuste a busca para consultar o armazenamento."
+        :empty-icon="HardDrive"
       >
         <template #filters>
           <SearchInput
@@ -395,10 +385,7 @@ onBeforeUnmount(() => {
             placeholder="Buscar pelo início do nome da clínica"
           />
         </template>
-        <template #empty-illustration>
-          <div class="storage-art" v-html="emptyArt"></div>
-        </template>
-        <template #cell-name="{ row }">
+                <template #cell-name="{ row }">
           <strong>{{ row.name }}</strong><small>{{ row.files }} arquivos</small>
         </template>
         <template #cell-total="{ row }">{{ formatSize(row.totalBytes) }}</template>
@@ -447,10 +434,7 @@ onBeforeUnmount(() => {
           />
         </div>
       </div>
-      <div v-if="filesError" class="storage-error" role="alert">
-        {{ filesError }}
-        <AppButton size="sm" @click="loadFiles()">Tentar novamente</AppButton>
-      </div>
+      <AppAlert v-if="filesError" tone="error" title="Não foi possível carregar os arquivos.">{{ filesError }}<template #actions><button type="button" class="ad-btn sm" @click="loadFiles()">Tentar de novo</button></template></AppAlert>
       <div
         v-if="filesLoading && !files.length"
         class="storage-skeleton"
@@ -473,7 +457,7 @@ onBeforeUnmount(() => {
         <template #cell-category="{ row: file }">{{ categoryLabel(file.category) }}</template>
         <template #cell-size="{ row: file }">{{ formatSize(file.sizeBytes) }}</template>
         <template #cell-billable="{ row: file }">
-          <span class="storage-badge">{{ file.billable === false ? "Isento" : "Consome cota" }}</span>
+          <span class="ad-tag">{{ file.billable === false ? "Isento" : "Consome cota" }}</span>
         </template>
         <template #cell-status="{ row: file }">{{
           { active: "Armazenado", deleting: "Exclusão pendente", reserved: "Upload pendente" }[file.status]
@@ -483,9 +467,8 @@ onBeforeUnmount(() => {
         v-else-if="!filesError"
         title="Nenhum arquivo encontrado"
         text="Não há arquivos inventariados para os filtros selecionados."
-        ><template #illustration
-          ><div class="storage-art" v-html="emptyArt"></div></template
-      ></AppEmptyState>
+                :icon="HardDrive"
+      />
       <AppButton
         v-if="nextCursor"
         :loading="filesLoading"
@@ -497,241 +480,40 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.block-reason {
-  max-width: 280px;
-  white-space: normal;
-  line-height: 1.5;
-}
-.storage-warning p {
-  margin: 8px 0;
-}
-.storage-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-  color: var(--cinza-escuro, var(--slate-900));
-}
-.storage-header,
-.capacity-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.storage-header h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 22px;
-  margin: 0;
-}
-.storage-header h3 {
-  font-size: 16px;
-  margin: 0;
-}
-.storage-header p,
-.storage-note {
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.6;
-  margin: 6px 0 0;
-}
-.storage-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.storage-card {
-  padding: 20px;
-  border: 1px solid var(--borda-superficie);
-  border-radius: var(--radius-card);
-  background: white;
-  display: flex;
-  flex-direction: column;
-  gap: 12px; box-shadow: var(--shadow-card);}
-.stat-card {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 14px;
-}
-.stat-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  color: #0057ff;
-  background: #eff6ff;
-}
-.stat-icon.exempt {
-  color: var(--sucesso-texto);
-  background: #f0fdf4;
-}
-.stat-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.stat-body > span,
-.storage-card > span {
-  font-size: 13px;
-  color: #64748b;
-}
-.stat-body > strong,
-.storage-card > strong {
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #0f172a;
-}
-.stat-body small {
-  margin-top: 2px;
-}
-.storage-card small {
-  color: #64748b;
-  font-size: 12px;
-}
-.storage-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 0;
-  padding: 10px 14px;
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.75rem;
-}
-.storage-note svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: #94a3b8;
-}
-.storage-bar {
-  height: 10px;
-  border-radius: 8px;
-  background: #eff4fb;
-  overflow: hidden;
-}
-.storage-bar span {
-  display: block;
-  height: 100%;
-  background: var(--azul-principal, #0057ff);
-  transition: width 0.6s;
-}
-.storage-categories {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.storage-categories > div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 14px;
-  background: #f8fafc;
-  border-radius: 10px;
-}
-.storage-categories span small {
-  margin-left: 8px;
-}
-small {
-  display: block;
-  margin-top: 5px;
-  color: #64748b;
-}
-.filename {
-  white-space: normal;
-  max-width: 340px;
-  overflow-wrap: anywhere;
-}
-.storage-badge {
-  font-size: 11px;
-  background: #eff6ff;
-  color: #0047d6;
-  border-radius: 6px;
-  padding: 5px 8px;
-}
-.storage-badge.warning,
-.storage-warning {
-  background: #fffbeb;
-  color: var(--atencao-texto);
-}
-.storage-warning {
-  padding: 12px;
-  border: 1px solid #fde68a;
-  border-radius: 8px;
-  margin: 0;
-  font-size: 13px;
-}
-.storage-link {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 600;
-  color: #0057ff;
-  text-decoration: none;
-}
-.storage-link:hover {
-  text-decoration: underline;
-}
-.storage-error {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 14px;
-  border: 1px solid #fecaca;
-  border-radius: 10px;
-  background: #fef2f2;
-  color: var(--erro-texto);
-}
-.storage-skeleton {
-  display: grid;
-  gap: 12px;
-}
-.storage-filters {
-  display: flex;
-  gap: 12px;
-}
-.storage-art {
-  width: 200px;
-  max-width: 100%;
-}
-.storage-art :deep(svg) {
-  width: 100%;
-  height: auto;
-}
-@media (max-width: 700px) {
-  .storage-stats {
-    grid-template-columns: 1fr;
-  }
-  .storage-card {
-    padding: 18px;
-  }
-  .storage-card > strong {
-    font-size: 24px;
-  }
-  .storage-categories {
-    grid-template-columns: 1fr;
-  }
-  .storage-filters {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-  .storage-filters > * {
-    flex: 1;
-    min-width: 160px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .storage-bar span {
-    transition: none;
-  }
+.storage-panel { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; color: var(--slate-900); }
+.storage-header, .capacity-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.storage-header h2 { font-size: 1.125rem; font-weight: 600; margin: 0; }
+.storage-header h3 { font-size: 0.9375rem; font-weight: 600; margin: 0; }
+.storage-header p { font-size: 0.8125rem; color: var(--slate-500); line-height: 1.6; margin: 0.25rem 0 0; }
+.storage-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.ad-stack.thin { height: 6px; margin-bottom: 0.375rem; }
+.storage-card { padding: 1.25rem; border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); background: #fff; display: flex; flex-direction: column; gap: 0.75rem; box-shadow: var(--shadow-card); }
+.capacity-heading strong { font-size: 0.9375rem; font-weight: 600; }
+.capacity-heading span { font-size: 0.8125rem; color: var(--slate-500); font-variant-numeric: tabular-nums; }
+.ad-meter.big { height: 10px; }
+.storage-note { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; padding: 0.625rem 0.875rem; background: var(--slate-50); border: 1px solid var(--borda-superficie); border-radius: var(--radius-md); font-size: 0.8125rem; color: var(--slate-500); line-height: 1.6; }
+.storage-note svg { flex-shrink: 0; margin-top: 3px; color: var(--slate-400); }
+.storage-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.storage-categories > div { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.875rem; border: 1px solid var(--borda-superficie); border-radius: var(--radius-md); }
+.storage-categories span { font-size: 0.8125rem; color: var(--slate-600); }
+.storage-categories strong { font-size: 1.125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.storage-categories span small { display: inline; margin-left: 0.5rem; }
+.storage-categories .ad-meter { margin-top: 0.25rem; }
+small { display: block; margin-top: 0.25rem; color: var(--slate-500); font-size: 0.75rem; }
+.block-reason { max-width: 280px; white-space: normal; line-height: 1.5; }
+.storage-warning { padding: 0.75rem 0.875rem; border: 1px solid #fde68a; border-radius: var(--radius-md); background: var(--atencao-fundo, #fffbeb); color: var(--atencao-texto); margin: 0; font-size: 0.8125rem; }
+.storage-warning p { margin: 0.5rem 0; }
+.storage-check-schedule { margin: 0; font-size: 0.8125rem; color: var(--slate-500); }
+.filename { white-space: normal; max-width: 340px; overflow-wrap: anywhere; }
+.filename strong { font-weight: 600; }
+.storage-link { display: inline-flex; gap: 0.375rem; align-items: center; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; color: var(--azul-principal); text-decoration: none; }
+.storage-link:hover { text-decoration: underline; }
+.storage-skeleton { display: grid; gap: 0.75rem; }
+.storage-filters { display: flex; gap: 0.75rem; }
+@media (max-width: 1100px) { .storage-stats { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .storage-categories { grid-template-columns: 1fr; }
+  .storage-filters { width: 100%; flex-wrap: wrap; }
+  .storage-filters > * { flex: 1; min-width: 160px; }
 }
 </style>

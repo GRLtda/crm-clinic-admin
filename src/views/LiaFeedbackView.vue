@@ -1,4 +1,6 @@
 <script setup>
+import StatusBadge from '../components/global/StatusBadge.vue'
+import AppAlert from '../components/global/AppAlert.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ClipboardCheck, Flag, MessageSquareHeart, MessagesSquare, RefreshCw, ThumbsDown, ThumbsUp, Building2, CalendarClock, Quote, ShieldCheck, History, Inbox } from 'lucide-vue-next'
 import api from '@/utils/api'
@@ -58,17 +60,18 @@ async function review() {
 }
 watch([kind, status, vote], () => load(1))
 onMounted(() => load())
+const stateVariant = (status) => ({ new: 'info', reviewing: 'warning', resolved: 'success' }[status] || 'neutral')
 </script>
 
 <template>
-  <section class="lia-feedback-page">
-    <AppPageHeader title="Qualidade da Lia" subtitle="Avaliações e denúncias enviadas pelos usuários do piloto." :icon="MessageSquareHeart">
+  <section class="ad-page lia-feedback-page">
+    <AppPageHeader title="Qualidade da Lia" subtitle="Avaliações e denúncias enviadas pelos usuários do piloto.">
       <template #actions>
         <AppButton :loading="loading" @click="load(pagination.page)"><RefreshCw :size="16" /> Atualizar</AppButton>
       </template>
     </AppPageHeader>
 
-    <p v-if="error" role="alert" class="page-error">{{ error }}</p>
+    <AppAlert v-if="error" tone="error">{{ error }}</AppAlert>
 
     <AppDataTable
       :columns="columns"
@@ -90,21 +93,21 @@ onMounted(() => load())
       <template #cell-clinicName="{ row }"><span class="strong">{{ row.clinicName }}</span></template>
       <template #cell-kind="{ row }"><span class="kind" :class="kindInfo(row).tone"><component :is="kindInfo(row).icon" :size="14" />{{ kindInfo(row).text }}</span></template>
       <template #cell-reason="{ row }">{{ labels[row.reason] || '—' }}</template>
-      <template #cell-status="{ row }"><span class="state" :class="row.status">{{ labels[row.status] }}</span></template>
+      <template #cell-status="{ row }"><StatusBadge :variant="stateVariant(row.status)" :label="labels[row.status]" /></template>
       <template #cell-actions="{ row }"><AppButton size="sm" @click="open(row)">Analisar</AppButton></template>
     </AppDataTable>
 
-    <AppModal :show="!!selected" width="640px" @close="close">
+    <AppModal :show="!!selected" width="640px" :icon="MessageSquareHeart" subtitle="Leia o feedback e registre a análise da equipe." @close="close">
       <template #title>Analisar feedback da Lia</template>
       <div class="detail" data-clarity-mask="true" data-sentry-mask>
         <p v-if="detailLoading" role="status" class="detail-note">Carregando conteúdo…</p>
-        <p v-if="detailError" role="alert" class="page-error">{{ detailError }}</p>
+        <AppAlert v-if="detailError" tone="error">{{ detailError }}</AppAlert>
 
         <template v-if="selected?.version && !detailLoading">
           <section class="summary">
             <div class="chips">
               <span v-if="detailKind" class="kind" :class="detailKind.tone"><component :is="detailKind.icon" :size="14" />{{ detailKind.text }}</span>
-              <span class="state" :class="selected.status">{{ labels[selected.status] }}</span>
+              <StatusBadge :variant="stateVariant(selected.status)" :label="labels[selected.status]" />
             </div>
             <dl>
               <div><dt><Building2 :size="14" />Clínica</dt><dd>{{ selected.clinicName || 'Clínica indisponível' }}</dd></div>
@@ -131,14 +134,14 @@ onMounted(() => load())
             <h3><ClipboardCheck :size="16" />Revisão administrativa</h3>
             <AppSelect v-model="reviewStatus" :options="statuses.filter(option => option.value)" label="Estado da análise" :disabled="saving" />
             <label class="note-field">Nota interna
-              <textarea v-model="note" :disabled="saving" maxlength="2000" rows="4" placeholder="Registre a análise e as providências necessárias."></textarea>
+              <textarea v-model="note" class="ad-control" :disabled="saving" maxlength="2000" rows="4" placeholder="Registre a análise e as providências necessárias."></textarea>
               <small>{{ note.length }}/2000</small>
             </label>
             <div v-if="selected.reviewHistory?.length" class="history">
               <h4><History :size="15" />Histórico de revisões</h4>
               <ol>
                 <li v-for="(entry, index) in selected.reviewHistory" :key="index">
-                  <span class="state" :class="entry.status">{{ labels[entry.status] }}</span>
+                  <StatusBadge :variant="stateVariant(entry.status)" :label="labels[entry.status]" />
                   <time>{{ format(entry.at) }}</time>
                   <p>{{ entry.note || 'Sem nota adicional.' }}</p>
                 </li>
@@ -157,21 +160,15 @@ onMounted(() => load())
 
 <style scoped>
 .lia-feedback-page { width: 100%; }
-.page-error { margin: 0 0 1rem; padding: 0.7rem 1rem; border: 1px solid #fecaca; border-radius: 0.6rem; background: #fef2f2; color: var(--erro-texto); font-size: 0.9rem; font-weight: 400; }
 .strong { color: var(--slate-900); font-weight: 500; }
 
-.kind, .state { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 99px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
-.kind.positive { color: var(--sucesso-texto); background: var(--sucesso-fundo); }
+.kind, .kind.positive { color: var(--sucesso-texto); background: var(--sucesso-fundo); }
 .kind.negative { color: var(--atencao-texto); background: #fef3c7; }
 .kind.report { color: var(--erro-texto); background: #fee2e2; }
-.state { color: #475569; background: #f1f5f9; }
-.state.new { color: #0047d6; background: #dbeafe; }
-.state.reviewing { color: var(--atencao-texto); background: #fef3c7; }
-.state.resolved { color: var(--sucesso-texto); background: var(--sucesso-fundo); }
 
 .detail { display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.95rem; color: var(--slate-900); line-height: 1.55; }
 .detail-note { margin: 0; color: #475569; font-weight: 400; }
-.summary { padding: 1rem 1.1rem; border: 1px solid #e5e7eb; border-radius: 0.9rem; background: #f8fafc; }
+.summary { padding: 1rem 1.1rem; border: 1px solid var(--borda-superficie); border-radius: var(--radius-md); background: var(--slate-50); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
 .summary dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1.25rem; }
 .summary dt { display: flex; align-items: center; gap: 0.35rem; color: #64748b; font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -179,20 +176,18 @@ onMounted(() => load())
 
 .block { display: flex; flex-direction: column; gap: 0.6rem; }
 .block h3 { display: flex; align-items: center; gap: 0.4rem; margin: 0; color: var(--slate-900); font-size: 1rem; font-weight: 600; }
-.quote { margin: 0; padding: 0.85rem 1rem; border-left: 4px solid #0057ff; border-radius: 0 0.6rem 0.6rem 0; background: #eff6ff; color: #1e293b; font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quote { margin: 0; padding: 0.85rem 1rem; border-left: 3px solid var(--azul-principal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--azul-50); color: var(--slate-900); font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
 .quote.empty { border-left-color: #cbd5e1; background: #f8fafc; color: #64748b; font-weight: 400; font-style: italic; }
-.turn { padding: 0.85rem 1rem; border: 1px solid #e5e7eb; border-radius: 0.8rem; background: #fff; }
+.turn { padding: 0.85rem 1rem; border: 1px solid var(--borda-superficie); border-radius: var(--radius-md); background: #fff; }
 .turn.lia { background: #f8fafc; }
 .turn .who { display: block; margin-bottom: 0.3rem; color: #64748b; font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
 .turn p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--slate-900); font-weight: 400; }
-.callout { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; padding: 0.8rem 1rem; border: 1px solid #bfdbfe; border-radius: 0.7rem; background: #eff6ff; color: #1e3a8a; font-size: 0.9rem; font-weight: 400; }
+.callout { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; padding: 0.8rem 1rem; border: 1px solid var(--azul-100); border-radius: var(--radius-md); background: var(--azul-50); color: #1e3a8a; font-size: 0.9rem; font-weight: 400; }
 .callout svg { flex-shrink: 0; margin-top: 0.15rem; }
 .callout.subtle { border-color: #e5e7eb; background: #f8fafc; color: #475569; font-weight: 400; }
 
 .review { padding-top: 1.25rem; border-top: 1px solid #e5e7eb; }
 .note-field { display: flex; flex-direction: column; gap: 0.4rem; color: var(--gray-700); font-size: 0.9rem; font-weight: 500; }
-.note-field textarea { width: 100%; box-sizing: border-box; padding: 0.75rem 0.9rem; border: 1px solid #d1d5db; border-radius: 0.6rem; background: #fff; color: var(--gray-900); font: inherit; font-weight: 400; resize: vertical; }
-.note-field textarea:focus { outline: none; border-color: #0057ff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
 .note-field small { align-self: flex-end; color: #64748b; font-size: 0.78rem; font-weight: 500; }
 .history h4 { display: flex; align-items: center; gap: 0.4rem; margin: 0.25rem 0 0.6rem; color: var(--slate-900); font-size: 0.9rem; font-weight: 600; }
 .history ol { margin: 0; padding: 0 0 0 1rem; list-style: none; border-left: 2px solid #e5e7eb; display: flex; flex-direction: column; gap: 0.9rem; }

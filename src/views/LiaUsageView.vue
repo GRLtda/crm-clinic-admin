@@ -1,15 +1,17 @@
 <script setup>
+import AppAlert from '../components/global/AppAlert.vue'
+import AppSegmented from '../components/global/AppSegmented.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Sparkles, RefreshCw, Coins, Wallet, Layers, Wrench, MessageSquare, Timer, Gauge, Building2, Users, ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-vue-next'
 import api from '../utils/api'
 import AppPageHeader from '../components/global/AppPageHeader.vue'
 import AppDataTable from '../components/global/AppDataTable.vue'
-import AppSelect from '../components/global/AppSelect.vue'
 import AppButton from '../components/global/AppButton.vue'
 import KPICard from '../components/layout/KPICard.vue'
 import AreaChart from '../components/layout/charts/AreaChart.vue'
 import { PERIOD_OPTIONS, formatBrl, formatUsd, plural, toolLabel, formatDateTime, formatInt, formatMs, formatPercent, formatTokens, shortDay } from '../utils/liaFormat'
 
+const PERIODS = PERIOD_OPTIONS.map((o) => ({ value: o.value, label: o.label.replace('Últimos ', '') }))
 const days = ref('30')
 const overview = ref(null)
 const overviewLoading = ref(true)
@@ -38,9 +40,9 @@ const composition = computed(() => {
   const t = tokens.value
   if (!t) return []
   const parts = [
-    { key: 'input', label: 'Entrada (prompt)', value: t.input, color: '#3b82f6' },
-    { key: 'output', label: 'Saída (resposta)', value: t.output, color: '#10b981' },
-    { key: 'thought', label: 'Raciocínio', value: t.thought, color: '#f59e0b' },
+    { key: 'input', label: 'Entrada (prompt)', value: t.input, color: 'var(--serie-1)' },
+    { key: 'output', label: 'Saída (resposta)', value: t.output, color: 'var(--serie-3)' },
+    { key: 'thought', label: 'Raciocínio', value: t.thought, color: 'var(--serie-2)' },
     { key: 'cached', label: 'Cache reaproveitado', value: t.cached, color: '#94a3b8' },
   ]
   const max = Math.max(...parts.map((p) => p.value), 1)
@@ -114,23 +116,23 @@ onBeforeUnmount(() => { overviewVersion++; rankingVersion++ })
 </script>
 
 <template>
-  <div class="lia-usage">
-    <AppPageHeader title="Lia: uso e tokens" subtitle="Veja quanto a Lia está sendo usada e quem mais consome tokens." :icon="Sparkles">
+  <div class="ad-page lia-usage">
+    <AppPageHeader title="Lia: uso e tokens" subtitle="Veja quanto a Lia está sendo usada e quem mais consome tokens.">
       <template #actions>
-        <div class="period"><AppSelect v-model="days" :options="PERIOD_OPTIONS" default-option="Período" /></div>
+        <AppSegmented v-model="days" :options="PERIODS" label="Período" />
         <AppButton :loading="overviewLoading || rankingLoading" @click="refresh"><RefreshCw :size="16" /> Atualizar</AppButton>
       </template>
     </AppPageHeader>
 
-    <p v-if="overviewError" class="state-error" role="alert">{{ overviewError }}</p>
+    <AppAlert v-if="overviewError" tone="error">{{ overviewError }}</AppAlert>
     <p v-if="overview?.cost" class="cost-note">Custo <strong>estimado</strong> a partir dos tokens (preço por milhão de tokens × uso), em dólar convertido a R$ {{ String(overview.cost.usdBrlRate).replace('.', ',') }} por US$ 1. Total no período: <strong>{{ formatBrl(overview.cost.brl) }}</strong> ({{ formatUsd(overview.cost.usd) }}), cerca de {{ formatBrl(overview.cost.perReply.brl) }} por resposta. Não é a fatura do provedor.</p>
 
-    <div class="kpi-grid">
-      <KPICard title="Tokens consumidos" :value="overviewLoading ? '—' : formatTokens(tokens?.total)" :icon="Coins" />
-      <KPICard title="Custo estimado" :value="overviewLoading ? '—' : formatBrl(overview?.cost?.brl)" :icon="Wallet" />
-      <KPICard title="Respostas da Lia" :value="overviewLoading ? '—' : formatInt(totals?.replies)" :icon="MessageSquare" />
-      <KPICard title="Tokens por resposta" :value="overviewLoading ? '—' : formatInt(totals?.avgTokensPerReply)" :icon="Gauge" />
-      <KPICard title="Latência média" :value="overviewLoading ? '—' : formatMs(totals?.avgLatencyMs)" :icon="Timer" />
+    <div class="ad-grid ad-grid-kpi">
+      <KPICard title="Tokens consumidos" :value="formatTokens(tokens?.total)" :loading="overviewLoading" :icon="Coins" />
+      <KPICard title="Custo estimado" :value="formatBrl(overview?.cost?.brl)" :loading="overviewLoading" :icon="Wallet" />
+      <KPICard title="Respostas da Lia" :value="formatInt(totals?.replies)" :loading="overviewLoading" :icon="MessageSquare" />
+      <KPICard title="Tokens por resposta" :value="formatInt(totals?.avgTokensPerReply)" :loading="overviewLoading" :icon="Gauge" />
+      <KPICard title="Latência média" :value="formatMs(totals?.avgLatencyMs)" :loading="overviewLoading" :icon="Timer" />
     </div>
 
     <div class="panel-grid">
@@ -187,7 +189,7 @@ onBeforeUnmount(() => { overviewVersion++; rankingVersion++ })
         </div>
       </div>
       <p v-if="!rankingLoading && ranking.totalCost" class="ranking-total">Total do período (todas as {{ tab === 'clinics' ? 'clínicas' : 'contas' }}): <strong>{{ formatBrl(ranking.totalCost.brl) }}</strong> · {{ formatUsd(ranking.totalCost.usd) }} · {{ formatTokens(ranking.totalTokens) }} tokens</p>
-      <p v-if="rankingError" class="state-error" role="alert">{{ rankingError }}</p>
+      <AppAlert v-if="rankingError" tone="error">{{ rankingError }}</AppAlert>
       <AppDataTable
         :columns="columns"
         :rows="ranking.data"
@@ -220,12 +222,11 @@ onBeforeUnmount(() => { overviewVersion++; rankingVersion++ })
 
 <style scoped>
 .lia-usage { width: 100%; }
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-.panel-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+.panel-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
 .panel { background: #fff; border: 1px solid var(--borda-superficie); border-radius: var(--radius-card); padding: 1.25rem; min-width: 0; box-shadow: var(--shadow-card);}
 .panel header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.panel h2 { margin: 0; font-size: 1rem; color: var(--gray-900); }
-.panel header span { color: #64748b; font-size: 0.8rem; }
+.panel h2 { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--slate-900); }
+.panel header span { color: var(--slate-500); font-size: 0.78rem; }
 .chart-box { height: 240px; margin-top: 0.75rem; }
 .bars, .models { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
 .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; color: #475569; margin-bottom: 0.3rem; }
@@ -248,26 +249,24 @@ onBeforeUnmount(() => { overviewVersion++; rankingVersion++ })
 .tool-calls small { color: #94a3b8; font-weight: 400; }
 .tool-err { color: var(--erro-texto); font-size: 0.78rem; }
 .tool-err.zero { color: #94a3b8; }
-.ranking-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
-.seg { display: inline-flex; padding: 0.2rem; background: #f1f5f9; border-radius: 0.75rem; gap: 0.15rem; }
-.seg button { display: inline-flex; align-items: center; gap: 0.4rem; border: 0; background: transparent; color: #64748b; font: inherit; font-size: 0.85rem; font-weight: 500; padding: 0.45rem 0.85rem; border-radius: 0.55rem; cursor: pointer; }
-.seg button.active { background: #fff; color: #0047d6; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.ranking { display: flex; flex-direction: column; gap: 0.75rem; }
+.ranking-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: #fff; border: 1px solid var(--borda-controle); border-radius: var(--radius-ui); max-width: 100%; overflow-x: auto; }
+.seg button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 34px; border: 0; background: transparent; color: var(--slate-500); font: 500 0.8125rem var(--fonte-principal); padding: 0 0.75rem; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.seg button.active { background: var(--azul-50); color: var(--azul-principal); font-weight: 600; }
 .name-cell, .token-cell { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .name-cell strong { color: var(--gray-900); font-weight: 600; }
 .name-cell small, .token-cell small { color: #64748b; font-size: 0.78rem; }
 .token-cell strong { color: var(--gray-900); }
-.cost-note { margin: 0 0 1rem; padding: 0.7rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 0.75rem; color: #475569; font-size: 0.82rem; line-height: 1.5; }
+.cost-note { margin: 0; padding: 0.7rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 0.75rem; color: #475569; font-size: 0.82rem; line-height: 1.5; }
 .cost-note strong { color: var(--gray-900); }
-.ranking-total { margin: 0 0 0.75rem; color: #475569; font-size: 0.85rem; }
+.ranking-total { margin: 0; color: #475569; font-size: 0.85rem; }
 .ranking-total strong { color: var(--gray-900); }
 .cost-cell { display: flex; flex-direction: column; gap: 0.15rem; align-items: flex-end; }
 .cost-cell strong { color: var(--gray-900); }
 .cost-cell small { color: #64748b; font-size: 0.75rem; }
 .err { color: var(--erro-texto); font-weight: 600; }
 .err.zero { color: #94a3b8; font-weight: 400; }
-.period { width: 190px; flex-shrink: 0; }
-.period :deep(.form-group) { margin-bottom: 0; }
-.state-error { color: var(--erro-texto); background: #fef2f2; border: 1px solid #fecaca; border-radius: 0.6rem; padding: 0.7rem 1rem; font-size: 0.85rem; }
-@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panel-grid { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } .token-cell { align-items: flex-end; } }
+@media (max-width: 1100px) { .panel-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .token-cell { align-items: flex-end; } }
 </style>
