@@ -12,6 +12,7 @@
       </div>
       <dl class="ad-kv facts">
         <div v-if="invitation.plan"><dt>Plano</dt><dd>{{ PLAN_LABELS[invitation.plan] || invitation.plan }}</dd></div>
+        <div v-if="invitation.cardRequired != null"><dt>Cartão</dt><dd>{{ invitation.cardRequired ? 'Precisa cadastrar um cartão' : 'Pode usar sem cartão' }}</dd></div>
         <div v-if="invitation.trialDays != null"><dt>Teste</dt><dd>{{ invitation.trialDays ? `${invitation.trialDays} dias grátis` : 'Sem teste' }}</dd></div>
         <div><dt>E-mail</dt><dd>{{ invitation.email }}</dd></div>
         <div><dt>Expira em</dt><dd class="ad-num">{{ new Date(invitation.expiresAt).toLocaleDateString('pt-BR') }}</dd></div>

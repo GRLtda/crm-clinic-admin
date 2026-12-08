@@ -102,6 +102,12 @@ const routes = [
         }
       },
       {
+        path: '/billing',
+        name: 'billing-center',
+        component: () => import('../views/BillingCenterView.vue'),
+        meta: { title: 'Saúde do faturamento', roles: ['super admin', 'admin'] }
+      },
+      {
         path: '/finance',
         name: 'finance',
         component: () => import('../views/FinanceView.vue'),

@@ -83,11 +83,11 @@ export const useInvitationsStore = defineStore('invitations-admin', () => {
   /**
    * 🚀 Cria um novo convite
    */
-  async function createInvitation(name, email, phone, plan, sendWelcomeMessage, trialDays = 0, setupFeeWaived = false) {
+  async function createInvitation(name, email, phone, plan, sendWelcomeMessage, trialDays = 0, setupFeeWaived = false, cardRequired = true) {
     loadingCreate.value = true
     try {
       const response = await axios.post(`${API_BASE_URL}/users/registro`,
-        { name, email, phone, plan, sendWelcomeMessage, trialDays, setupFeeWaived },
+        { name, email, phone, plan, sendWelcomeMessage, trialDays, setupFeeWaived, cardRequired },
         { headers: authStore.authHeaders }
       )
 

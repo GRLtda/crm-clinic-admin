@@ -3,6 +3,7 @@ import { ref, reactive } from 'vue'
 import axios from 'axios'
 import { useAuthStore } from './auth.js'
 import { useToast } from 'vue-toastification'
+import { actionFeedback } from '../utils/billing.js'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
@@ -45,6 +46,13 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
 
     const authStore = useAuthStore()
     const toast = useToast()
+
+    /** 202 = a Stripe ainda não confirmou: nunca mostrar como concluído. */
+    function notify(response, fallback) {
+        const { pending, message } = actionFeedback(response)
+        if (pending) toast.warning(message)
+        else toast.success(response?.data?.message || fallback)
+    }
 
     // ---------------------------------
     // Actions ⚡
@@ -148,22 +156,23 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
     /**
      * 🎁 Concede trial/mês grátis
      */
-    async function grantTrial(id, days = 30) {
+    async function grantTrial(id, days = 30, overrideCardRequirement = false) {
         actionLoading.value = true
 
         try {
             const response = await axios.post(`${API_BASE_URL}/subscriptions/${id}/grant-trial`,
-                { days },
+                { days, ...(overrideCardRequirement ? { overrideCardRequirement: true } : {}) },
                 { headers: authStore.authHeaders }
             )
 
-            toast.success(response.data.message || 'Trial concedido com sucesso!')
+            notify(response, 'Trial concedido com sucesso!')
 
             // Atualiza a lista
             await fetchSubscriptions(pagination.value.page)
 
             return true
         } catch (err) {
+            if (err.response?.data?.code === 'CARD_REQUIRED_BY_INVITE') return 'card_required'
             console.error('Erro ao conceder trial:', err)
             toast.error(err.response?.data?.message || 'Erro ao conceder trial.')
             return false
@@ -184,7 +193,7 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
                 { headers: authStore.authHeaders }
             )
 
-            toast.success(response.data.message || 'Assinatura cancelada!')
+            notify(response, 'Assinatura cancelada!')
 
             // Atualiza a lista
             await fetchSubscriptions(pagination.value.page)
@@ -211,7 +220,7 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
                 { headers: authStore.authHeaders }
             )
 
-            toast.success(response.data.message || 'Mês grátis concedido!')
+            notify(response, 'Mês grátis concedido!')
 
             // Atualiza a lista
             await fetchSubscriptions(pagination.value.page)
@@ -235,7 +244,7 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
                 { headers: authStore.authHeaders }
             )
 
-            toast.success(response.data.message || 'Fatura marcada como paga!')
+            notify(response, 'Fatura marcada como paga!')
             await fetchSubscriptions(pagination.value.page)
             await fetchDetails(id)
 

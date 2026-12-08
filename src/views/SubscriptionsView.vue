@@ -101,6 +101,8 @@
         </section>
         <p v-else-if="!store.selectedDetails.stripe" class="ad-muted small">Nenhuma assinatura Stripe configurada.</p>
 
+        <ClinicBillingTimeline :clinic-id="store.selectedDetails.clinic._id" />
+
         <section v-if="store.selectedDetails.schedule?.phases?.length">
           <h3 class="sec-title">Cronograma de fases</h3>
           <ol class="timeline">
@@ -151,6 +153,7 @@ import AppDataTable from '@/components/global/AppDataTable.vue'
 import SearchInput from '@/components/global/SearchInput.vue'
 import SideDrawer from '@/components/global/SideDrawer.vue'
 import AppModal from '@/components/global/AppModal.vue'
+import ClinicBillingTimeline from '@/components/pages/billing/ClinicBillingTimeline.vue'
 import AppAlert from '@/components/global/AppAlert.vue'
 import StatusBadge from '@/components/global/StatusBadge.vue'
 import SkeletonLoader from '@/components/global/SkeletonLoader.vue'
@@ -293,7 +296,11 @@ function closeDetails() {
 
 async function handleGrantTrial(id, name) {
   if (!confirm(`Conceder trial de 30 dias para "${name}"?`)) return
-  await store.grantTrial(id, 30)
+  const result = await store.grantTrial(id, 30)
+  // O convite desta clínica exige cartão: liberar sem cartão é uma exceção que precisa de confirmação explícita (e fica auditada).
+  if (result === 'card_required' && confirm(`O convite de "${name}" exige cartão cadastrado. Liberar o teste SEM cartão mesmo assim? A exceção fica registrada na auditoria.`)) {
+    await store.grantTrial(id, 30, true)
+  }
 }
 
 async function handleGrantFreeMonth(id, name) {

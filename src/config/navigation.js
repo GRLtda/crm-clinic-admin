@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Building2, CreditCard, Landmark, LayoutGrid, Megaphone, HardDrive, BookOpen,
   Users, UserPlus, UserCog, Bell, MessageSquare, Star, Sparkles, ShieldAlert, MessageSquareHeart,
-  ScrollText, BadgeDollarSign, House, Menu,
+  ScrollText, BadgeDollarSign, House, Menu, Activity,
 } from 'lucide-vue-next'
 
 /**
@@ -20,6 +20,7 @@ export const NAV_SECTIONS = [
       { icon: Building2, text: 'Clínicas', to: '/clinics' },
       { icon: CreditCard, text: 'Assinaturas', to: '/subscriptions' },
       { icon: Landmark, text: 'Central Financeira', to: '/finance', roles: SUPER },
+      { icon: Activity, text: 'Saúde do faturamento', to: '/billing', roles: ADMIN },
       { icon: LayoutGrid, text: 'Planos', to: '/plans', roles: ADMIN },
       { icon: Megaphone, text: 'Campanhas', to: '/campaigns' },
       { icon: HardDrive, text: 'Armazenamento', to: '/storage', roles: ADMIN },
