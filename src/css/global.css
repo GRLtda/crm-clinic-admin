@@ -14,6 +14,7 @@
   --azul-100: #dbeafe;
   --azul-200: #bfd3ff; /* borda de cartão "ao vivo" (.ad-card.is-live) */
   --azul-300: #93b4ff;
+  --indigo-50: #eef2ff; /* item ativo da sidebar (igual ao crm-clinica) */
 
   /* Cores de terceiros: só na prévia de mensagem do WhatsApp */
   --whatsapp-fundo: #efeae2;
@@ -90,7 +91,8 @@
   --fonte-mono: 'DM Mono', ui-monospace, monospace;
 
   /* Layout */
-  --sidebar-w: 256px;
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 72px;
   --topbar-h: 64px;
   --bottomnav-h: 64px;
 }

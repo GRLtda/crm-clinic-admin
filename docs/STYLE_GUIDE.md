@@ -62,7 +62,7 @@ As cores de status são **reservadas para estado**: nunca use verde/âmbar/verme
 | `--shadow-modal` | forte | Modal e drawer |
 | `--shadow-foco` | anel azul 3px | Foco de campo |
 
-Alturas: botão 40px (`sm` 32px), campo 42px, linha de tabela 60px, cabeçalho de tabela 42px, item do menu 40px, topbar 64px, barra inferior 64px, sidebar 256px.
+Alturas: botão 40px (`sm` 32px), campo 42px, linha de tabela 60px, cabeçalho de tabela 42px, item do menu 40px, topbar 64px, barra inferior 64px, sidebar 240px (72px recolhida, ver [SIDEBAR.md](SIDEBAR.md#visual-da-sidebar)).
 
 ### Ícones
 

@@ -1,13 +1,15 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { ChevronDown, ChevronRight, LogOut, Search, X, KeyRound } from 'lucide-vue-next'
+import { ChevronDown, ChevronRight, LogOut, Search, X, KeyRound, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth.js'
+import { useLayoutStore } from '../../stores/layout.js'
 import { sectionOf } from '@/config/navigation'
 import AvatarPlaceholder from '../global/AvatarPlaceholder.vue'
 import vClickOutside from '../../directives/click-outside.js'
 
 const authStore = useAuthStore()
+const layoutStore = useLayoutStore()
 const route = useRoute()
 const router = useRouter()
 
@@ -33,6 +35,17 @@ function logout() { menuOpen.value = false; authStore.logout() }
 <template>
   <header class="topbar">
     <RouterLink to="/" class="m-logo" aria-label="Início"><img src="/logo_brand.svg" alt="" /></RouterLink>
+    <button
+      type="button"
+      class="collapse-btn"
+      :aria-label="layoutStore.isSidebarCollapsed ? 'Expandir menu' : 'Recolher menu'"
+      :title="layoutStore.isSidebarCollapsed ? 'Expandir menu' : 'Recolher menu'"
+      :aria-pressed="layoutStore.isSidebarCollapsed"
+      @click="layoutStore.toggleSidebarCollapsed()"
+    >
+      <PanelLeftOpen v-if="layoutStore.isSidebarCollapsed" :size="20" />
+      <PanelLeftClose v-else :size="20" />
+    </button>
 
     <nav class="crumbs" aria-label="Você está em">
       <template v-if="section">
@@ -105,10 +118,17 @@ function logout() { menuOpen.value = false; authStore.logout() }
 .menu-item.danger:hover { background: #fef2f2; }
 .pop-enter-active, .pop-leave-active { transition: opacity .15s, transform .15s; }
 .pop-enter-from, .pop-leave-to { opacity: 0; transform: translateY(-4px); }
+.collapse-btn {
+  display: grid; place-items: center; flex: none; width: 36px; height: 36px; margin-left: -0.5rem;
+  border: 0; border-radius: var(--radius-sm); background: none; color: var(--slate-500); cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.collapse-btn:hover { background: var(--slate-100); color: var(--preto); }
 .m-logo, .m-only { display: none; }
 
 @media (max-width: 1023px) {
   .topbar { height: 56px; padding: 0 1rem; gap: 0.75rem; }
+  .collapse-btn { display: none; }
   .m-logo { display: flex; flex: none; }
   .m-logo img { height: 26px; width: auto; }
   .m-only { display: grid; }
