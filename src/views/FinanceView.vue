@@ -174,6 +174,11 @@ const statusVariant = (row) => {
 }
 
 onMounted(() => {
+  // Vindo da tela de assinaturas: abre as cobranças só daquela clínica (onde fica o botão Reembolsar).
+  if (typeof route.query.clinicId === 'string' && route.query.clinicId) {
+    store.chargesFilters.clinicId = route.query.clinicId
+    chargesClinicName.value = typeof route.query.clinicName === 'string' ? route.query.clinicName : ''
+  }
   store.refreshAll()
 })
 </script>

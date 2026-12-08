@@ -94,6 +94,7 @@
               <StatusBadge :variant="getInvoiceStatusClass(invoice)" :label="getInvoiceStatusLabel(invoice)" />
               <span class="inv-actions">
                 <AppButton v-if="canMarkInvoicePaid(invoice)" size="sm" :disabled="store.actionLoading" @click="handleMarkInvoicePaidOutOfBand(invoice)">Pago fora</AppButton>
+                <AppButton v-if="isSuperAdmin && invoice.status === 'paid'" size="sm" :to="{ path: '/finance', query: { tab: 'charges', clinicId: store.selectedDetails.clinic._id, clinicName: store.selectedDetails.clinic.name } }">Reembolsar</AppButton>
                 <a v-if="invoice.hostedInvoiceUrl" :href="invoice.hostedInvoiceUrl" target="_blank" rel="noopener" class="ad-btn ghost sm icon" aria-label="Abrir fatura"><ExternalLink :size="16" /></a>
               </span>
             </div>
