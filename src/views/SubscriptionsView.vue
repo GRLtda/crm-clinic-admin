@@ -118,7 +118,7 @@
 
       <template #footer>
         <div class="dfoot">
-          <AppButton v-if="isSuperAdmin" to="/finance">Ver cobranças</AppButton>
+          <AppButton v-if="isSuperAdmin" :to="{ path: '/finance', query: { tab: 'charges' } }">Reembolsar / ver cobranças</AppButton>
           <AppButton v-if="store.selectedDetails" variant="primary" :to="{ name: 'clinic-detail', params: { id: store.selectedDetails.clinic._id } }">Abrir clínica</AppButton>
         </div>
       </template>
