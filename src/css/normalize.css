@@ -80,6 +80,16 @@ input {
   appearance: none;
   overflow: visible;
 }
+/* `input { appearance: none }` acima esconde radio e checkbox nativos (ficam invisíveis, sem como marcar).
+   Devolve o controle nativo; os campos com visual próprio (.ad-switch, inputs ocultos) não são afetados. */
+input[type='radio']:not(.ad-switch):not(.hidden-radio),
+input[type='checkbox']:not(.ad-switch):not(.hidden-native-checkbox) {
+  -moz-appearance: auto !important;
+  -webkit-appearance: auto;
+  appearance: auto;
+  accent-color: var(--azul-principal, #0057ff);
+  cursor: pointer;
+}
 textarea {
   -moz-appearance: none !important;
   appearance: none;
