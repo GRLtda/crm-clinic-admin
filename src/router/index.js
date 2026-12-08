@@ -122,6 +122,18 @@ const routes = [
         }
       },
       {
+        path: '/broadcasts',
+        name: 'broadcasts',
+        component: () => import('../views/BroadcastsView.vue'),
+        meta: { title: 'Disparos' }
+      },
+      {
+        path: '/broadcasts/:id',
+        name: 'broadcast-detail',
+        component: () => import('../views/BroadcastDetailView.vue'),
+        meta: { title: 'Acompanhar disparo' }
+      },
+      {
         path: '/plans',
         name: 'plans-manager',
         component: () => import('../views/PlansManagerView.vue'),

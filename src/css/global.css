@@ -12,7 +12,14 @@
   --azul-escuro: #1b69ff;
   --azul-50: #eff6ff;
   --azul-100: #dbeafe;
+  --azul-200: #bfd3ff; /* borda de cartão "ao vivo" (.ad-card.is-live) */
   --azul-300: #93b4ff;
+
+  /* Cores de terceiros: só na prévia de mensagem do WhatsApp */
+  --whatsapp-fundo: #efeae2;
+  --whatsapp-balao: #d9fdd3;
+  --whatsapp-texto: #111b21;
+  --whatsapp-meta: #667781;
 
   /* Texto */
   --preto: #1e293b;
@@ -136,6 +143,8 @@ a:hover { color: var(--azul-hover); }
 .ad-card-head h3 { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--slate-900); display: flex; align-items: center; gap: 0.5rem; }
 .ad-card-head p { margin: 0.125rem 0 0; font-size: 0.78rem; color: var(--slate-500); }
 .ad-card-body { padding: 1.25rem; }
+/* Cartão de algo em andamento agora (disparo ativo, bloco "Agora"). */
+.ad-card.is-live { border-color: var(--azul-200); }
 
 .ad-grid { display: grid; gap: 1rem; }
 .ad-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -164,6 +173,13 @@ a:hover { color: var(--azul-hover); }
 .ad-meter.warn > span { background: var(--atencao-forte); }
 .ad-meter.err > span { background: var(--erro-forte); }
 .ad-meter.ok > span { background: var(--sucesso-forte); }
+/* Barra segmentada: vários <span> lado a lado (ex.: enviadas em verde + falhas em vermelho). */
+.ad-meter.seg { display: flex; }
+.ad-meter.seg > span { border-radius: 0; transition: width .6s ease; }
+.ad-meter.seg > span.ok { background: var(--sucesso-texto); }
+.ad-meter.seg > span.err { background: var(--erro-texto); }
+.ad-meter.seg > span.warn { background: var(--atencao-forte); }
+@media (prefers-reduced-motion: reduce) { .ad-meter.seg > span { transition: none; } }
 
 .ad-stack { display: flex; height: 12px; border-radius: var(--radius-pill); overflow: hidden; background: var(--slate-100); gap: 2px; }
 .ad-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 0.875rem; font-size: 0.8rem; color: var(--slate-600); }

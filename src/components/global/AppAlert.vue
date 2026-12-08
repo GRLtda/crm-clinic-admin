@@ -12,15 +12,15 @@
 <script setup>
 /**
  * Aviso dentro da página, logo acima do conteúdo afetado.
- * tone: error | warning | info | success. Título em negrito diz o que houve; o texto, o que fazer.
+ * tone: error | warning | info | success | neutral (encerrado, sem ação urgente). Título em negrito diz o que houve; o texto, o que fazer.
  */
 import { computed } from 'vue'
-import { CircleX, TriangleAlert, Info, CircleCheck } from 'lucide-vue-next'
+import { Ban, CircleX, TriangleAlert, Info, CircleCheck } from 'lucide-vue-next'
 const props = defineProps({
   tone: { type: String, default: 'info' },
   title: { type: String, default: '' },
 })
-const iconFor = computed(() => ({ error: CircleX, warning: TriangleAlert, success: CircleCheck }[props.tone] || Info))
+const iconFor = computed(() => ({ error: CircleX, warning: TriangleAlert, success: CircleCheck, neutral: Ban }[props.tone] || Info))
 </script>
 
 <style scoped>
@@ -33,5 +33,6 @@ const iconFor = computed(() => ({ error: CircleX, warning: TriangleAlert, succes
 .tone-warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
 .tone-info { background: var(--azul-50); border-color: var(--azul-100); color: #1e3a8a; }
 .tone-success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.tone-neutral { background: var(--slate-100); border-color: var(--slate-300); color: var(--slate-700); }
 @media (max-width: 720px) { .app-alert { flex-wrap: wrap; } .alert-actions { width: 100%; padding-left: 1.875rem; } }
 </style>

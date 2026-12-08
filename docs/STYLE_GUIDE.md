@@ -11,6 +11,7 @@ Guia único para qualquer tela nova ou alterada. Os valores vivem em `src/css/gl
 | Marca | `--azul-principal` | `#0057ff` | Botão primário, link, item ativo, série 1 |
 | Marca (hover) | `--azul-hover` | `#0047d6` | Hover do primário |
 | Fundo de destaque | `--azul-50` / `--azul-100` | `#eff6ff` / `#dbeafe` | Item ativo, ícone informativo, avatar |
+| Borda ao vivo | `--azul-200` | `#bfd3ff` | Cartão de algo em andamento (`.ad-card.is-live`), prévia do disparo |
 | Texto principal | `--slate-900` | `#0f172a` | Títulos, valores |
 | Texto de apoio | `--slate-700` / `--slate-600` | `#334155` / `#475569` | Corpo, rótulos |
 | Texto secundário | `--slate-500` | `#64748b` | Subtítulos, dicas, metadados |
@@ -23,6 +24,8 @@ Guia único para qualquer tela nova ou alterada. Os valores vivem em `src/css/gl
 | Atenção | `--atencao-texto` / `--atencao-forte` | `#b45309` / `#f59e0b` | Em teste, pendente, perto do limite |
 | Erro | `--erro-texto` / `--erro-forte` | `#dc2626` / `#ef4444` | Atrasado, falha, ação destrutiva |
 | Roxo | `--roxo-texto` / `--roxo-fundo` | `#7c3aed` / `#f5f3ff` | Vitalícia, Lia, casos especiais |
+
+As cores do WhatsApp (`--whatsapp-fundo`, `--whatsapp-balao`, `--whatsapp-texto`, `--whatsapp-meta`) são de terceiros e só aparecem na prévia de mensagem dos Disparos, para a pessoa reconhecer o contexto.
 
 As cores de status são **reservadas para estado**: nunca use verde/âmbar/vermelho como cor de série de gráfico.
 
@@ -97,15 +100,17 @@ Somente **`lucide-vue-next`**. Tamanhos: 16 em botões e campos, 18 no menu, 14 
 | `KPICard` | Indicador: `title`, `value`, `icon`, `tone`, `loading`; slot para delta/dica |
 | `AreaChart` / `DoughnutChart` | Séries no tempo / composição (≤ 4 fatias + "Outros") |
 | `AppDataTable` | Toda listagem. Ver [TABELA_PADRAO.md](TABELA_PADRAO.md) |
-| `StatusBadge` | Estado, sempre com palavra: `variant` (success, warning, danger, info, violet, neutral) e `label` |
+| `StatusBadge` | Estado, sempre com palavra: `variant` (success, warning, danger, info, violet, neutral) e `label`. `live` faz o ponto pulsar devagar para algo em andamento (some com "reduzir movimento") |
 | `.ad-tag` | Atributo neutro (plano, cargo, tipo) |
-| `AppAlert` | Aviso na página: `tone` (error, warning, info, success), `title`, slot `actions` |
+| `AppAlert` | Aviso na página: `tone` (error, warning, info, success, neutral), `title`, slot `actions`. `neutral` é para algo encerrado sem ação urgente (ex.: disparo cancelado) |
 | `AppEmptyState` | Vazio ou erro dentro de um bloco: `title`, `text`, `icon`, `tone`, slot `actions` |
 | `AppModal` | Confirmação e formulário curto. Centralizado no desktop, folha inferior ≤ 720px |
 | `SideDrawer` | Detalhe de um registro e formulário longo: `size` (sm/md/lg/xl), `title`, `subtitle`, slot `footer` |
 | `FormInput`, `AppSelect`, `PasswordInput`, `SearchInput`, `.ad-control` | Campos (42px, raio 12) |
 | `.ad-switch` | Liga/desliga (checkbox com `role="switch"`) |
-| `.ad-meter`, `.ad-stack` | Barra de progresso (tons `ok`/`warn`/`err` no contêiner) e barra empilhada |
+| `input[type=radio]`, `input[type=checkbox]` | Visual próprio em `global.css` (azul com marcador quando marcado). `normalize.css` não deve devolver `appearance: auto`, senão o estado marcado some |
+| `.ad-meter`, `.ad-stack` | Barra de progresso (tons `ok`/`warn`/`err` no contêiner) e barra empilhada. `.ad-meter.seg` aceita vários `<span>` lado a lado, cada um com `ok`/`err`/`warn` (ex.: enviadas + falhas) |
+| `.ad-card.is-live` | Cartão de algo acontecendo agora: só troca a borda para `--azul-200`, sem sombra nova |
 | `.ad-rank`, `.ad-kv`, `.ad-list`, `.ad-ico`, `.ad-delta`, `.ad-legend`, `.ad-dot` | Ranking com barra, pares chave–valor (`dl`), listas, ícone em caixa, variação, legenda |
 
 ## 4. Estados (obrigatórios em toda lista e painel)

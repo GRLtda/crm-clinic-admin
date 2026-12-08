@@ -28,7 +28,7 @@ Uma fonte só: `src/config/navigation.js` (`NAV_SECTIONS`). Dela saem a sidebar 
 | — | Dashboard `/` |
 | Gestão | Clínicas, Assinaturas, Central Financeira (super), Planos (admin), Campanhas, Armazenamento (admin), Blog (admin) |
 | Pessoas | Usuários, Convites, Equipe admin (super) |
-| Comunicação | Notificações, WhatsApp, Avaliações |
+| Comunicação | Notificações, WhatsApp, Disparos ([DISPAROS.md](DISPAROS.md)), Avaliações |
 | Lia | Uso e tokens, Erros e qualidade, Feedbacks (admin) |
 | Auditoria | Sistema (admin), Financeira (super) |
 

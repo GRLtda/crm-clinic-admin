@@ -14,8 +14,6 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
   const status = ref('disconnected') // 'connected', 'qrcode', 'creating_qr', 'disconnected'
   const qrCodeData = ref(null) // O 'data:image/png;base64,...'
   const sending = ref(false) // Carregamento do form de envio unitário
-  const broadcasting = ref(false) // Carregamento do broadcast em massa
-  const broadcastResult = ref(null) // { total, success, failed, errors[] }
 
   const pollingInterval = ref(null) // ID do nosso setInterval
 
@@ -135,38 +133,6 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
   }
 
   /**
-   * 📢 Envia mensagem em massa para todos os donos de clínicas ativas/past_due
-   */
-  async function broadcastMessage(message) {
-    if (!message || !message.trim()) {
-      toast.error('Digite uma mensagem antes de disparar.')
-      return false
-    }
-
-    broadcasting.value = true
-    broadcastResult.value = null
-
-    try {
-      const response = await axios.post(
-        `${API_BASE_URL}/whatsapp/broadcast`,
-        { message },
-        { headers: authStore.authHeaders }
-      )
-      broadcastResult.value = response.data
-      toast.success(`Broadcast concluído! ✅ ${response.data.success} enviados / ❌ ${response.data.failed} falharam.`)
-      return true
-
-    } catch (err) {
-      console.error('[Broadcast] Erro ao disparar mensagens em massa:', err)
-      const errorMsg = err.response?.data?.message || 'Erro ao realizar o broadcast.'
-      toast.error(errorMsg)
-      return false
-    } finally {
-      broadcasting.value = false
-    }
-  }
-
-  /**
    * 🚪 Desconecta a sessão
    */
   async function logout() {
@@ -196,13 +162,10 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
     status,
     qrCodeData,
     sending,
-    broadcasting,
-    broadcastResult,
 
     checkConnection,
     stopPolling,
     sendMessage,
-    broadcastMessage,
     logout
   }
 })

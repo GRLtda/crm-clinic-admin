@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Building2, CreditCard, Landmark, LayoutGrid, Megaphone, HardDrive, BookOpen,
   Users, UserPlus, UserCog, Bell, MessageSquare, Star, Sparkles, ShieldAlert, MessageSquareHeart,
-  ScrollText, BadgeDollarSign, House, Menu, Activity,
+  ScrollText, BadgeDollarSign, House, Menu, Activity, Send,
 } from 'lucide-vue-next'
 
 /**
@@ -40,6 +40,7 @@ export const NAV_SECTIONS = [
     links: [
       { icon: Bell, text: 'Notificações', to: '/notifications' },
       { icon: MessageSquare, text: 'WhatsApp', to: '/whatsapp' },
+      { icon: Send, text: 'Disparos', to: '/broadcasts' },
       { icon: Star, text: 'Avaliações', to: '/surveys' },
     ],
   },
