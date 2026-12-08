@@ -71,8 +71,7 @@ import AppPageHeader from '@/components/global/AppPageHeader.vue'
   import { useRoute } from 'vue-router'
   import { useInvitationsStore } from '../stores/invitations.js'
   import { UserPlus, Trash2, Filter, MailX } from 'lucide-vue-next'
-  import AppPagination from '../components/global/AppPagination.vue'
-  import SkeletonLoader from '../components/global/SkeletonLoader.vue'
+  import AppDataTable from '../components/global/AppDataTable.vue'
   import StatusBadge from '../components/global/StatusBadge.vue'
   import AppSelect from '../components/global/AppSelect.vue'
   import InviteUserModal from '../components/pages/invitations/InviteUserModal.vue'
@@ -81,7 +80,16 @@ import AppPageHeader from '@/components/global/AppPageHeader.vue'
   const store = useInvitationsStore()
   const route = useRoute()
   const skeletonRows = ref(10)
-  
+
+  const columns = [
+    { key: 'email', label: 'E-mail' },
+    { key: 'phone', label: 'Telefone' },
+    { key: 'plan', label: 'Plano' },
+    { key: 'status', label: 'Status' },
+    { key: 'expiresAt', label: 'Expira em' },
+    { key: 'actions', label: '', width: '72px', align: 'right' },
+  ]
+
   // /invitations?novo=1 (botão "Convidar clínica" da lista de clínicas) já abre o formulário.
   const isInviteModalOpen = ref(route.query.novo === '1')
   const isLinkModalOpen = ref(false)
