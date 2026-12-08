@@ -153,3 +153,12 @@ describe('histórico de cobrança (simples x técnico)', () => {
     expect(wrapper.text()).toContain('Aguardando')
   })
 })
+
+describe('paymentMethodLabel', () => {
+  it('mostra cartão, Pix e ausência', async () => {
+    const { paymentMethodLabel } = await import('../src/utils/billing.js')
+    expect(paymentMethodLabel({ brand: 'visa', last4: '4242' })).toBe('Visa •••• 4242')
+    expect(paymentMethodLabel({ brand: 'pix', last4: null })).toBe('Pix')
+    expect(paymentMethodLabel(null)).toBe('Não cadastrada')
+  })
+})

@@ -45,7 +45,8 @@
           <div v-if="store.selectedDetails" class="ad-row wrap">
             <StatusBadge :variant="getStatusClass(store.selectedDetails.clinic.subscriptionStatus)" :label="getStatusLabel(store.selectedDetails.clinic.subscriptionStatus)" />
             <StatusBadge v-if="store.selectedDetails.clinic.overdue" variant="warning" :label="overdueLabel(store.selectedDetails.clinic.overdue)" />
-            <span v-if="store.selectedDetails.stripe?.plan" class="ad-tag ad-num">{{ formatCurrency(store.selectedDetails.stripe.plan.amount) }} / {{ store.selectedDetails.stripe.plan.interval === 'month' ? 'mês' : store.selectedDetails.stripe.plan.interval }}</span>
+            <span v-if="store.selectedDetails.subscription?.amount" class="ad-tag ad-num">{{ formatCurrency(store.selectedDetails.subscription.amount) }} / mês</span>
+            <span v-if="store.selectedDetails.subscription" class="ad-tag" data-test="payment-method-tag">{{ paymentMethodLabel(store.selectedDetails.subscription.card) }}</span>
           </div>
         </div>
       </template>
@@ -63,11 +64,11 @@
           <div><dt>Responsável</dt><dd>{{ store.selectedDetails.clinic.responsibleName || '—' }}</dd></div>
           <div><dt>E-mail</dt><dd>{{ store.selectedDetails.clinic.owner?.email || '—' }}</dd></div>
           <div v-if="store.selectedDetails.clinic.overdue"><dt>Atraso</dt><dd>{{ overdueLabel(store.selectedDetails.clinic.overdue) }} · desde {{ formatDate(store.selectedDetails.clinic.overdue.since) }}</dd></div>
-          <template v-if="store.selectedDetails.stripe">
-            <div><dt>ID Stripe</dt><dd class="ad-mono">{{ store.selectedDetails.stripe.subscriptionId }}</dd></div>
-            <div v-if="store.selectedDetails.stripe.currentPeriodEnd"><dt>Próxima cobrança</dt><dd class="ad-num">{{ formatDate(store.selectedDetails.stripe.currentPeriodEnd) }}</dd></div>
-            <div v-if="store.selectedDetails.stripe.card"><dt>Cartão</dt><dd>{{ store.selectedDetails.stripe.card.brand.toUpperCase() }} •••• {{ store.selectedDetails.stripe.card.last4 }}</dd></div>
-            <div><dt>Status no Stripe</dt><dd class="ad-mono">{{ store.selectedDetails.stripe.status }}</dd></div>
+          <template v-if="store.selectedDetails.subscription">
+            <div><dt>ID Stripe</dt><dd class="ad-mono">{{ store.selectedDetails.subscription.stripeSubscriptionId }}</dd></div>
+            <div v-if="store.selectedDetails.subscription.currentPeriodEnd"><dt>Próxima cobrança</dt><dd class="ad-num">{{ formatDate(store.selectedDetails.subscription.currentPeriodEnd) }}</dd></div>
+            <div data-test="payment-method"><dt>Forma de pagamento</dt><dd>{{ paymentMethodLabel(store.selectedDetails.subscription.card) }}</dd></div>
+            <div><dt>Status no Stripe</dt><dd class="ad-mono">{{ store.selectedDetails.subscription.status }}</dd></div>
           </template>
         </dl>
 
@@ -85,11 +86,11 @@
           </div>
         </section>
 
-        <section v-if="store.selectedDetails.stripe?.invoices?.length">
-          <h3 class="sec-title">Faturas <small>últimas {{ store.selectedDetails.stripe.invoices.length }}</small></h3>
+        <section v-if="store.selectedDetails.invoices?.length">
+          <h3 class="sec-title">Faturas <small>últimas {{ store.selectedDetails.invoices.length }}</small></h3>
           <div class="inv-table">
-            <div v-for="invoice in store.selectedDetails.stripe.invoices" :key="invoice.id" class="inv-row">
-              <span class="cell"><span class="t ad-num">{{ formatDate(invoice.created) }}</span><span class="s ad-mono">{{ invoice.number || invoice.id }}</span></span>
+            <div v-for="invoice in store.selectedDetails.invoices" :key="invoice.invoiceId" class="inv-row">
+              <span class="cell"><span class="t ad-num">{{ formatDate(invoice.createdAtStripe) }}</span><span class="s ad-mono">{{ invoice.number || invoice.invoiceId }}</span></span>
               <span class="ad-num">{{ formatCurrency(invoice.amountDue) }}</span>
               <StatusBadge :variant="getInvoiceStatusClass(invoice)" :label="getInvoiceStatusLabel(invoice)" />
               <span class="inv-actions">
@@ -100,7 +101,7 @@
             </div>
           </div>
         </section>
-        <p v-else-if="!store.selectedDetails.stripe" class="ad-muted small">Nenhuma assinatura Stripe configurada.</p>
+        <p v-else-if="!store.selectedDetails.subscription" class="ad-muted small">Nenhuma assinatura Stripe configurada.</p>
 
         <ClinicBillingTimeline :clinic-id="store.selectedDetails.clinic._id" />
 
@@ -149,6 +150,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useSubscriptionsStore } from '../stores/subscriptions.js'
 import { useClinicsStore } from '../stores/clinics.js'
 import { overdueLabel } from '../utils/overdue.js'
+import { paymentMethodLabel } from '../utils/billing.js'
 import { CircleAlert, CreditCard, Crown, ExternalLink, Gift, X } from 'lucide-vue-next'
 import AppDataTable from '@/components/global/AppDataTable.vue'
 import SearchInput from '@/components/global/SearchInput.vue'
@@ -327,7 +329,7 @@ async function confirmPaidOutOfBand() {
   const clinic = store.selectedDetails?.clinic
   const { invoice, method, note } = payOut.value
   if (!clinic?._id || !invoice) return
-  await store.markInvoicePaidOutOfBand(clinic._id, invoice.id, { method: method || 'externo', note: note.trim() })
+  await store.markInvoicePaidOutOfBand(clinic._id, invoice.invoiceId, { method: method || 'externo', note: note.trim() })
   payOut.value.open = false
 }
 

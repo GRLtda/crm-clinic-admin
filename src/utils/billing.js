@@ -107,3 +107,11 @@ export function buildPlanPatch(plan, f) {
   return patch
 }
 
+
+/** Forma de pagamento espelhada da Stripe: cartão (bandeira + final), Pix ou ainda não cadastrada. */
+export function paymentMethodLabel(card) {
+  if (!card) return 'Não cadastrada'
+  if (card.brand === 'pix') return 'Pix'
+  const brand = card.brand ? card.brand[0].toUpperCase() + card.brand.slice(1) : 'Cartão'
+  return card.last4 ? `${brand} •••• ${card.last4}` : brand
+}
