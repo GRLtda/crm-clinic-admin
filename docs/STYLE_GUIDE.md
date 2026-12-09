@@ -113,6 +113,12 @@ Somente **`lucide-vue-next`**. Tamanhos: 16 em botões e campos, 18 no menu, 14 
 | `.ad-card.is-live` | Cartão de algo acontecendo agora: só troca a borda para `--azul-200`, sem sombra nova |
 | `.ad-rank`, `.ad-kv`, `.ad-list`, `.ad-ico`, `.ad-delta`, `.ad-legend`, `.ad-dot` | Ranking com barra, pares chave–valor (`dl`), listas, ícone em caixa, variação, legenda |
 
+**Props de ícone.** Toda prop que recebe um ícone (`icon`, `emptyIcon` etc.) declara
+`type: [Object, Function]`: os ícones do `lucide-vue-next` são componentes funcionais
+e chegam como `Function`. Declarar só `Object` gera o aviso
+`Invalid prop: type check failed for prop "icon"` no console. Ex.: o filtro de origem
+de `ClinicsListView` usa `<AppSelect :icon="Megaphone">`.
+
 ## 4. Estados (obrigatórios em toda lista e painel)
 
 1. **Carregando:** `SkeletonLoader` no formato do conteúdo final (ou `loading` em `KPICard`/`AppDataTable`). Nunca "Carregando…" sozinho, nunca zeros enquanto busca.

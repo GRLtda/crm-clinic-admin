@@ -9,7 +9,8 @@ const props = defineProps({
   required: { type: Boolean, default: false },
   error: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
-  icon: { type: Object, default: null },
+  // Ícones do lucide-vue-next são componentes funcionais (Function), não Object.
+  icon: { type: [Object, Function], default: null },
   defaultOption: { type: String, default: 'Selecione' }
 })
 const emit = defineEmits(['update:modelValue'])

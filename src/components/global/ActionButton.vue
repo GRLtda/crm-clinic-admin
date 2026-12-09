@@ -14,7 +14,7 @@
       default: ''
     },
     icon: {
-      type: Object, // Espera o componente do ícone (ex: LogOut)
+      type: [Object, Function], // Componente do ícone (ex: LogOut do lucide, que é funcional)
       default: null
     },
     // Define a cor/estilo. Ex: 'danger', 'primary', 'ghost'
