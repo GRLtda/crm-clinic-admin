@@ -48,6 +48,10 @@ dados e regras: [api-agendadoutor/docs/EMAIL_COMUNICADOS.md](../../api-agendadou
 
 ## Verificação
 
+`npx vitest run tests/email-admin-routes.spec.js` confere as URLs montadas com
+o prefixo `/admin` já presente em `VITE_API_BASE_URL`. O store usa caminhos
+relativos como `/email-broadcasts/preview`.
+
 `npm run build` no painel e conferir manualmente: contagem da prévia refletindo
 preferências/consentimento, confirmação com contagem, progresso no histórico,
 pausa/retomada/cancelamento e mensagens amigáveis por campo na validação.

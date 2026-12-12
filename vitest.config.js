@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   test: {
     environment: "jsdom",
-    include: ["tests/storage.spec.js", "tests/lia-feedback.spec.js", "tests/retrospective.spec.js", "tests/blog.spec.js", "tests/finance.spec.js", "tests/billing.spec.js", "tests/sidebar.spec.js"],
+    include: ["tests/storage.spec.js", "tests/lia-feedback.spec.js", "tests/retrospective.spec.js", "tests/blog.spec.js", "tests/finance.spec.js", "tests/billing.spec.js", "tests/sidebar.spec.js", "tests/email-admin-routes.spec.js"],
     clearMocks: true,
   },
 });
