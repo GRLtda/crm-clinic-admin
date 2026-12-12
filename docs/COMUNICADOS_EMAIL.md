@@ -1,7 +1,7 @@
 # Comunicados por e-mail (painel)
 
 Rota `/comunicados`, no grupo **Comunicação** da sidebar. API, worker, modelo de
-dados e regras: [api-agendadoutor/docs/EMAIL_COMUNICADOS.md](../api-agendadoutor/docs/EMAIL_COMUNICADOS.md).
+dados e regras: [api-agendadoutor/docs/EMAIL_COMUNICADOS.md](../../api-agendadoutor/docs/EMAIL_COMUNICADOS.md).
 
 ## Formulário de criação
 

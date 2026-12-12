@@ -1,7 +1,7 @@
 # E-mails (gestão centralizada no painel)
 
 Rota `/emails`, no grupo **Comunicação** da sidebar. Contrato da API, catálogo,
-elegibilidade e variáveis: [api-agendadoutor/docs/EMAIL.md](../api-agendadoutor/docs/EMAIL.md).
+elegibilidade e variáveis: [api-agendadoutor/docs/EMAIL.md](../../api-agendadoutor/docs/EMAIL.md).
 
 ## O que a tela entrega
 
