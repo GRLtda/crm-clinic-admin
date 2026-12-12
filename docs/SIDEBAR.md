@@ -40,7 +40,7 @@ Igual à sidebar do `crm-clinica` ([Componentes → Sidebar](../../crm-clinica/d
 | — | Dashboard `/` |
 | Gestão | Clínicas, Assinaturas, Central Financeira (super), Planos (admin), Campanhas, Armazenamento (admin), Blog (admin) |
 | Pessoas | Usuários, Convites, Equipe admin (super) |
-| Comunicação | Notificações, WhatsApp, Disparos ([DISPAROS.md](DISPAROS.md)), Avaliações |
+| Comunicação | E-mails ([EMAILS.md](EMAILS.md), admin), Comunicados ([COMUNICADOS_EMAIL.md](COMUNICADOS_EMAIL.md), admin), Notificações, WhatsApp, Disparos ([DISPAROS.md](DISPAROS.md)), Avaliações |
 | Lia | Uso e tokens, Erros e qualidade, Feedbacks (admin) |
 | Auditoria | Sistema (admin), Financeira (super) |
 
