@@ -38,5 +38,9 @@ elegibilidade e variáveis: [api-agendadoutor/docs/EMAIL.md](../../api-agendadou
 
 ## Verificação
 
+`npx vitest run tests/email-admin-routes.spec.js` confere as URLs montadas com
+o prefixo `/admin` já presente em `VITE_API_BASE_URL`. O store usa caminhos
+relativos como `/emails/catalog`.
+
 `npm run build` no painel e conferir manualmente: prévia de cada tipo, toggle
 recusado para obrigatórios/futuros, teste apenas para endereço autorizado.
