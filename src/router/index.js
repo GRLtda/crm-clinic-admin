@@ -134,6 +134,18 @@ const routes = [
         }
       },
       {
+        path: '/emails',
+        name: 'emails-management',
+        component: () => import('../views/EmailsView.vue'),
+        meta: { title: 'E-mails', roles: ['super admin', 'admin'] }
+      },
+      {
+        path: '/comunicados',
+        name: 'email-broadcasts',
+        component: () => import('../views/EmailBroadcastsView.vue'),
+        meta: { title: 'Comunicados por e-mail', roles: ['super admin', 'admin'] }
+      },
+      {
         path: '/audit/system',
         name: 'system-audit',
         component: () => import('../views/SystemAuditView.vue'),

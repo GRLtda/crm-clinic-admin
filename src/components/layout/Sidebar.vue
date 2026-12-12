@@ -27,6 +27,7 @@ import {
   MessageSquareHeart,
   ClipboardList
   , BookOpen
+  , Mail
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -145,6 +146,8 @@ const sidebarSections = computed(() => {
     { icon: UserPlus, text: 'Convites', to: '/invitations' },
   ]
   const communicationChildren = [
+    { icon: Mail, text: 'E-mails', to: '/emails' },
+    { icon: Megaphone, text: 'Comunicados', to: '/comunicados' },
     { icon: Bell, text: 'Notificações', to: '/notifications' },
     { icon: MessageSquare, text: 'WhatsApp', to: '/whatsapp' },
     { icon: Star, text: 'Avaliações', to: '/surveys' },

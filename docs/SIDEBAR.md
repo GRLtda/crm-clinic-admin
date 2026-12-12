@@ -19,7 +19,7 @@
 | Gestão | Clínicas ▾ | Todas as clínicas (`/clinics`), Assinaturas (`/subscriptions`), Armazenamento (`/storage`, admin) |
 | Gestão | Usuários ▾ | Usuários (`/users`), Convites (`/invitations`) |
 | Gestão | Campanhas | `/campaigns` |
-| Gestão | Comunicação ▾ | Notificações (`/notifications`), WhatsApp (`/whatsapp`), Avaliações (`/surveys`) |
+| Gestão | Comunicação ▾ | E-mails (`/emails`), Comunicados (`/comunicados`), Notificações (`/notifications`), WhatsApp (`/whatsapp`), Avaliações (`/surveys`) |
 | Gestão | Auditoria ▾ | Sistema (`/audit/system`, admin), Financeira (`/audit/financial`, super admin) |
 | Lia | Uso e tokens, Erros e qualidade, Feedbacks | `/lia`, `/lia/quality`, `/lia/feedback` (admin) |
 | Super admin | Equipe Admin | `/team` (somente super admin) |
