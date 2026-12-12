@@ -39,7 +39,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
 
   async function fetchConfig() {
     try {
-      const { data } = await api.get('/admin/email-broadcasts/config')
+      const { data } = await api.get('/email-broadcasts/config')
       config.value = data
     } catch (error) {
       toast.error(friendlyError(error))
@@ -49,7 +49,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
   async function fetchAudience() {
     audienceLoading.value = true
     try {
-      const { data } = await api.get('/admin/email-broadcasts/audience')
+      const { data } = await api.get('/email-broadcasts/audience')
       audience.value = data
     } catch (error) {
       toast.error(friendlyError(error))
@@ -61,7 +61,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
   async function fetchBroadcasts(page = 1) {
     loading.value = true
     try {
-      const { data } = await api.get('/admin/email-broadcasts', { params: { page, limit: pagination.value.limit } })
+      const { data } = await api.get('/email-broadcasts', { params: { page, limit: pagination.value.limit } })
       broadcasts.value = data.data
       pagination.value = { ...pagination.value, page: data.page, pages: data.pages, total: data.total }
     } catch (error) {
@@ -75,7 +75,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
     previewLoading.value = true
     preview.value = null
     try {
-      const { data } = await api.post('/admin/email-broadcasts/preview', payload)
+      const { data } = await api.post('/email-broadcasts/preview', payload)
       preview.value = data
       return { ok: true, data }
     } catch (error) {
@@ -90,7 +90,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
     try {
       // Chave de idempotência: reenviar a mesma requisição não cria outro disparo.
       const requestKey = crypto?.randomUUID?.() || `bc-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
-      const { data } = await api.post('/admin/email-broadcasts', payload, { headers: { 'Idempotency-Key': requestKey } })
+      const { data } = await api.post('/email-broadcasts', payload, { headers: { 'Idempotency-Key': requestKey } })
       toast.success('Comunicado em envio. Acompanhe o progresso no histórico.')
       return { ok: true, data }
     } catch (error) {
@@ -102,7 +102,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
 
   async function fetchDetail(id) {
     try {
-      const { data } = await api.get(`/admin/email-broadcasts/${id}`)
+      const { data } = await api.get(`/email-broadcasts/${id}`)
       detail.value = data
       return data
     } catch (error) {
@@ -114,7 +114,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
   async function fetchRecipients(id, status = '', page = 1) {
     recipientsLoading.value = true
     try {
-      const { data } = await api.get(`/admin/email-broadcasts/${id}/recipients`, { params: { page, limit: 50, ...(status ? { status } : {}) } })
+      const { data } = await api.get(`/email-broadcasts/${id}/recipients`, { params: { page, limit: 50, ...(status ? { status } : {}) } })
       recipients.value = data
     } catch (error) {
       toast.error(friendlyError(error))
@@ -126,7 +126,7 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
   async function control(id, action) {
     const messages = { pause: 'Envio pausado.', resume: 'Envio retomado.', cancel: 'Envio cancelado.' }
     try {
-      const { data } = await api.post(`/admin/email-broadcasts/${id}/${action}`)
+      const { data } = await api.post(`/email-broadcasts/${id}/${action}`)
       detail.value = data
       toast.success(messages[action])
       return { ok: true, data }

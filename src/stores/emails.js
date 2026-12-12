@@ -37,7 +37,7 @@ export const useEmailsStore = defineStore('emails-admin', () => {
   async function fetchCatalog() {
     loading.value = true
     try {
-      const { data } = await api.get('/admin/emails/catalog')
+      const { data } = await api.get('/emails/catalog')
       catalog.value = data
     } catch (error) {
       toast.error(friendlyError(error))
@@ -49,7 +49,7 @@ export const useEmailsStore = defineStore('emails-admin', () => {
   async function toggleType(type, enabled) {
     toggling.value = type
     try {
-      const { data } = await api.put(`/admin/emails/catalog/${type}`, { enabled })
+      const { data } = await api.put(`/emails/catalog/${type}`, { enabled })
       const index = catalog.value.findIndex(entry => entry.type === type)
       if (index >= 0) catalog.value[index] = { ...catalog.value[index], ...data, overridden: true }
       toast.success(data.enabled ? 'Tipo de e-mail ativado.' : 'Tipo de e-mail desativado.')
@@ -66,7 +66,7 @@ export const useEmailsStore = defineStore('emails-admin', () => {
     previewLoading.value = true
     preview.value = null
     try {
-      const { data } = await api.get(`/admin/emails/preview/${type}`)
+      const { data } = await api.get(`/emails/preview/${type}`)
       preview.value = data
       return data
     } catch (error) {
@@ -80,7 +80,7 @@ export const useEmailsStore = defineStore('emails-admin', () => {
   async function sendTest(type, to) {
     testSending.value = true
     try {
-      const { data } = await api.post(`/admin/emails/test-send/${type}`, { to })
+      const { data } = await api.post(`/emails/test-send/${type}`, { to })
       toast.success('Disparo de teste enviado. Confira a caixa do endereço informado.')
       return { ok: true, data }
     } catch (error) {
