@@ -8,7 +8,7 @@
         <p class="panel-subtitle">O comunicado sai no template oficial da plataforma, com o assunto "Título — Agenda Doutor".</p>
       </header>
 
-      <form class="form-grid" @submit.prevent="handlePreview">
+      <form class="form-grid" @submit.prevent="handlePreview('review')">
         <div class="field">
           <label class="field-label" for="notice-nature">Natureza</label>
           <AppSelect v-model="form.nature" :options="natureOptions" />
@@ -91,7 +91,7 @@
         </fieldset>
 
         <div class="form-actions">
-          <AppButton variant="secondary" :loading="store.previewLoading" @click="handlePreview(true)">
+          <AppButton variant="secondary" :loading="store.previewLoading" @click="handlePreview('preview')">
             <Eye :size="15" /> Prévia e contagem
           </AppButton>
           <AppButton variant="primary" type="submit" :disabled="!form.title || !form.content">
@@ -178,7 +178,7 @@
       <template #footer>
         <AppButton variant="default" @click="confirmOpen = false">Voltar</AppButton>
         <AppButton variant="primary" :loading="store.submitting" @click="handleConfirm">
-          <Send :size="15" /> Confirmar disparo
+            <Send :size="15" /> Confirmar e enviar
         </AppButton>
       </template>
     </AppModal>
@@ -357,7 +357,7 @@ function applyFieldErrors(fields) {
   if (fields?.audience) errors.value.audience = fields.audience
 }
 
-async function handlePreview(keepOpen) {
+async function handlePreview(mode) {
   errors.value = {}
   const payload = await buildPayload()
   const result = await store.previewBroadcast(payload)
@@ -366,7 +366,7 @@ async function handlePreview(keepOpen) {
     if (!result.fields) toast.error(result.message)
     return
   }
-  if (keepOpen) {
+  if (mode === 'preview') {
     previewOpen.value = true
     return
   }

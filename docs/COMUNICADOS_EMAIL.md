@@ -23,8 +23,9 @@ dados e regras: [api-agendadoutor/docs/EMAIL_COMUNICADOS.md](../../api-agendadou
    número de destinatários elegíveis e as exclusões por motivo (estado global
    desativado, preferência individual, sem consentimento, fora da base,
    e-mails repetidos). Nada é gravado na prévia.
-2. **Confirmação**: modal com a contagem final, o público e o aviso de que o
-   envio só pode ser pausado ou cancelado depois de confirmado.
+2. **Revisar envio**: abre a confirmação com a contagem final e o público.
+   O disparo só entra na fila ao clicar em **Confirmar e enviar**.
+   Depois disso, acompanhe o envio ou use as opções de pausa e cancelamento.
 3. **Acompanhamento**: o histórico mostra título, natureza, situação
    (Em envio/Pausado/Concluído/Cancelado), barra de progresso com enviados,
    falhas e sem envio, criador e data. O detalhe lista os destinatários por
@@ -51,6 +52,9 @@ dados e regras: [api-agendadoutor/docs/EMAIL_COMUNICADOS.md](../../api-agendadou
 `npx vitest run tests/email-admin-routes.spec.js` confere as URLs montadas com
 o prefixo `/admin` já presente em `VITE_API_BASE_URL`. O store usa caminhos
 relativos como `/email-broadcasts/preview`.
+
+`npx vitest run tests/email-broadcast-review.spec.js` verifica a prévia, a
+revisão e a confirmação com envio simulado.
 
 `npm run build` no painel e conferir manualmente: contagem da prévia refletindo
 preferências/consentimento, confirmação com contagem, progresso no histórico,
