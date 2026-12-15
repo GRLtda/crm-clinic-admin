@@ -3,13 +3,13 @@ import { ref, computed, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { X, LogOut } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
-import { bottomTabsFor, navSectionsFor, isLinkActive } from '@/config/navigation'
+import { bottomTabsFor, mobileGroupsFor, isLinkActive } from '@/config/navigation'
 
 // Barra inferior do celular (< 1024px): 4 destinos + "Mais", que abre todas as seções em uma folha.
 const authStore = useAuthStore()
 const route = useRoute()
 const tabs = computed(() => bottomTabsFor(authStore.user?.role))
-const sections = computed(() => navSectionsFor(authStore.user?.role))
+const sections = computed(() => mobileGroupsFor(authStore.user?.role))
 const moreOpen = ref(false)
 watch(() => route.fullPath, () => { moreOpen.value = false })
 

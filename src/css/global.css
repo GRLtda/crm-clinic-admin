@@ -212,8 +212,9 @@ a:hover { color: var(--azul-hover); }
 .ad-ico.err { background: #fef2f2; color: var(--erro-texto); }
 .ad-ico.vio { background: var(--roxo-fundo); color: var(--roxo-texto); }
 
-.ad-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--borda-superficie); overflow-x: auto; }
-.ad-tabs > * { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.875rem; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; font: 500 0.875rem var(--fonte-principal); color: var(--slate-500); white-space: nowrap; cursor: pointer; text-decoration: none; }
+/* A linha de base é sombra interna (não borda + margem negativa nos itens): evita a barra de rolagem vertical. */
+.ad-tabs { display: flex; gap: 0.25rem; box-shadow: inset 0 -1px 0 var(--borda-superficie); overflow-x: auto; overflow-y: hidden; }
+.ad-tabs > * { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.875rem; border: 0; border-bottom: 2px solid transparent; background: none; font: 500 0.875rem var(--fonte-principal); color: var(--slate-500); white-space: nowrap; cursor: pointer; text-decoration: none; }
 .ad-tabs > *:hover { color: var(--slate-900); }
 .ad-tabs > .is-active { color: var(--azul-principal); border-bottom-color: var(--azul-principal); font-weight: 600; }
 

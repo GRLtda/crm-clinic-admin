@@ -42,7 +42,7 @@ async function handleSend() {
 
 <template>
   <div class="ad-page">
-    <AppPageHeader title="Conexão WhatsApp" subtitle="Número da plataforma usado para lembretes, avisos e envios em massa.">
+    <AppPageHeader title="WhatsApp da plataforma" subtitle="Número da plataforma usado para lembretes, avisos e envios em massa. O WhatsApp de cada clínica fica em Clínicas.">
       <template #actions>
         <button type="button" class="ad-btn" :disabled="store.loading" @click="store.checkConnection()">
           <RefreshCw :size="16" :class="{ 'icon-spin': store.loading }" /> Verificar status

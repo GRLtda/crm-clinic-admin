@@ -19,6 +19,7 @@
             <StatusBadge :variant="statusVariants[displaySubscriptionStatus] || 'neutral'" :label="statusLabels[displaySubscriptionStatus] || 'Sem assinatura'" />
             <StatusBadge v-if="clinic.overdue" variant="warning" :label="overdueLabel(clinic.overdue)" />
             <span class="ad-tag">{{ planLabel(clinic.plan) }}</span>
+            <StatusBadge v-if="whatsappBadge" :variant="whatsappBadge.variant" :label="whatsappBadge.label" />
           </div>
           <span class="meta">
             <template v-if="clinic.acquisition?.registeredAt || clinic.createdAt">Cadastro em {{ dateBR(clinic.acquisition?.registeredAt || clinic.createdAt) }} · </template>
@@ -74,6 +75,22 @@
             </div>
           </article>
           <article class="ad-card">
+            <div class="ad-card-head"><div><h3>WhatsApp</h3><p>Conexão do número da clínica</p></div><AppButton size="sm" @click="activeTab = 'whatsapp'">Ver detalhes</AppButton></div>
+            <div class="ad-card-body">
+              <SkeletonLoader v-if="whatsapp.loading.value" width="100%" height="72px" radius="10px" />
+              <p v-else-if="whatsapp.error.value" class="ad-muted">{{ whatsapp.error.value }}</p>
+              <p v-else-if="!whatsapp.data.value?.configured" class="ad-muted">A clínica ainda não conectou um número de WhatsApp.</p>
+              <dl v-else class="ad-kv">
+                <div><dt>Status</dt><dd><StatusBadge :variant="statusBadge(whatsappConnection.status).variant" :label="statusBadge(whatsappConnection.status).label" /></dd></div>
+                <div><dt>Número</dt><dd class="ad-num">{{ formatPhone(whatsappConnection.phoneNumber) }}</dd></div>
+                <div><dt>Conta</dt><dd>{{ whatsappConnection.accountName || 'Não informado' }}</dd></div>
+                <div><dt>{{ whatsappConnection.status === 'ACTIVE' ? 'Conectado desde' : 'Última conexão' }}</dt><dd class="ad-num">{{ formatWhen(whatsappConnection.connectedAt) }}</dd></div>
+                <div><dt>Última desconexão</dt><dd class="ad-num">{{ formatWhen(whatsappConnection.lastDisconnectedAt) }}</dd></div>
+                <div><dt>Falhas (7 dias)</dt><dd class="ad-num">{{ whatsapp.data.value.messages.failed }}</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="ad-card">
             <div class="ad-card-head"><div><h3>Horário de funcionamento</h3></div><Clock :size="16" class="ad-muted" /></div>
             <ul v-if="clinic.workingHours?.length" class="ad-list hours">
               <li v-for="day in clinic.workingHours" :key="day.day"><span class="grow t">{{ day.day }}</span><span v-if="day.isOpen" class="ad-num">{{ day.startTime }} – {{ day.endTime }}</span><span v-else class="ad-muted">Fechado</span></li>
@@ -83,6 +100,7 @@
         </div>
       </div>
 
+      <WhatsappClinicDetail v-else-if="activeTab === 'whatsapp'" :data="whatsapp.data.value" :loading="whatsapp.loading.value" :error="whatsapp.error.value" :show-clinic-link="false" @retry="whatsapp.load" />
       <StoragePanel v-else-if="activeTab === 'storage'" :clinic-id="String(clinic._id)" />
       <ClinicLiaPanel v-else-if="activeTab === 'lia' && canSeeAdminTabs" :clinic-id="String(clinic._id)" />
       <ClinicRetrospectivePanel v-else-if="activeTab === 'retrospective'" :clinic-id="String(clinic._id)" />
@@ -177,9 +195,12 @@ import AppSelect from '../components/global/AppSelect.vue'
 import StoragePanel from '../components/pages/storage/StoragePanel.vue'
 import ClinicLiaPanel from '../components/pages/clinics/ClinicLiaPanel.vue'
 import ClinicRetrospectivePanel from '../components/pages/clinics/ClinicRetrospectivePanel.vue'
+import WhatsappClinicDetail from '../components/pages/whatsapp/WhatsappClinicDetail.vue'
+import { useWhatsappClinic } from '../composables/useWhatsappClinic.js'
+import { statusBadge, formatWhen, formatPhone } from '../utils/whatsappClinics.js'
 import { campaignLabel } from '../utils/signupCampaigns.js'
 import { overdueLabel } from '../utils/overdue.js'
-import { ArrowLeft, Building2, AlertTriangle, CreditCard, Settings2, HardDrive, Sparkles, Gift, Info, Clock } from 'lucide-vue-next'
+import { ArrowLeft, Building2, AlertTriangle, CreditCard, Settings2, HardDrive, Sparkles, Gift, Info, Clock, Smartphone } from 'lucide-vue-next'
 import StatusBadge from '../components/global/StatusBadge.vue'
 import AppButton from '../components/global/AppButton.vue'
 import AppEmptyState from '../components/global/AppEmptyState.vue'
@@ -194,8 +215,16 @@ const displaySubscriptionStatus = computed(() => clinic.value?.isTrialAccount &&
 const feeWaived = computed(() => Boolean(clinic.value?.installationFeeWaived || clinic.value?.installationFeeCanRestore))
 const loadingAction = ref(false)
 const canSeeAdminTabs = computed(() => ['super admin', 'admin'].includes(authStore.user?.role))
-const activeTab = ref(route.query.tab === 'retrospective' ? 'retrospective' : ['storage', 'lia'].includes(route.query.tab) && canSeeAdminTabs.value ? route.query.tab : 'details')
+const activeTab = ref(['retrospective', 'whatsapp'].includes(route.query.tab) ? route.query.tab : ['storage', 'lia'].includes(route.query.tab) && canSeeAdminTabs.value ? route.query.tab : 'details')
 const logoFailed = ref(false)
+// WhatsApp da clínica: uma busca só alimenta o selo do topo, o cartão da visão geral e a aba.
+const whatsapp = useWhatsappClinic(() => route.params.id)
+const whatsappConnection = computed(() => whatsapp.data.value?.connection || {})
+const whatsappBadge = computed(() => {
+  if (whatsapp.loading.value || whatsapp.error.value || !whatsapp.data.value) return null
+  const badge = statusBadge(whatsapp.data.value.configured ? whatsappConnection.value.status : null)
+  return { variant: badge.variant, label: `WhatsApp · ${badge.label}` }
+})
 const selectedSubscriptionStatus = ref('')
 const selectedTrialEnd = ref('')
 const minimumTrialEnd = computed(() => toLocalDateTime(new Date()))
@@ -268,6 +297,7 @@ const dateBR = (v) => (v ? new Date(v).toLocaleDateString('pt-BR') : '')
 const tabs = computed(() => [
   { key: 'details', label: 'Visão geral', icon: Building2 },
   { key: 'subscription', label: 'Assinatura', icon: CreditCard },
+  { key: 'whatsapp', label: 'WhatsApp', icon: Smartphone },
   canSeeAdminTabs.value && { key: 'storage', label: 'Armazenamento', icon: HardDrive },
   canSeeAdminTabs.value && { key: 'lia', label: 'Lia', icon: Sparkles },
   { key: 'retrospective', label: 'Retrospectiva', icon: Gift },

@@ -44,6 +44,10 @@ Clínicas criadas pela campanha da feira mostram a tag **Origem: <nome da campan
 
 A navegação lateral da clínica tem a aba **Lia** (admin e super admin), com o resumo de uso da Lia daquela clínica. Detalhes em [Lia no admin](LIA_ADMIN.md#aba-lia-no-detalhe-da-clínica). `?tab=lia` abre direto nela, como `?tab=storage` no armazenamento.
 
+## Aba WhatsApp e status de conexão
+
+A aba **WhatsApp** (todos os papéis administrativos) mostra o status da conexão da clínica, a conta, o histórico, os últimos erros e os dados de depuração. `?tab=whatsapp` abre direto nela. Na Visão geral, o selo "WhatsApp · Conectado/Desconectado" ao lado do plano e o cartão **WhatsApp** (com "Ver detalhes") dão o resumo rápido. Uma busca só (`useWhatsappClinic`) alimenta o selo, o cartão e a aba. Detalhes em [WhatsApp das clínicas](WHATSAPP_CLINICAS.md#no-detalhe-da-clínica).
+
 ## Aba Retrospectiva
 
 A aba **Retrospectiva** (todos os papéis administrativos) mostra, por ano, status, liberação, versão, se o dono visualizou (e quando, pela primeira vez) e os compartilhamentos, com o JSON dos stories. Detalhes em [Retrospectiva](RETROSPECTIVA.md). `?tab=retrospective` abre direto nela.

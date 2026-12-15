@@ -8,6 +8,7 @@
     "test:finance": "vitest run tests/finance.spec.js",
     "test:billing": "vitest run tests/billing.spec.js",
     "test:sidebar": "vitest run tests/sidebar.spec.js",
+    "test:whatsapp": "vitest run tests/whatsapp-clinics.spec.js",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

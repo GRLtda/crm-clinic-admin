@@ -118,8 +118,14 @@ const routes = [
         name: 'whatsapp-connection',
         component: () => import('../views/WhatsappView.vue'),
         meta: {
-          title: 'Conexão WhatsApp'
+          title: 'WhatsApp da plataforma'
         }
+      },
+      {
+        path: '/whatsapp-clinicas',
+        name: 'whatsapp-clinics',
+        component: () => import('../views/WhatsappClinicsView.vue'),
+        meta: { title: 'WhatsApp das clínicas' }
       },
       {
         path: '/broadcasts',

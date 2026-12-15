@@ -96,7 +96,7 @@ Somente **`lucide-vue-next`**. Tamanhos: 16 em botões e campos, 18 no menu, 14 
 | `AppPageHeader` | Topo de toda página: `title`, `subtitle`, slot `actions` |
 | `AppButton` / `.ad-btn` | Botões. Variantes: padrão, `pri`, `ghost`, `danger`, `danger-outline`, `danger-soft`, `sm`, `icon` |
 | `AppSegmented` | Período e troca de visão (`[{ label, value }]`) |
-| `.ad-tabs` | Abas de página (detalhe da clínica, central financeira) |
+| `.ad-tabs` | Abas de página (detalhe da clínica, central financeira). A linha de base é `box-shadow` interno e os itens não têm margem negativa, para não criar barra de rolagem vertical; só rola na horizontal quando faltar largura |
 | `KPICard` | Indicador: `title`, `value`, `icon`, `tone`, `loading`; slot para delta/dica |
 | `AreaChart` / `DoughnutChart` | Séries no tempo / composição (≤ 4 fatias + "Outros") |
 | `AppDataTable` | Toda listagem. Ver [TABELA_PADRAO.md](TABELA_PADRAO.md) |
