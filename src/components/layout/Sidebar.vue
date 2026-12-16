@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount, inject } from 'vue'
+import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { ChevronDown } from 'lucide-vue-next'
 import { version } from '../../../package.json'
@@ -14,11 +14,10 @@ import { navSectionsFor, isLinkActive, isGroupActive } from '@/config/navigation
 // ao lado do item (hover, foco ou toque), igual ao crm-clinica.
 // O usuário e o "Sair" ficam só no menu da topbar.
 const authStore = useAuthStore()
-const whatszuOps = inject('whatszuOperationsAllowed', false)
 const layoutStore = useLayoutStore()
 const route = useRoute()
 
-const sections = computed(() => navSectionsFor(authStore.user?.role, whatszuOps?.value))
+const sections = computed(() => navSectionsFor(authStore.user?.role))
 const isCollapsed = computed(() => layoutStore.isSidebarCollapsed)
 
 // Categorias abertas. A categoria da rota atual abre sozinha (sem fechar as que a pessoa abriu).

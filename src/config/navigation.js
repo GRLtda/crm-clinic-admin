@@ -49,7 +49,6 @@ export const NAV_SECTIONS = [
           { icon: Megaphone, text: 'Comunicados', to: '/comunicados', roles: ADMIN },
           { icon: Bell, text: 'Notificações', to: '/notifications' },
           { icon: MessageSquare, text: 'WhatsApp da plataforma', to: '/whatsapp' },
-          { icon: Activity, text: 'Operação do Whatszu', to: '/whatsapp-operacao', roles: SUPER, requiresWhatszuOps: true },
           { icon: Send, text: 'Disparos', to: '/broadcasts' },
         ],
       },
@@ -87,25 +86,25 @@ export const NAV_SECTIONS = [
   },
 ]
 
-const allowed = (link, role, whatszuOps) => (!link.roles || link.roles.includes(role)) && (!link.requiresWhatszuOps || whatszuOps)
+const allowed = (link, role) => !link.roles || link.roles.includes(role)
 
 /** Seções do perfil: filtra por papel, remove categorias sem filho visível e seções vazias. */
-export function navSectionsFor(role, whatszuOps = false) {
+export function navSectionsFor(role) {
   return NAV_SECTIONS
     .map((section) => ({
       ...section,
       links: section.links
-        .filter((link) => allowed(link, role, whatszuOps))
-        .map((link) => (link.children ? { ...link, children: link.children.filter((child) => allowed(child, role, whatszuOps)) } : link))
+        .filter((link) => allowed(link, role))
+        .map((link) => (link.children ? { ...link, children: link.children.filter((child) => allowed(child, role)) } : link))
         .filter((link) => !link.children || link.children.length),
     }))
     .filter((section) => section.links.length)
 }
 
 /** Menu "Mais" do celular: itens soltos da seção e cada categoria como um grupo com título próprio. */
-export function mobileGroupsFor(role, whatszuOps = false) {
+export function mobileGroupsFor(role) {
   const groups = []
-  for (const section of navSectionsFor(role, whatszuOps)) {
+  for (const section of navSectionsFor(role)) {
     const loose = section.links.filter((link) => !link.children)
     if (loose.length) groups.push({ title: section.title, links: loose })
     for (const link of section.links.filter((item) => item.children)) groups.push({ title: link.text, links: link.children })
@@ -139,8 +138,8 @@ export function isGroupActive(link, path) {
 }
 
 /** Nome da categoria (ou da seção) do link ativo, para o breadcrumb da topbar. */
-export function sectionOf(path, role, whatszuOps = false) {
-  for (const section of navSectionsFor(role, whatszuOps)) {
+export function sectionOf(path, role) {
+  for (const section of navSectionsFor(role)) {
     for (const link of section.links) {
       if (link.children ? isGroupActive(link, path) : isLinkActive(link, path)) return link.children ? link.text : section.title
     }
