@@ -14,9 +14,26 @@
 
 <script setup>
 import { RouterView } from 'vue-router'
+import { provide, readonly, ref, watch } from 'vue'
+import { useAuthStore } from '@/stores/auth'
+import api from '@/utils/api'
+import { OPERATIONS_API } from '@/utils/whatszuOperations'
 import AdminTopbar from '../components/layout/AdminTopbar.vue'
 import Sidebar from '../components/layout/Sidebar.vue'
 import MobileBottomNav from '../components/layout/MobileBottomNav.vue'
+
+const auth = useAuthStore()
+const whatszuOps = ref(false)
+provide('whatszuOperationsAllowed', readonly(whatszuOps))
+watch(() => [auth.user?._id, auth.user?.role, auth.mustChangePassword], ([id, role, mustChange], _old, onCleanup) => {
+  whatszuOps.value = false
+  if (!id || role !== 'super admin' || mustChange) return
+  const controller = new AbortController()
+  onCleanup(() => controller.abort())
+  api.get(OPERATIONS_API + '/acesso', { signal: controller.signal })
+    .then(({ data }) => { if (!controller.signal.aborted) whatszuOps.value = data.allowed === true })
+    .catch(() => { if (!controller.signal.aborted) whatszuOps.value = false })
+}, { immediate: true })
 </script>
 
 <style scoped>

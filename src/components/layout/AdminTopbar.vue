@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, inject } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { ChevronDown, ChevronRight, LogOut, Search, X, KeyRound, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth.js'
@@ -9,12 +9,13 @@ import AvatarPlaceholder from '../global/AvatarPlaceholder.vue'
 import vClickOutside from '../../directives/click-outside.js'
 
 const authStore = useAuthStore()
+const whatszuOps = inject('whatszuOperationsAllowed', false)
 const layoutStore = useLayoutStore()
 const route = useRoute()
 const router = useRouter()
 
 const pageTitle = computed(() => route.meta.title || 'Painel Admin')
-const section = computed(() => sectionOf(route.path, authStore.user?.role))
+const section = computed(() => sectionOf(route.path, authStore.user?.role, whatszuOps?.value))
 const userName = computed(() => authStore.user?.name || 'Admin')
 
 // Busca global: procura clínicas por nome, CNPJ ou e-mail (abre a lista de clínicas filtrada).

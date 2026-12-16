@@ -122,6 +122,12 @@ const routes = [
         }
       },
       {
+        path: '/whatsapp-operacao',
+        name: 'whatsapp-operations',
+        component: () => import('../views/WhatsappOperationsView.vue'),
+        meta: { title: 'Operação do Whatszu', roles: ['super admin'] },
+      },
+      {
         path: '/whatsapp-clinicas',
         name: 'whatsapp-clinics',
         component: () => import('../views/WhatsappClinicsView.vue'),
