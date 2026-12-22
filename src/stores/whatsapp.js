@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import axios from 'axios'
+import { API_BASE_URL } from '../utils/apiResponse'
 import { useAuthStore } from './auth.js'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useWhatsappStore = defineStore('whatsapp-admin', () => {
   // ---------------------------------

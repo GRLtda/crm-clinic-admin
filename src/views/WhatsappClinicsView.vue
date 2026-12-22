@@ -41,10 +41,10 @@ async function load() {
       params: { page: pagination.page, limit: 20, search: search.value.trim(), ...(status.value ? { status: status.value } : {}) },
     })
     if (id !== requestId) return
-    rows.value = data.data
+    rows.value = data.items
     summary.value = data.summary
     windowDays.value = data.windowDays
-    Object.assign(pagination, { page: data.page, pages: data.pages, total: data.total })
+    Object.assign(pagination, data.pagination)
   } catch (err) {
     if (id === requestId) error.value = whatsappError(err)
   } finally {

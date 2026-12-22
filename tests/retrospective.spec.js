@@ -24,7 +24,7 @@ const list = [
 const mountPanel = () => mount(ClinicRetrospectivePanel, { props: { clinicId: 'c1' }, attachTo: document.body })
 
 it('lista um cartão por ano com status, liberação, versão, visualização e compartilhamentos', async () => {
-  mocks.get.mockResolvedValueOnce({ data: { data: list } })
+  mocks.get.mockResolvedValueOnce({ data: list })
   const w = mountPanel()
   await flushPromises()
   expect(mocks.get).toHaveBeenCalledWith('/clinics/c1/retrospectives')
@@ -53,8 +53,8 @@ it('lista um cartão por ano com status, liberação, versão, visualização e 
 
 it('"Ver dados gerados" abre o JSON dos stories', async () => {
   mocks.get
-    .mockResolvedValueOnce({ data: { data: list } })
-    .mockResolvedValueOnce({ data: { data: { year: 2026, designKey: '2026-v1', reduced: false, copyVariant: 2, stories: [{ key: 'total', kind: 'total', data: { total: 1248 } }], tracking: { shareCount: 4 } } } })
+    .mockResolvedValueOnce({ data: list })
+    .mockResolvedValueOnce({ data: { year: 2026, designKey: '2026-v1', reduced: false, copyVariant: 2, stories: [{ key: 'total', kind: 'total', data: { total: 1248 } }], tracking: { shareCount: 4 } } })
   const w = mountPanel()
   await flushPromises()
   await w.findAll('article.card')[0].find('footer button').trigger('click')
@@ -69,7 +69,7 @@ it('"Ver dados gerados" abre o JSON dos stories', async () => {
 })
 
 it('estado vazio claro', async () => {
-  mocks.get.mockResolvedValueOnce({ data: { data: [] } })
+  mocks.get.mockResolvedValueOnce({ data: [] })
   const w = mountPanel()
   await flushPromises()
   expect(w.text()).toContain('Nenhuma retrospectiva gerada para esta clínica')
@@ -88,11 +88,11 @@ const buttonByText = (w, text) => w.findAll('button').find((b) => b.text().inclu
 
 it('sem retrospectiva: "Fazer retrospectiva" gera o rascunho e recarrega a lista', async () => {
   mocks.role.value = 'admin'
-  mocks.get.mockResolvedValueOnce({ data: { data: [] } })
+  mocks.get.mockResolvedValueOnce({ data: [] })
   const w = mountPanel()
   await flushPromises()
   mocks.post.mockResolvedValueOnce({ data: { message: 'Retrospectiva gerada como rascunho.' } })
-  mocks.get.mockResolvedValueOnce({ data: { data: [list[2]] } })
+  mocks.get.mockResolvedValueOnce({ data: [list[2]] })
   await buttonByText(w, 'Fazer retrospectiva').trigger('click')
   await flushPromises()
   expect(mocks.post).toHaveBeenCalledWith('/clinics/c1/retrospectives/generate', { force: false })
@@ -103,7 +103,7 @@ it('sem retrospectiva: "Fazer retrospectiva" gera o rascunho e recarrega a lista
 
 it('rascunho: publicar pede confirmação e mostra o motivo se a API recusar', async () => {
   mocks.role.value = 'super admin'
-  mocks.get.mockResolvedValueOnce({ data: { data: [list[2]] } })
+  mocks.get.mockResolvedValueOnce({ data: [list[2]] })
   const w = mountPanel()
   await flushPromises()
   expect(buttonByText(w, 'Gerar novamente')).toBeTruthy()
@@ -120,7 +120,7 @@ it('rascunho: publicar pede confirmação e mostra o motivo se a API recusar', a
 
 it('suporte só consulta e publicada não tem botões de gerar/publicar', async () => {
   mocks.role.value = 'suporte'
-  mocks.get.mockResolvedValueOnce({ data: { data: [list[2]] } })
+  mocks.get.mockResolvedValueOnce({ data: [list[2]] })
   const w = mountPanel()
   await flushPromises()
   expect(buttonByText(w, 'Publicar retrospectiva')).toBeUndefined()
@@ -128,7 +128,7 @@ it('suporte só consulta e publicada não tem botões de gerar/publicar', async 
   w.unmount()
 
   mocks.role.value = 'admin'
-  mocks.get.mockResolvedValueOnce({ data: { data: [list[0]] } })
+  mocks.get.mockResolvedValueOnce({ data: [list[0]] })
   const w2 = mountPanel()
   await flushPromises()
   expect(buttonByText(w2, 'Publicar retrospectiva')).toBeUndefined()

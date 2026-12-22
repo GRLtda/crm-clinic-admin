@@ -27,7 +27,7 @@ export async function loadCampaignFilterOptions() {
     const { data } = await listCampaigns({ limit: 100 })
     return [
       { value: '', label: 'Todas as origens' },
-      ...data.data.map((campaign) => ({ value: campaign.code, label: campaign.name })),
+      ...data.items.map((campaign) => ({ value: campaign.code, label: campaign.name })),
     ]
   } catch {
     return [{ value: '', label: 'Todas as origens' }]

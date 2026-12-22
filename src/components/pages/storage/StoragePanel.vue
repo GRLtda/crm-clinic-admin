@@ -136,9 +136,9 @@ async function load() {
       ? data
       : { ...data.summary, updatedAt: data.updatedAt };
     if (!props.clinicId) {
-      rows.value = data.data;
-      pages.value = data.pages;
-      total.value = data.total;
+      rows.value = data.items;
+      pages.value = data.pagination.pages;
+      total.value = data.pagination.total;
     }
   } catch (err) {
     if (id === requestId) error.value = storageError(err);

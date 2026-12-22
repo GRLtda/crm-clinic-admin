@@ -1,11 +1,11 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue'
 import axios from 'axios'
+import { API_BASE_URL } from '../utils/apiResponse'
 import { useAuthStore } from './auth.js'
 import { useToast } from 'vue-toastification'
 import { actionFeedback } from '../utils/billing.js'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
     // ---------------------------------
@@ -83,13 +83,8 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
             })
 
             const data = response.data
-            subscriptions.value = data.data
-            pagination.value = {
-                total: data.total,
-                page: data.page,
-                pages: data.pages,
-                limit: data.limit
-            }
+            subscriptions.value = data.items
+            pagination.value = { ...data.pagination }
             summary.value = data.summary || summary.value
 
         } catch (err) {

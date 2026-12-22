@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import axios from 'axios'
+import { API_BASE_URL } from '../utils/apiResponse'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useAuthStore = defineStore('auth-admin', () => {
   // ---------------------------------
@@ -128,9 +128,13 @@ export const useAuthStore = defineStore('auth-admin', () => {
   /**
    * 🔑 Atualiza o token sem deslogar
    */
-  function updateToken(newToken) {
+  function updateToken(newToken, newRefreshToken) {
     token.value = newToken
     localStorage.setItem('admin_token', newToken)
+    if (newRefreshToken) {
+      refreshToken.value = newRefreshToken
+      localStorage.setItem('admin_refresh_token', newRefreshToken)
+    }
   }
 
   return {

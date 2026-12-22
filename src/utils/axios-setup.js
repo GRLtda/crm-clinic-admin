@@ -1,7 +1,10 @@
 import axios from 'axios'
 import { useAuthStore } from '../stores/auth'
+import { useApiEnvelope } from './apiResponse'
 
 export function setupAxiosInterceptors(router) {
+    // Algumas stores usam o axios direto: mesmo tratamento do envelope v2.
+    useApiEnvelope(axios)
     axios.interceptors.response.use(
         (response) => response,
         (error) => {

@@ -62,7 +62,7 @@ export const useFinanceStore = defineStore('finance-admin', () => {
     if (recentFilters.withinWithdrawal) params.withinWithdrawal = 'true'
     try {
       const { data } = await api.get('/finance/subscriptions/recent', { params })
-      recent.value = data.data
+      recent.value = data.items
       recentPagination.value = data.pagination
     } catch (err) {
       console.error('Erro ao carregar assinaturas recentes:', err)
@@ -91,7 +91,7 @@ export const useFinanceStore = defineStore('finance-admin', () => {
     if (chargesFilters.clinicId) params.clinicId = chargesFilters.clinicId
     try {
       const { data } = await api.get('/finance/charges', { params })
-      charges.value = data.data
+      charges.value = data.items
       chargesPagination.value = data.pagination
       duplicates.value = data.duplicates || 0
       chargesTruncated.value = Boolean(data.truncated)

@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import axios from 'axios'
+import { API_BASE_URL } from '../utils/apiResponse'
 import { useAuthStore } from './auth.js'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 // Resumo do admin: receita, funil, saúde da base e Lia. Formato em api-clinic/docs/DASHBOARD_ADMIN.md.
 export const useDashboardStore = defineStore('dashboard-admin', () => {

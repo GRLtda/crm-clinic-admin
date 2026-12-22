@@ -63,9 +63,9 @@ async function load(next = 1, append = false) {
   error.value = ''
   try {
     const data = await store.fetchTimeline(props.clinicId, { level: level.value, page: next })
-    rows.value = append ? [...rows.value, ...data.data] : data.data
-    page.value = data.page
-    pages.value = data.pages
+    rows.value = append ? [...rows.value, ...data.items] : data.items
+    page.value = data.pagination.page
+    pages.value = data.pagination.pages
   } catch (err) {
     error.value = err?.response?.data?.message || 'Não foi possível carregar o histórico.'
   } finally {

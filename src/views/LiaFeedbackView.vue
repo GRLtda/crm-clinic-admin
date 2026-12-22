@@ -36,14 +36,14 @@ watch(() => JSON.stringify([auth.user?._id || auth.user?.id, auth.user?.role]), 
 onBeforeUnmount(() => { listVersion++; detailVersion++ })
 async function load(page = 1) {
   const version = ++listVersion; loading.value = true; error.value = ''
-  try { const { data } = await api.get('/lia/feedback', { params: { page, limit: 20, ...(kind.value ? { kind: kind.value } : {}), ...(status.value ? { status: status.value } : {}), ...(vote.value ? { vote: vote.value } : {}) } }); if (version === listVersion) { rows.value = data.data; pagination.value = data.pagination } }
+  try { const { data } = await api.get('/lia/feedback', { params: { page, limit: 20, ...(kind.value ? { kind: kind.value } : {}), ...(status.value ? { status: status.value } : {}), ...(vote.value ? { vote: vote.value } : {}) } }); if (version === listVersion) { rows.value = data.items; pagination.value = data.pagination } }
   catch { if (version === listVersion) { rows.value = []; error.value = 'Não foi possível carregar os feedbacks.' } }
   finally { if (version === listVersion) loading.value = false }
 }
 async function open(row) {
   const id = row._id
   const version = ++detailVersion; detailLoading.value = true; selected.value = { _id: id, clinicName: row.clinicName, createdAt: row.createdAt }; detailError.value = ''; note.value = ''
-  try { const { data } = await api.get(`/lia/feedback/${id}`); if (version === detailVersion) { selected.value = { clinicName: row.clinicName, ...data.data }; reviewStatus.value = data.data.status === 'new' ? 'reviewing' : data.data.status } }
+  try { const { data } = await api.get(`/lia/feedback/${id}`); if (version === detailVersion) { selected.value = { clinicName: row.clinicName, ...data }; reviewStatus.value = data.status === 'new' ? 'reviewing' : data.status } }
   catch { if (version === detailVersion) detailError.value = 'Não foi possível carregar este feedback.' }
   finally { if (version === detailVersion) detailLoading.value = false }
 }

@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue'
 import axios from 'axios'
+import { API_BASE_URL } from '../utils/apiResponse'
 import { useAuthStore } from './auth.js'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useInvitationsStore = defineStore('invitations-admin', () => {
   // ---------------------------------
@@ -54,13 +54,8 @@ export const useInvitationsStore = defineStore('invitations-admin', () => {
       })
 
       const data = response.data
-      invitations.value = data.data
-      pagination.value = {
-        total: data.total,
-        page: data.page,
-        pages: data.pages,
-        limit: data.limit
-      }
+      invitations.value = data.items
+      pagination.value = { ...data.pagination }
 
     } catch (err) {
       console.error('Erro ao buscar convites:', err)

@@ -179,9 +179,9 @@ async function fetchList(page = 1, { silent = false } = {}) {
   if (!silent) loading.value = true
   try {
     const { data } = await listBroadcasts({ page, limit: pagination.value.limit })
-    rows.value = data.data
+    rows.value = data.items
     active.value = data.active
-    pagination.value = { page: data.page, pages: data.pages, total: data.total, limit: data.limit }
+    pagination.value = { ...data.pagination }
     loadError.value = ''
   } catch (error) {
     if (!silent) loadError.value = errorMessage(error, 'carregar os disparos')

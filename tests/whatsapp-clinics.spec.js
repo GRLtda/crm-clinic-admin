@@ -16,10 +16,8 @@ const iso = (minutesAgo) => new Date(NOW - minutesAgo * 60000).toISOString()
 const list = {
   summary: { total: 2, active: 1, pending: 0, disconnected: 1, suspended: 0, sendingPaused: 1 },
   windowDays: 7,
-  page: 1,
-  pages: 1,
-  total: 2,
-  data: [
+  pagination: { page: 1, pages: 1, total: 2 },
+  items: [
     {
       clinicId: 'b', clinicName: 'Beta Estética', status: 'DISCONNECTED', phoneNumber: '5521977776666',
       accountName: 'Beta Oficial', connectedAt: iso(500), lastDisconnectedAt: iso(10), lastSyncedAt: iso(1),

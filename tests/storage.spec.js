@@ -69,10 +69,8 @@ beforeEach(() => {
       : url === "/storage"
         ? {
             summary: totals,
-            data: [clinic],
-            page: 1,
-            pages: 1,
-            total: 1,
+            items: [clinic],
+            pagination: { page: 1, pages: 1, total: 1 },
             updatedAt: totals.updatedAt,
           }
         : clinic,
@@ -138,10 +136,8 @@ it("vazio bem-sucedido tem ícone e texto contextual", async () => {
   mocks.get.mockResolvedValue({
     data: {
       summary: totals,
-      data: [],
-      page: 1,
-      pages: 1,
-      total: 0,
+      items: [],
+      pagination: { page: 1, pages: 1, total: 0 },
       updatedAt: totals.updatedAt,
     },
   });
@@ -233,7 +229,7 @@ it("mostra motivo e ocorrências do bloqueio no detalhe e na lista", async () =>
     data: url.endsWith("/files")
       ? { data: [], nextCursor: null }
       : url === "/storage"
-        ? { summary: totals, data: [blocked], page: 1, pages: 1, total: 1 }
+        ? { summary: totals, items: [blocked], pagination: { page: 1, pages: 1, total: 1 } }
         : blocked,
   }));
   const detail = open({ clinicId: "a" });

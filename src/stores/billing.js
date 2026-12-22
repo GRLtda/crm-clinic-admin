@@ -24,8 +24,8 @@ export const useBillingStore = defineStore('billing-admin', () => {
       try {
         const params = { page, ...Object.fromEntries(Object.entries(state.filters).filter(([, v]) => v !== '' && v != null)) }
         const { data } = await api.get(path, { params })
-        state.rows = data.data || []
-        state.page = pageOf(data)
+        state.rows = data.items || []
+        state.page = pageOf(data.pagination || {})
       } catch (err) {
         state.error = err?.response?.data?.message || 'Não foi possível carregar.'
       } finally {

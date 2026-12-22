@@ -9,7 +9,7 @@ const record = { _id: 'a'.repeat(64), kind: 'report', reason: 'unsafe', status: 
 let wrapper
 beforeEach(() => {
   vi.resetAllMocks(); mocks.auth = reactive({ user: { _id: 'admin', role: 'admin' } })
-  mocks.get.mockImplementation(async path => ({ data: path === '/lia/feedback' ? { data: [{ ...record }], pagination: { page: 1, pages: 1, total: 1, limit: 20 } } : { data: { ...record } } }))
+  mocks.get.mockImplementation(async path => ({ data: path === '/lia/feedback' ? { items: [{ ...record }], pagination: { page: 1, pages: 1, total: 1, limit: 20 } } : { ...record } }))
   mocks.patch.mockResolvedValue({ data: {} })
 })
 afterEach(() => wrapper?.unmount())
@@ -33,7 +33,7 @@ it('admin não busca conversa original quando contexto não foi compartilhado', 
   expect(mocks.patch).toHaveBeenCalledWith('/lia/feedback/' + record._id, { status: 'reviewing', note: 'Em análise', version: 1 })
 })
 it('contexto compartilhado é texto escapado e perda de identidade apaga detalhes', async () => {
-  mocks.get.mockImplementation(async path => ({ data: path === '/lia/feedback' ? { data: [record], pagination: { page: 1, pages: 1, total: 1 } } : { data: { ...record, shareContext: true, answerSnapshot: '<img src=x onerror=alert(1)>', questionSnapshot: 'Pergunta fictícia' } } }))
+  mocks.get.mockImplementation(async path => ({ data: path === '/lia/feedback' ? { items: [record], pagination: { page: 1, pages: 1, total: 1 } } : { ...record, shareContext: true, answerSnapshot: '<img src=x onerror=alert(1)>', questionSnapshot: 'Pergunta fictícia' } }))
   render(); await flushPromises(); await wrapper.get('tbody button').trigger('click'); await flushPromises()
   expect(wrapper.text()).toContain('<img src=x onerror=alert(1)>'); expect(wrapper.find('img').exists()).toBe(false)
   mocks.auth.user = null; await flushPromises()

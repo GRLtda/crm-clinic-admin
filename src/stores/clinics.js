@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue'
 import axios from 'axios'
+import { API_BASE_URL } from '../utils/apiResponse'
 import { useAuthStore } from './auth.js' // (Ajuste o caminho se necessário)
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useClinicsStore = defineStore('clinics-admin', () => {
   // ---------------------------------
@@ -60,13 +60,8 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
       })
 
       const data = response.data
-      clinics.value = data.data
-      pagination.value = {
-        total: data.total,
-        page: data.page,
-        pages: data.pages,
-        limit: data.limit
-      }
+      clinics.value = data.items
+      pagination.value = { ...data.pagination }
 
     } catch (err) {
       console.error('Erro ao buscar clínicas:', err)

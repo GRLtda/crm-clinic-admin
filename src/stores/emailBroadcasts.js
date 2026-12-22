@@ -62,8 +62,8 @@ export const useEmailBroadcastsStore = defineStore('email-broadcasts-admin', () 
     loading.value = true
     try {
       const { data } = await api.get('/email-broadcasts', { params: { page, limit: pagination.value.limit } })
-      broadcasts.value = data.data
-      pagination.value = { ...pagination.value, page: data.page, pages: data.pages, total: data.total }
+      broadcasts.value = data.items
+      pagination.value = { ...pagination.value, ...data.pagination }
     } catch (error) {
       toast.error(friendlyError(error))
     } finally {

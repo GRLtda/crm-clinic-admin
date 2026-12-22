@@ -399,8 +399,8 @@ async function loadRecipients(page = 1, { silent = false } = {}) {
     const { data } = await listBroadcastRecipients(route.params.id, {
       page, limit: recipientsPage.value.limit, ...(statusFilter.value && { status: statusFilter.value }),
     })
-    recipients.value = data.data
-    recipientsPage.value = { page: data.page, pages: data.pages, total: data.total, limit: data.limit }
+    recipients.value = data.items
+    recipientsPage.value = { ...data.pagination }
     recipientsError.value = ''
   } catch (error) {
     if (!silent) recipientsError.value = errorMessage(error, 'carregar as pessoas do disparo')

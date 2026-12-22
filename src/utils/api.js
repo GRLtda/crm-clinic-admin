@@ -1,8 +1,9 @@
 import axios from 'axios'
 import { useAuthStore } from '../stores/auth'
+import { API_BASE_URL, useApiEnvelope } from './apiResponse'
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL
+    baseURL: API_BASE_URL
 })
 
 // Interceptador de Requisição: Adiciona o token se existir
@@ -15,6 +16,9 @@ api.interceptors.request.use((config) => {
 }, (error) => {
     return Promise.reject(error)
 })
+
+// Antes dos demais: entrega o `data` do envelope v2 e facilita a leitura do erro.
+useApiEnvelope(api)
 
 // Interceptador de Resposta: Trata expiração do token (401) e bloqueios (403)
 api.interceptors.response.use((response) => {

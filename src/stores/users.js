@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue' // 👈 Importar 'reactive'
 import axios from 'axios'
+import { API_BASE_URL } from '../utils/apiResponse'
 import { useAuthStore } from './auth.js' // (Ajuste o caminho se necessário)
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useUsersStore = defineStore('users-admin', () => {
   // ---------------------------------
@@ -68,13 +68,8 @@ export const useUsersStore = defineStore('users-admin', () => {
       
       // ✅ Sucesso
       const data = response.data
-      users.value = data.data
-      pagination.value = {
-        total: data.total,
-        page: data.page,
-        pages: data.pages,
-        limit: data.limit
-      }
+      users.value = data.items
+      pagination.value = { ...data.pagination }
 
     } catch (err) {
       // ❌ Erro
