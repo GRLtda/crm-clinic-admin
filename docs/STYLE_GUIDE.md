@@ -106,7 +106,7 @@ Somente **`lucide-vue-next`**. Tamanhos: 16 em botões e campos, 18 no menu, 14 
 | `AppEmptyState` | Vazio ou erro dentro de um bloco: `title`, `text`, `icon`, `tone`, slot `actions` |
 | `AppModal` | Confirmação e formulário curto. Centralizado no desktop, folha inferior ≤ 720px |
 | `SideDrawer` | Detalhe de um registro e formulário longo: `size` (sm/md/lg/xl), `title`, `subtitle`, slot `footer` |
-| `FormInput`, `AppSelect`, `PasswordInput`, `SearchInput`, `.ad-control` | Campos (42px, raio 12) |
+| `FormInput`, `AppSelect`, `SearchInput`, `.ad-control` | Campos (42px, raio 12) |
 | `.ad-switch` | Liga/desliga (checkbox com `role="switch"`) |
 | `input[type=radio]`, `input[type=checkbox]` | Visual próprio em `global.css` (azul com marcador quando marcado). `normalize.css` não deve devolver `appearance: auto`, senão o estado marcado some |
 | `.ad-meter`, `.ad-stack` | Barra de progresso (tons `ok`/`warn`/`err` no contêiner) e barra empilhada. `.ad-meter.seg` aceita vários `<span>` lado a lado, cada um com `ok`/`err`/`warn` (ex.: enviadas + falhas) |
