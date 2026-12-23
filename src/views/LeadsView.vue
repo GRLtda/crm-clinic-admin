@@ -73,7 +73,7 @@ import LeadDrawer from '@/components/pages/operation/LeadDrawer.vue'
 import OperationAlerts from '@/components/pages/operation/OperationAlerts.vue'
 import { useOperation } from '@/composables/useOperation'
 import { useAuthStore } from '@/stores/auth'
-import { STAGES, formatPhone, matches, responsibleOf, stageLabel, temperatureOf, updateLead } from '@/utils/operation'
+import { STAGES, failureMessage, formatPhone, matches, responsibleOf, stageLabel, temperatureOf, updateLead } from '@/utils/operation'
 
 const route = useRoute()
 const router = useRouter()
@@ -132,7 +132,7 @@ async function onDrop(stage) {
   try {
     await updateLead(lead._id, { stage: stage.value })
   } catch (e) {
-    toast.error(e.response?.data?.message || 'Não foi possível mover o lead.')
+    toast.error(failureMessage(e, 'O lead não mudou de etapa'))
   }
   await load()
 }

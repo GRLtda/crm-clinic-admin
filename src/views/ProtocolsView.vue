@@ -48,7 +48,7 @@ const columns = [
 ]
 const search = ref('')
 const status = ref('')
-const statusOf = (row) => HANDOFF_STATUS[row.status] || { label: row.status, variant: 'neutral' }
+const statusOf = (row) => HANDOFF_STATUS[row.status] || { label: 'Outra situação', variant: 'neutral' }
 const rows = computed(() => data.value.handoffs.filter((h) => (!status.value || h.status === status.value) &&
   matches(search.value, [h.protocol, h.leadName, h.summary, REASON_LABELS[h.reason], h.assumed_name], h.phone)))
 </script>

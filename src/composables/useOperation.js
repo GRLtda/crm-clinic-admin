@@ -1,5 +1,5 @@
 import { onMounted, onUnmounted, ref } from 'vue'
-import { getOperation } from '@/utils/operation'
+import { failureMessage, getOperation } from '@/utils/operation'
 
 const EMPTY = { whatsappAvailable: true, paused: false, truncated: false, agents: [], leads: [], conversations: [], handoffs: [] }
 const EVERY_MS = 20_000
@@ -19,8 +19,8 @@ export function useOperation() {
       if (mine !== latest) return // Uma leitura mais nova já saiu.
       data.value = response.data
       error.value = ''
-    } catch {
-      if (mine === latest) error.value = 'Verifique sua conexão e tente de novo.'
+    } catch (e) {
+      if (mine === latest) error.value = failureMessage(e, 'Os dados não foram atualizados')
     } finally {
       if (mine === latest) loading.value = false
     }

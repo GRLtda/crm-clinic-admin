@@ -5,6 +5,12 @@ export const getOperation = () => api.get('/operation')
 export const createLead = (payload) => api.post('/operation/leads', payload)
 export const updateLead = (id, payload) => api.patch(`/operation/leads/${id}`, payload)
 
+/** O que não foi feito, por quê e o próximo passo. A API já manda o motivo pronto quando sabe. */
+export function failureMessage(error, what) {
+  if (!error.response) return `${what} porque a conexão com o servidor falhou. Verifique sua internet e tente de novo.`
+  return error.response.data?.message || `${what} porque o servidor não respondeu como esperado. Tente de novo em alguns instantes.`
+}
+
 // `auto`: a etapa segue a conta do cliente e ninguém escolhe à mão.
 export const STAGES = [
   { value: 'new', label: 'Novo', hint: 'Ainda sem contato' },
