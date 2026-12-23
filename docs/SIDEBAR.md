@@ -28,7 +28,7 @@ Igual à sidebar do `crm-clinica` ([Componentes → Sidebar](../../crm-clinica/d
 
 ## Regras
 
-- Seções atuais: sem título (Dashboard), **Gestão**, **Pessoas**, **Comunicação**, **Lia** e **Auditoria**. Só crie seção nova para um grupo grande e diferente do resto.
+- Seções atuais: sem título (Dashboard), **Operação**, **Gestão**, **Pessoas**, **Comunicação**, **Lia** e **Auditoria**. Só crie seção nova para um grupo grande e diferente do resto.
 - Permissão por link com `roles` (`ADMIN` = super admin + admin; `SUPER` = só super admin). Seção sem link visível some.
 - Link ativo: exato para `/` e para links com `exact: true` (ex.: `/lia`); por prefixo nos demais (`/clinics/123` ativa Clínicas).
 - As abas da barra inferior saem de `bottomTabsFor(role)`: Início, Clínicas, Financeiro (super admin) ou Assinaturas, Lia (admin) ou Usuários, Mais.
@@ -38,6 +38,7 @@ Igual à sidebar do `crm-clinica` ([Componentes → Sidebar](../../crm-clinica/d
 | Seção | Links |
 | --- | --- |
 | — | Dashboard `/` |
+| Operação | Leads, Atendimentos, Protocolos ([OPERACAO.md](OPERACAO.md)) |
 | Gestão | Clínicas, Assinaturas, Central Financeira (super), Planos (admin), Campanhas, Armazenamento (admin), Blog (admin) |
 | Pessoas | Usuários, Convites, Equipe admin (super) |
 | Comunicação | E-mails ([EMAILS.md](EMAILS.md), admin), Comunicados ([COMUNICADOS_EMAIL.md](COMUNICADOS_EMAIL.md), admin), Notificações, WhatsApp, Disparos ([DISPAROS.md](DISPAROS.md)), Avaliações |
