@@ -80,6 +80,7 @@ async function save() {
         <label class="ad-field">
           <span class="ad-label">Temperatura</span>
           <select v-model="form.temperature" class="ad-control"><option v-for="t in TEMPERATURES" :key="t.value" :value="t.value">{{ t.label }}</option></select>
+          <span class="ad-hint">Sobe sozinha: respondeu vira morno, pediu o teste vira quente.</span>
         </label>
         <label class="ad-field"><span class="ad-label">Próximo passo</span><input v-model="form.nextStep" class="ad-control" maxlength="200" /></label>
         <div class="pair">
