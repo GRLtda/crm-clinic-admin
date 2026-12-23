@@ -118,7 +118,7 @@ Seções, de cima para baixo:
   calculando (conteúdo anterior esmaecido), erro na prévia com "Tentar de novo",
   erros por campo, erro geral no rodapé do drawer ("Não foi possível criar o
   disparo porque o WhatsApp do admin está desconectado. Conecte o número em
-  Comunicação → WhatsApp e tente de novo.").
+  Comunicação → WhatsApp da plataforma e tente de novo.").
 
 ### 3. Acompanhar disparo (/broadcasts/:id)
 

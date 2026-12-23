@@ -117,8 +117,8 @@ async function fetchCampaigns(page = 1) {
   loading.value = true
   try {
     const { data } = await listCampaigns({ page, limit: pagination.value.limit, ...(search.value.trim() && { search: search.value.trim() }) })
-    campaigns.value = data.data
-    pagination.value = { page: data.page, pages: data.pages, total: data.total, limit: data.limit }
+    campaigns.value = data.items
+    pagination.value = { ...data.pagination }
   } catch (error) {
     console.error('Erro ao carregar campanhas:', error)
     toast.error('Não foi possível carregar as campanhas.')

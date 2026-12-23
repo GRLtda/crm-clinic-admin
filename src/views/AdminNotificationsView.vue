@@ -39,7 +39,7 @@ const loadClinics = async () => {
     isLoadingClinics.value = true
     try {
         const response = await api.get('/clinics?limit=1000')
-        clinics.value = response.data.data
+        clinics.value = response.data.items
     } catch (error) {
         console.error('Failed to load clinics', error)
     } finally {

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { ChevronDown, ChevronRight, LogOut, Search, X, KeyRound, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
+import { ChevronDown, ChevronRight, LogOut, Search, X, KeyRound, ShieldCheck, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth.js'
 import { useLayoutStore } from '../../stores/layout.js'
 import { sectionOf } from '@/config/navigation'
@@ -76,6 +76,7 @@ function logout() { menuOpen.value = false; authStore.logout() }
               <span>{{ authStore.user?.email || authStore.user?.role }}</span>
             </div>
             <RouterLink to="/change-password" class="menu-item" role="menuitem" @click="menuOpen = false"><KeyRound :size="16" />Trocar senha</RouterLink>
+            <RouterLink to="/security" class="menu-item" role="menuitem" @click="menuOpen = false"><ShieldCheck :size="16" />Segurança</RouterLink>
             <button type="button" class="menu-item danger" role="menuitem" @click="logout"><LogOut :size="16" />Sair</button>
           </div>
         </transition>

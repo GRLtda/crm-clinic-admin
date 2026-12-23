@@ -32,7 +32,7 @@ app.use(pinia)
 app.use(router)
 
 import { setupAxiosInterceptors } from './utils/axios-setup'
-setupAxiosInterceptors(router)
+setupAxiosInterceptors()
 
 // Configuração do Toast
 app.use(Toast, {

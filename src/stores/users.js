@@ -1,10 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue' // 👈 Importar 'reactive'
-import axios from 'axios'
-import { useAuthStore } from './auth.js' // (Ajuste o caminho se necessário)
+import api from '../utils/api'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useUsersStore = defineStore('users-admin', () => {
   // ---------------------------------
@@ -27,7 +25,6 @@ export const useUsersStore = defineStore('users-admin', () => {
     limit: 10
   })
   
-  const authStore = useAuthStore()
   const toast = useToast()
 
   // ---------------------------------
@@ -61,20 +58,14 @@ export const useUsersStore = defineStore('users-admin', () => {
 
     try {
       // ❓ (Vou assumir que o endpoint é /users. Ajuste se for diferente)
-      const response = await axios.get(`${API_BASE_URL}/users`, { 
+      const response = await api.get(`/users`, { 
         params: params, // 👈 Envia os parâmetros
-        headers: authStore.authHeaders
       })
       
       // ✅ Sucesso
       const data = response.data
-      users.value = data.data
-      pagination.value = {
-        total: data.total,
-        page: data.page,
-        pages: data.pages,
-        limit: data.limit
-      }
+      users.value = data.items
+      pagination.value = { ...data.pagination }
 
     } catch (err) {
       // ❌ Erro

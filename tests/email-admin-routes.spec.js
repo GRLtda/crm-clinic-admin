@@ -20,7 +20,7 @@ it.each([
   api.defaults.adapter = async (config) => {
     const url = new URL(api.getUri(config))
     requests.push(`${config.method} ${url.origin}${url.pathname}`)
-    const data = url.pathname.endsWith('/emails/catalog') ? [] : { data: [], page: 1, pages: 1, total: 0 }
+    const data = url.pathname.endsWith('/emails/catalog') ? [] : { items: [], pagination: { page: 1, pages: 1, total: 0 } }
     return { data, status: 200, headers: {}, config }
   }
 
@@ -42,7 +42,7 @@ it.each([
   await broadcasts.control('test-id', 'resume')
   await broadcasts.control('test-id', 'cancel')
 
-  const adminBase = baseURL.replace(/\/$/, '')
+  const adminBase = baseURL.replace(/\/$/, '').replace(/\/admin$/, '/v2/admin')
   expect(requests).toEqual([
     `get ${adminBase}/emails/catalog`,
     `put ${adminBase}/emails/catalog/platform-notice`,

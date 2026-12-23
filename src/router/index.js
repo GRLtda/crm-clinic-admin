@@ -28,6 +28,7 @@ const routes = [
       requiresAuth: true
     },
     children: [
+      { path: '/security', name: 'security', component: () => import('../views/SecurityView.vue'), meta: { title: 'Segurança' } },
       { path: '/blog/:id?', name: 'blog', component: () => import('../views/BlogView.vue'), meta: { title: 'Blog', roles: ['super admin', 'admin'] } },
       { path: '/lia', name: 'lia-usage', component: () => import('../views/LiaUsageView.vue'), meta: { title: 'Lia: uso e tokens', roles: ['super admin', 'admin'] } },
       { path: '/lia/quality', name: 'lia-quality', component: () => import('../views/LiaQualityView.vue'), meta: { title: 'Lia: erros e qualidade', roles: ['super admin', 'admin'] } },
@@ -136,8 +137,14 @@ const routes = [
         name: 'whatsapp-connection',
         component: () => import('../views/WhatsappView.vue'),
         meta: {
-          title: 'Conexão WhatsApp'
+          title: 'WhatsApp da plataforma'
         }
+      },
+      {
+        path: '/whatsapp-clinicas',
+        name: 'whatsapp-clinics',
+        component: () => import('../views/WhatsappClinicsView.vue'),
+        meta: { title: 'WhatsApp das clínicas' }
       },
       {
         path: '/broadcasts',

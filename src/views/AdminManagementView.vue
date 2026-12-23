@@ -4,7 +4,7 @@ import { Users as UsersIcon, Headset, Clock, UserCog, CircleCheck } from 'lucide
 const Users = UsersIcon
 const ROLE_LABELS = { 'super admin': 'Super admin', admin: 'Admin', support: 'Suporte', suporte: 'Suporte' }
 import { computed, onMounted, ref, watch } from 'vue'
-import { ShieldCheck, Plus, Trash2, Copy, Check, UserX, Filter } from 'lucide-vue-next'
+import { ShieldCheck, ShieldOff, Plus, Trash2, Copy, Check, UserX, Filter } from 'lucide-vue-next'
 import { useToast } from 'vue-toastification'
 import api from '../utils/api'
 import { useAuthStore } from '../stores/auth'
@@ -47,7 +47,7 @@ const columns = [
   { key: 'role', label: 'Papel', width: '140px' },
   { key: 'contact', label: 'Contato' },
   { key: 'status', label: 'Status', width: '170px' },
-  { key: 'actions', label: 'Ações', width: '80px', align: 'right' },
+  { key: 'actions', label: 'Ações', width: '120px', align: 'right' },
 ]
 
 const roleOptions = [
@@ -121,6 +121,28 @@ async function confirmRemove() {
     toast.error(err.response?.data?.message || 'Erro ao remover membro.')
   } finally {
     removing.value = false
+  }
+}
+
+// ----- Desligar as duas etapas de quem perdeu o celular (DELETE /team/:id/2fa) -----
+const adminToReset = ref(null)
+const resetting = ref(false)
+const resetError = ref('')
+const canReset = (admin) => admin.twoFactorEnabled && admin._id !== authStore.user?._id && isSuperAdmin.value
+
+async function confirmReset() {
+  if (resetting.value) return
+  resetting.value = true
+  resetError.value = ''
+  try {
+    await api.delete(`/team/${adminToReset.value._id}/2fa`)
+    toast.success('Verificação em duas etapas desligada.')
+    adminToReset.value = null
+    fetchTeam()
+  } catch (err) {
+    resetError.value = err.response?.data?.message || 'Não foi possível desligar porque o sistema não respondeu. Tente de novo.'
+  } finally {
+    resetting.value = false
   }
 }
 
@@ -275,7 +297,17 @@ onMounted(fetchTeam)
         </div>
       </template>
 
-      <template #cell-actions="{ row: admin }">
+      <template #cell-actions="{ row: admin }"><span v-if="canReset(admin) || canRemove(admin)" class="row-actions">
+        <AppButton
+          v-if="canReset(admin)"
+          variant="ghost"
+          size="sm"
+          title="Desligar duas etapas"
+          aria-label="Desligar duas etapas"
+          @click="resetError = ''; adminToReset = admin"
+        >
+          <ShieldOff :size="16" />
+        </AppButton>
         <AppButton
           v-if="canRemove(admin)"
           variant="ghost"
@@ -286,7 +318,7 @@ onMounted(fetchTeam)
           @click="askRemove(admin)"
         >
           <Trash2 :size="16" />
-        </AppButton>
+        </AppButton></span>
       </template>
     </AppDataTable>
 
@@ -321,6 +353,18 @@ onMounted(fetchTeam)
       </template>
     </AppModal>
 
+    <!-- Desligar duas etapas -->
+    <AppModal :show="!!adminToReset" width="460px" :icon="ShieldOff" tone="danger" title="Desligar as duas etapas?" @close="adminToReset = null">
+      <p v-if="adminToReset" class="form-hint">
+        <strong>{{ adminToReset.name }}</strong> passará a entrar só com a senha até ativar de novo. Confirme antes, por telefone, que o pedido é dessa pessoa.
+      </p>
+      <p v-if="resetError" class="ad-field-error" role="alert">{{ resetError }}</p>
+      <template #footer>
+        <AppButton @click="adminToReset = null">Cancelar</AppButton>
+        <AppButton variant="dangerous" :loading="resetting" @click="confirmReset">Desligar</AppButton>
+      </template>
+    </AppModal>
+
     <!-- Confirmar remoção -->
     <AppModal :show="!!adminToRemove" width="460px" :icon="Trash2" tone="danger" title="Remover acesso?" @close="adminToRemove = null">
       <p v-if="adminToRemove" class="form-hint">
@@ -337,6 +381,7 @@ onMounted(fetchTeam)
 <style scoped>
 .team-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .grow-search { flex: 1 1 260px; width: auto; }
+.row-actions { display: inline-flex; justify-content: flex-end; }
 .del { color: var(--erro-texto); }
 @media (max-width: 900px) { .team-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
 

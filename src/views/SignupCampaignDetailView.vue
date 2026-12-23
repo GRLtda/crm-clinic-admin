@@ -201,8 +201,8 @@ async function fetchRows(page = 1) {
   loadingRows.value = true
   try {
     const { data } = await listCampaignRegistrations(route.params.id, { page, limit: rowsPagination.value.limit, ...(search.value.trim() && { search: search.value.trim() }) })
-    rows.value = data.data
-    rowsPagination.value = { page: data.page, pages: data.pages, total: data.total, limit: data.limit }
+    rows.value = data.items
+    rowsPagination.value = { ...data.pagination }
   } catch {
     rows.value = []
   } finally {

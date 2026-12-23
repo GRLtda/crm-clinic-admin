@@ -21,7 +21,7 @@ const side = ref('composition') // 'composition' | 'tools'
 const tab = ref('clinics') // 'clinics' | 'users'
 const direction = ref('desc') // 'desc' = quem mais gasta, 'asc' = quem menos gasta
 const page = ref(1)
-const ranking = ref({ data: [], pagination: { page: 1, pages: 1, total: 0 }, totalTokens: 0 })
+const ranking = ref({ items: [], pagination: { page: 1, pages: 1, total: 0 }, totalTokens: 0 })
 const rankingLoading = ref(true)
 const rankingError = ref('')
 
@@ -90,7 +90,7 @@ async function loadRanking() {
     if (version === rankingVersion) ranking.value = data
   } catch {
     if (version === rankingVersion) {
-      ranking.value = { data: [], pagination: { page: 1, pages: 1, total: 0 }, totalTokens: 0 }
+      ranking.value = { items: [], pagination: { page: 1, pages: 1, total: 0 }, totalTokens: 0 }
       rankingError.value = 'Não foi possível carregar o ranking.'
     }
   } finally {
@@ -192,7 +192,7 @@ onBeforeUnmount(() => { overviewVersion++; rankingVersion++ })
       <AppAlert v-if="rankingError" tone="error">{{ rankingError }}</AppAlert>
       <AppDataTable
         :columns="columns"
-        :rows="ranking.data"
+        :rows="ranking.items"
         row-key="id"
         :loading="rankingLoading"
         :skeleton-rows="6"

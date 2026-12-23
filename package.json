@@ -8,6 +8,7 @@
     "test:finance": "vitest run tests/finance.spec.js",
     "test:billing": "vitest run tests/billing.spec.js",
     "test:sidebar": "vitest run tests/sidebar.spec.js",
+    "test:whatsapp": "vitest run tests/whatsapp-clinics.spec.js",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
@@ -17,7 +18,7 @@
     "chart.js": "^4.5.1",
     "lucide-vue-next": "^0.553.0",
     "pinia": "^3.0.4",
-    "vue": "^3.5.22",
+    "vue": "^3.5.48",
     "vue-chartjs": "^5.3.3",
     "vue-router": "^4.6.3",
     "vue-toastification": "^2.0.0-rc.5"

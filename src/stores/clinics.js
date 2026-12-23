@@ -1,10 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue'
-import axios from 'axios'
-import { useAuthStore } from './auth.js' // (Ajuste o caminho se necessário)
+import api from '../utils/api'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useClinicsStore = defineStore('clinics-admin', () => {
   // ---------------------------------
@@ -28,8 +26,6 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
   // 👇 NOVOS STATES (para a página de detalhes)
   const loadingDetail = ref(true)
   const selectedClinic = ref(null)
-
-  const authStore = useAuthStore()
   const toast = useToast()
 
   // ---------------------------------
@@ -54,19 +50,13 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
     }
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/clinics`, {
-        params: params,
-        headers: authStore.authHeaders
+      const response = await api.get(`/clinics`, {
+        params: params
       })
 
       const data = response.data
-      clinics.value = data.data
-      pagination.value = {
-        total: data.total,
-        page: data.page,
-        pages: data.pages,
-        limit: data.limit
-      }
+      clinics.value = data.items
+      pagination.value = { ...data.pagination }
 
     } catch (err) {
       console.error('Erro ao buscar clínicas:', err)
@@ -98,9 +88,7 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
 
     try {
       // (Assumindo que este é o endpoint para buscar um por ID)
-      const response = await axios.get(`${API_BASE_URL}/clinics/${id}`, {
-        headers: authStore.authHeaders
-      })
+      const response = await api.get(`/clinics/${id}`)
       selectedClinic.value = response.data
 
     } catch (err) {
@@ -119,9 +107,7 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
   // 👇 NOVA AÇÃO (para atualizar o status da assinatura)
   async function updateSubscriptionStatus(id, status) {
     try {
-      const response = await axios.patch(`${API_BASE_URL}/clinics/${id}/subscription`, { status }, {
-        headers: authStore.authHeaders
-      })
+      const response = await api.patch(`/clinics/${id}/subscription`, { status })
 
       // Atualiza o estado local se a clínica estiver selecionada
       if (selectedClinic.value && selectedClinic.value._id === id) {
@@ -140,9 +126,7 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
   async function updateClinicPlan(id, plan) {
     console.log('[Store] updateClinicPlan called with:', { id, plan })
     try {
-      const response = await axios.patch(`${API_BASE_URL}/clinics/${id}/plan`, { plan }, {
-        headers: authStore.authHeaders
-      })
+      const response = await api.patch(`/clinics/${id}/plan`, { plan })
 
       console.log('[Store] API Response:', response.data)
 
@@ -164,9 +148,7 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
 
   async function updateClinicOverrides(id, overrides) {
     try {
-      const response = await axios.patch(`${API_BASE_URL}/clinics/${id}/overrides`, { overrides }, {
-        headers: authStore.authHeaders
-      })
+      const response = await api.patch(`/clinics/${id}/overrides`, { overrides })
 
       if (selectedClinic.value && selectedClinic.value._id === id) {
         selectedClinic.value.planOverrides = response.data.planOverrides
@@ -183,9 +165,7 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
 
   async function setInstallationFeeWaived(id, waived) {
     try {
-      const response = await axios.patch(`${API_BASE_URL}/subscriptions/${id}/installation-fee`, { waived }, {
-        headers: authStore.authHeaders
-      })
+      const response = await api.patch(`/subscriptions/${id}/installation-fee`, { waived })
       if (selectedClinic.value?._id === id) {
         selectedClinic.value.installationFeeCharged = response.data.installationFeeCharged
         selectedClinic.value.installationFeeWaived = response.data.installationFeeWaived
@@ -204,7 +184,7 @@ export const useClinicsStore = defineStore('clinics-admin', () => {
   // ---------------------------------
   async function setTrialEnd(id, trialEndsAt) {
     try {
-      const response = await axios.patch(`${API_BASE_URL}/subscriptions/${id}/trial-end`, { trialEndsAt }, { headers: authStore.authHeaders })
+      const response = await api.patch(`/subscriptions/${id}/trial-end`, { trialEndsAt })
       if (selectedClinic.value?._id === id) Object.assign(selectedClinic.value, response.data)
       toast.success('Fim do período de teste atualizado.')
       return true

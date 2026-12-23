@@ -34,7 +34,7 @@ function createAuditStore(id, endpoint) {
       try {
         const response = await api.get(endpoint, { params })
         if (sequence !== requestSequence) return
-        items.value = Array.isArray(response.data?.data) ? response.data.data : []
+        items.value = Array.isArray(response.data?.items) ? response.data.items : []
         pagination.value = { ...emptyPagination(), ...response.data?.pagination }
       } catch (requestError) {
         const status = requestError.response?.status

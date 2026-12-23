@@ -24,4 +24,5 @@ No Coolify devem estar marcadas como variáveis de build.
 ## DEV
 
 Domínio `https://admin-dev.agendadoutor.com`, branch `infra/vps-frontend`, deploy manual.
-A API DEV precisa listar esse domínio nas origens permitidas (CORS e tempo real).
+A API DEV precisa listar esse domínio em `ADMIN_ALLOWED_ORIGINS`; sem isso ninguém entra no painel
+([Sessão](SEGURANCA_CONTA.md#sessão)). Publique a API antes do painel.

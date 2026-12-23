@@ -83,7 +83,7 @@ describe('edição de plano', () => {
 describe('store do faturamento', () => {
   it('lista paginada guarda linhas, página e filtros', async () => {
     const store = useBillingStore()
-    mocks.get.mockResolvedValue({ data: { data: [{ eventId: 'evt_1' }], page: 2, pages: 3, total: 41 } })
+    mocks.get.mockResolvedValue({ data: { items: [{ eventId: 'evt_1' }], pagination: { page: 2, pages: 3, total: 41 } } })
     store.webhooks.filters.status = 'dead'
     await store.webhooks.fetch(2)
     expect(mocks.get).toHaveBeenCalledWith('/subscriptions/webhooks', { params: { page: 2, status: 'dead' } })
@@ -100,7 +100,7 @@ describe('store do faturamento', () => {
   it('ação pendente mostra AVISO, nunca sucesso', async () => {
     const store = useBillingStore()
     mocks.post.mockResolvedValue({ status: 202, data: { status: 'pending', message: 'Registrada, ainda não confirmada.' } })
-    mocks.get.mockResolvedValue({ data: { data: [], page: 1, pages: 1, total: 0 } })
+    mocks.get.mockResolvedValue({ data: { items: [], pagination: { page: 1, pages: 1, total: 0 } } })
     const result = await store.retryOperations()
     expect(result.pending).toBe(true)
     expect(mocks.toast.warning).toHaveBeenCalledWith('Registrada, ainda não confirmada.')
@@ -109,7 +109,7 @@ describe('store do faturamento', () => {
   it('ação concluída mostra sucesso e recarrega a lista', async () => {
     const store = useBillingStore()
     mocks.post.mockResolvedValue({ status: 200, data: { requeued: true, message: 'Evento recolocado na fila.' } })
-    mocks.get.mockResolvedValue({ data: { data: [], page: 1, pages: 1, total: 0 } })
+    mocks.get.mockResolvedValue({ data: { items: [], pagination: { page: 1, pages: 1, total: 0 } } })
     await store.requeueWebhook('evt_9')
     expect(mocks.post).toHaveBeenCalledWith('/subscriptions/webhooks/evt_9/requeue')
     expect(mocks.toast.success).toHaveBeenCalled()
@@ -135,7 +135,7 @@ describe('store do faturamento', () => {
 describe('histórico de cobrança (simples x técnico)', () => {
   const rows = [{ id: '1', kind: 'payment_confirmed', title: 'Pagamento confirmado.', severity: 'success', status: 'completed', occurredAt: '2026-12-05T17:22:00Z', receivedAt: '2026-12-05T17:22:05Z', technical: { stripeEventId: 'evt_1', objectIds: { invoiceId: 'in_1' } } }]
   it('o nível simples não mostra ids; o técnico mostra', async () => {
-    mocks.get.mockImplementation((url, { params }) => Promise.resolve({ data: { data: params.level === 'technical' ? rows : rows.map(({ technical, ...r }) => r), page: 1, pages: 1, total: 1 } }))
+    mocks.get.mockImplementation((url, { params }) => Promise.resolve({ data: { items: params.level === 'technical' ? rows : rows.map(({ technical, ...r }) => r), pagination: { page: 1, pages: 1, total: 1 } } }))
     const wrapper = mount(ClinicBillingTimeline, { props: { clinicId: 'c1' }, global: { plugins: [createPinia()] } })
     await flushPromises()
     expect(wrapper.text()).toContain('Pagamento confirmado.')
@@ -147,7 +147,7 @@ describe('histórico de cobrança (simples x técnico)', () => {
     expect(wrapper.text()).toContain('in_1')
   })
   it('operação futura aparece como "Aguardando", nunca como concluída', async () => {
-    mocks.get.mockResolvedValue({ data: { data: [{ id: '2', title: 'Troca de plano agendada.', severity: 'info', status: 'pending', occurredAt: '2026-12-20T10:00:00Z' }], page: 1, pages: 1, total: 1 } })
+    mocks.get.mockResolvedValue({ data: { items: [{ id: '2', title: 'Troca de plano agendada.', severity: 'info', status: 'pending', occurredAt: '2026-12-20T10:00:00Z' }], pagination: { page: 1, pages: 1, total: 1 } } })
     const wrapper = mount(ClinicBillingTimeline, { props: { clinicId: 'c1' }, global: { plugins: [createPinia()] } })
     await flushPromises()
     expect(wrapper.text()).toContain('Aguardando')

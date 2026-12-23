@@ -213,21 +213,21 @@
             <tr><th>Destinatário</th><th>Situação</th><th>Tentativas</th><th>Detalhe</th></tr>
           </thead>
           <tbody>
-            <tr v-for="recipient in store.recipients?.data || []" :key="recipient._id">
+            <tr v-for="recipient in store.recipients?.items || []" :key="recipient._id">
               <td>{{ recipient.email }}</td>
               <td><StatusBadge :variant="recipientVariant(recipient.status)" :label="recipientLabel(recipient.status)" /></td>
               <td>{{ recipient.attempts }}</td>
               <td>{{ recipient.errorMessage || '—' }}</td>
             </tr>
-            <tr v-if="!store.recipients?.data?.length && !store.recipientsLoading">
+            <tr v-if="!store.recipients?.items?.length && !store.recipientsLoading">
               <td colspan="4" class="recipients-empty">Nenhum destinatário neste filtro.</td>
             </tr>
           </tbody>
         </table>
-        <div v-if="store.recipients && store.recipients.pages > 1" class="recipients-pagination">
+        <div v-if="store.recipients?.pagination?.pages > 1" class="recipients-pagination">
           <AppButton size="sm" variant="ghost" :disabled="recipientPage <= 1" @click="changeRecipientPage(recipientPage - 1)">Anterior</AppButton>
-          <span class="history-meta">Página {{ recipientPage }} de {{ store.recipients.pages }}</span>
-          <AppButton size="sm" variant="ghost" :disabled="recipientPage >= store.recipients.pages" @click="changeRecipientPage(recipientPage + 1)">Próxima</AppButton>
+          <span class="history-meta">Página {{ recipientPage }} de {{ store.recipients.pagination.pages }}</span>
+          <AppButton size="sm" variant="ghost" :disabled="recipientPage >= store.recipients.pagination.pages" @click="changeRecipientPage(recipientPage + 1)">Próxima</AppButton>
         </div>
       </div>
       <template #footer>

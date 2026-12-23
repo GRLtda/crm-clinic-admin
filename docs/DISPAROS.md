@@ -1,6 +1,6 @@
 # Disparos (WhatsApp em massa)
 
-Menu **Comunicação → Disparos** (`/broadcasts`). Envia uma mensagem de WhatsApp
+Menu **Plataforma → Comunicação → Disparos** (`/broadcasts`). Envia uma mensagem de WhatsApp
 para os donos das clínicas, uma pessoa por vez, com uma espera sorteada entre
 cada envio para o número não ser bloqueado.
 
@@ -19,7 +19,7 @@ Prompt do visual: [DISPAROS_PROMPT_DESIGN.md](DISPAROS_PROMPT_DESIGN.md). Design
 | `src/components/pages/broadcasts/BroadcastWaitRing.vue` | Anel de espera que esvazia até o próximo envio (`size` sm 44 px / lg 148 px, `progress` 0–1, `paused`) |
 | `src/utils/broadcasts.js` | Chamadas à API, rótulos, atalhos de janela, formatação de tempo (`08/12 às 14:32`, `1 min 12 s`), `waitProgress` do anel e `whatsappHtml` da prévia |
 
-A tela **WhatsApp** (`/whatsapp`) continua com a conexão e a mensagem de
+A tela **WhatsApp** (`/whatsapp`) é o número da plataforma ([WhatsApp das clínicas](WHATSAPP_CLINICAS.md) mostra o das clínicas) e continua com a conexão e a mensagem de
 teste; o antigo card "Envio em massa" virou um atalho para Disparos.
 
 ## Lista (`/broadcasts`)

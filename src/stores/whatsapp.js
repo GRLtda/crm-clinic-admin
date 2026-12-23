@@ -1,10 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import axios from 'axios'
-import { useAuthStore } from './auth.js'
+import api from '../utils/api'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useWhatsappStore = defineStore('whatsapp-admin', () => {
   // ---------------------------------
@@ -16,8 +14,6 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
   const sending = ref(false) // Carregamento do form de envio unitário
 
   const pollingInterval = ref(null) // ID do nosso setInterval
-
-  const authStore = useAuthStore()
   const toast = useToast()
 
   // ---------------------------------
@@ -39,9 +35,7 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
    */
   async function checkConnection() {
     try {
-      const response = await axios.get(`${API_BASE_URL}/whatsapp/qrcode`, {
-        headers: authStore.authHeaders
-      })
+      const response = await api.get(`/whatsapp/qrcode`)
 
       const data = response.data
       const normalizedStatus = data.status?.toLowerCase() || 'disconnected'
@@ -79,9 +73,7 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
    */
   async function pollStatusOnly() {
     try {
-      const response = await axios.get(`${API_BASE_URL}/whatsapp/status`, {
-        headers: authStore.authHeaders
-      })
+      const response = await api.get(`/whatsapp/status`)
       if (response.data.status === 'connected') {
         toast.success('WhatsApp Conectado!')
         status.value = 'connected'
@@ -115,9 +107,8 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
 
     sending.value = true
     try {
-      await axios.post(`${API_BASE_URL}/whatsapp/send`,
-        { to, message },
-        { headers: authStore.authHeaders }
+      await api.post(`/whatsapp/send`,
+        { to, message }
       )
       toast.success(`Mensagem enviada para ${to}!`)
       return true
@@ -139,9 +130,7 @@ export const useWhatsappStore = defineStore('whatsapp-admin', () => {
     stopPolling()
     loading.value = true
     try {
-      await axios.post(`${API_BASE_URL}/whatsapp/logout`, {}, {
-        headers: authStore.authHeaders
-      })
+      await api.post(`/whatsapp/logout`, {})
       toast.info('WhatsApp desconectado.')
       status.value = 'disconnected'
       await checkConnection()

@@ -22,7 +22,7 @@ import BlogEditor from "@/components/pages/blog/BlogEditor.vue";
 const route = useRoute(),
   router = useRouter(),
   auth = useAuthStore();
-const posts = ref({ data: [], page: 1, pages: 1, total: 0, limit: 12 });
+const posts = ref({ items: [], pagination: { page: 1, pages: 1, total: 0, limit: 12 } });
 const post = ref(null),
   loading = ref(false),
   error = ref("");
@@ -77,7 +77,7 @@ async function load() {
         `/blog/posts/${route.params.id}`,
         { signal: controller.signal },
       );
-      if (current === revision) post.value = data.data;
+      if (current === revision) post.value = data;
     } else {
       post.value = null;
       const { data } = await blogAdminApi.get("/blog/posts", {
@@ -174,9 +174,9 @@ onBeforeUnmount(() => {
         ></AppPageHeader
       ><AppDataTable
         :columns="columns"
-        :rows="posts.data"
+        :rows="posts.items"
         :loading="loading"
-        :pagination="posts"
+        :pagination="posts.pagination"
         :empty-icon="BookOpen"
         empty-title="Nenhum artigo encontrado"
         empty-text="Crie um artigo ou ajuste a pesquisa para encontrar uma publicação."

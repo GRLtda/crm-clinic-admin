@@ -11,6 +11,7 @@ const authStore = useAuthStore()
 const router = useRouter()
 const toast = useToast()
 
+const currentPassword = ref('')
 const newPassword = ref('')
 const confirmPassword = ref('')
 const showPassword = ref(false)
@@ -26,7 +27,7 @@ const rules = computed(() => [
 const hasMinLength = computed(() => newPassword.value.length >= 8)
 const hasSymbol = computed(() => /[!@#$%^&*(),.?":{}|<>]/.test(newPassword.value))
 const passwordsMatch = computed(() => newPassword.value === confirmPassword.value && confirmPassword.value !== '')
-const isFormValid = computed(() => hasMinLength.value && hasSymbol.value && passwordsMatch.value)
+const isFormValid = computed(() => !!currentPassword.value && hasMinLength.value && hasSymbol.value && passwordsMatch.value)
 
 const handleSubmit = async () => {
   if (!isFormValid.value) return
@@ -34,16 +35,14 @@ const handleSubmit = async () => {
   loading.value = true
   error.value = ''
   try {
-    const response = await api.post('/auth/change-password', {
+    await api.post('/auth/change-password', {
+      currentPassword: currentPassword.value,
       newPassword: newPassword.value
     })
-
-    const { token } = response.data
 
     toast.success('Senha alterada.')
     
     // Atualiza o estado no store
-    authStore.updateToken(token)
     authStore.mustChangePassword = false
     localStorage.setItem('must_change_password', 'false')
     
@@ -70,6 +69,13 @@ const handleSubmit = async () => {
 
       <AppAlert v-if="error" tone="error" title="Não foi possível salvar a senha.">{{ error }}</AppAlert>
 
+      <div class="ad-field">
+        <label class="ad-label" for="cp-current">{{ firstAccess ? 'Senha provisória' : 'Senha atual' }}</label>
+        <div class="with-icon">
+          <Lock :size="16" />
+          <input id="cp-current" v-model="currentPassword" class="ad-control" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" :placeholder="firstAccess ? 'A senha que você usou para entrar' : 'Digite a senha atual'" />
+        </div>
+      </div>
       <div class="ad-field">
         <label class="ad-label" for="cp-new">Nova senha</label>
         <div class="with-icon">

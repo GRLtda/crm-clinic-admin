@@ -37,7 +37,7 @@ async function load() {
   error.value = ''
   try {
     const { data } = await api.get(`/clinics/${props.clinicId}/retrospectives`)
-    if (current === version) items.value = Array.isArray(data?.data) ? data.data : []
+    if (current === version) items.value = Array.isArray(data) ? data : []
   } catch {
     if (current === version) { items.value = []; error.value = 'Não foi possível carregar as retrospectivas desta clínica. Tente atualizar em instantes.' }
   } finally {
@@ -49,7 +49,7 @@ async function openDetail(item) {
   detail.value = { open: true, loading: true, error: '', data: null, year: item.year }
   try {
     const { data } = await api.get(`/retrospectives/${item._id}`)
-    const doc = data?.data || null
+    const doc = data || null
     detail.value.data = doc && {
       year: doc.year, designKey: doc.designKey, reduced: doc.reduced, copyVariant: doc.copyVariant,
       period: doc.period, inProgressMonth: doc.inProgressMonth, generatedAt: doc.generatedAt,

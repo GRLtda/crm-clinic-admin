@@ -67,7 +67,7 @@ Até 768px o cabeçalho some, o contêiner perde a borda e cada linha vira um ca
 
 ## Páginas
 
-Todas as listagens atuais usam o componente: `/users`, `/clinics`, `/invitations`, `/signup-campaigns` (lista e cadastros do detalhe), avaliações (`SurveysView`), administradores (`AdminManagementView`) e as duas listas do painel de armazenamento (`StoragePanel`: clínicas e arquivos). Qualquer nova lista deve nascer com `AppDataTable`; não reintroduza `<table>`.
+Todas as listagens atuais usam o componente: `/users`, `/clinics`, `/invitations`, `/signup-campaigns` (lista e cadastros do detalhe), avaliações (`SurveysView`), administradores (`AdminManagementView`) e as duas listas do painel de armazenamento (`StoragePanel`: clínicas e arquivos) e `/whatsapp-clinicas` (`WhatsappClinicsView`, `height="calc(100vh - 31rem)"`). Qualquer nova lista deve nascer com `AppDataTable`; não reintroduza `<table>`.
 
 ## Verificação
 

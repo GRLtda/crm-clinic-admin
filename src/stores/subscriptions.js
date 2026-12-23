@@ -1,11 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue'
-import axios from 'axios'
-import { useAuthStore } from './auth.js'
+import api from '../utils/api'
 import { useToast } from 'vue-toastification'
 import { actionFeedback } from '../utils/billing.js'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
     // ---------------------------------
@@ -43,8 +41,6 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
     // Ação em progresso
     const actionLoading = ref(false)
     const installationFeeLoading = ref([])
-
-    const authStore = useAuthStore()
     const toast = useToast()
 
     /** 202 = a Stripe ainda não confirmou: nunca mostrar como concluído. */
@@ -77,19 +73,13 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
         }
 
         try {
-            const response = await axios.get(`${API_BASE_URL}/subscriptions`, {
-                params: params,
-                headers: authStore.authHeaders
+            const response = await api.get(`/subscriptions`, {
+                params: params
             })
 
             const data = response.data
-            subscriptions.value = data.data
-            pagination.value = {
-                total: data.total,
-                page: data.page,
-                pages: data.pages,
-                limit: data.limit
-            }
+            subscriptions.value = data.items
+            pagination.value = { ...data.pagination }
             summary.value = data.summary || summary.value
 
         } catch (err) {
@@ -134,9 +124,7 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
         selectedDetails.value = null
 
         try {
-            const response = await axios.get(`${API_BASE_URL}/subscriptions/${id}/details`, {
-                headers: authStore.authHeaders
-            })
+            const response = await api.get(`/subscriptions/${id}/details`)
             selectedDetails.value = response.data
         } catch (err) {
             console.error('Erro ao buscar detalhes:', err)
@@ -160,9 +148,8 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
         actionLoading.value = true
 
         try {
-            const response = await axios.post(`${API_BASE_URL}/subscriptions/${id}/grant-trial`,
-                { days, ...(overrideCardRequirement ? { overrideCardRequirement: true } : {}) },
-                { headers: authStore.authHeaders }
+            const response = await api.post(`/subscriptions/${id}/grant-trial`,
+                { days, ...(overrideCardRequirement ? { overrideCardRequirement: true } : {}) }
             )
 
             notify(response, 'Trial concedido com sucesso!')
@@ -188,9 +175,8 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
         actionLoading.value = true
 
         try {
-            const response = await axios.post(`${API_BASE_URL}/subscriptions/${id}/cancel`,
-                { immediately },
-                { headers: authStore.authHeaders }
+            const response = await api.post(`/subscriptions/${id}/cancel`,
+                { immediately }
             )
 
             notify(response, 'Assinatura cancelada!')
@@ -215,9 +201,8 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
         actionLoading.value = true
 
         try {
-            const response = await axios.post(`${API_BASE_URL}/subscriptions/${id}/grant-free-month`,
-                { reason },
-                { headers: authStore.authHeaders }
+            const response = await api.post(`/subscriptions/${id}/grant-free-month`,
+                { reason }
             )
 
             notify(response, 'Mês grátis concedido!')
@@ -239,9 +224,8 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
         actionLoading.value = true
 
         try {
-            const response = await axios.post(`${API_BASE_URL}/subscriptions/${id}/invoices/${invoiceId}/pay-out-of-band`,
-                payload,
-                { headers: authStore.authHeaders }
+            const response = await api.post(`/subscriptions/${id}/invoices/${invoiceId}/pay-out-of-band`,
+                payload
             )
 
             notify(response, 'Fatura marcada como paga!')
@@ -265,10 +249,9 @@ export const useSubscriptionsStore = defineStore('subscriptions-admin', () => {
         installationFeeLoading.value.push(id)
 
         try {
-            const response = await axios.patch(
-                `${API_BASE_URL}/subscriptions/${id}/installation-fee`,
-                { waived },
-                { headers: authStore.authHeaders }
+            const response = await api.patch(
+                `/subscriptions/${id}/installation-fee`,
+                { waived }
             )
 
             const feeState = {

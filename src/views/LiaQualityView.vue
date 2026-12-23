@@ -18,7 +18,7 @@ const overviewLoading = ref(true)
 const overviewError = ref('')
 
 const page = ref(1)
-const errors = ref({ data: [], pagination: { page: 1, pages: 1, total: 0 } })
+const errors = ref({ items: [], pagination: { page: 1, pages: 1, total: 0 } })
 const errorsLoading = ref(true)
 const errorsError = ref('')
 
@@ -79,7 +79,7 @@ async function loadErrors() {
     if (version === errorsVersion) errors.value = data
   } catch {
     if (version === errorsVersion) {
-      errors.value = { data: [], pagination: { page: 1, pages: 1, total: 0 } }
+      errors.value = { items: [], pagination: { page: 1, pages: 1, total: 0 } }
       errorsError.value = 'Não foi possível carregar a lista de erros.'
     }
   } finally {
@@ -167,7 +167,7 @@ onBeforeUnmount(() => { overviewVersion++; errorsVersion++ })
     <section class="recent">
       <h2>Erros recentes</h2>
       <AppAlert v-if="errorsError" tone="error">{{ errorsError }}</AppAlert>
-      <AppDataTable :columns="errorColumns" :rows="errors.data" row-key="id" :loading="errorsLoading" :skeleton-rows="6" :pagination="errors.pagination"
+      <AppDataTable :columns="errorColumns" :rows="errors.items" row-key="id" :loading="errorsLoading" :skeleton-rows="6" :pagination="errors.pagination"
         height="calc(100vh - 30rem)" :empty-icon="CheckCircle2" empty-title="Nenhum erro registrado" empty-text="Nenhuma falha da Lia no período selecionado."
         @page-change="changePage">
         <template #cell-createdAt="{ row }">{{ formatDateTime(row.createdAt) }}</template>

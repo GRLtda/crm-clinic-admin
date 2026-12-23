@@ -61,8 +61,7 @@
 import AppPageHeader from '@/components/global/AppPageHeader.vue'
 import { overdueLabel } from '../utils/overdue.js'
   import { computed, onMounted, ref, watch } from 'vue'
-  import axios from 'axios'
-  import { useAuthStore } from '../stores/auth.js'
+  import api from '../utils/api'
   import KPICard from '../components/layout/KPICard.vue'
   import AppButton from '../components/global/AppButton.vue'
   import StatusBadge from '../components/global/StatusBadge.vue'
@@ -78,7 +77,6 @@ import { overdueLabel } from '../utils/overdue.js'
   const store = useClinicsStore()
   const router = useRouter()
   const route = useRoute()
-  const authStore = useAuthStore()
   const columns = [
     { key: 'name', label: 'Clínica' },
     { key: 'responsible', label: 'Proprietário(a)' },
@@ -119,7 +117,7 @@ import { overdueLabel } from '../utils/overdue.js'
   async function loadOverview() {
     overviewLoading.value = true
     try {
-      const { data } = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/summary`, { params: { period: '1m' }, headers: authStore.authHeaders })
+      const { data } = await api.get(`/summary`, { params: { period: '1m' } })
       overview.value = data
     } catch {
       overview.value = null

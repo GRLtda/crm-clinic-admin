@@ -17,4 +17,5 @@ Arquivo: `src/views/LoginView.vue` (rota `/login`, fora do layout do painel).
 - Usuário e senha são obrigatórios; o erro aparece abaixo do próprio campo e some quando a
   pessoa volta a digitar.
 - Falha de autenticação vem de `authStore.error` e aparece no `AppAlert` acima dos campos.
+- Com a verificação em duas etapas ativa, o cartão pede o código antes de entrar ([Segurança da conta](SEGURANCA_CONTA.md)).
 - Os acessos ficam registrados na auditoria (veja [AUDITORIA.md](AUDITORIA.md)).

@@ -1,10 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, reactive } from 'vue'
-import axios from 'axios'
-import { useAuthStore } from './auth.js'
+import api from '../utils/api'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export const useInvitationsStore = defineStore('invitations-admin', () => {
   // ---------------------------------
@@ -25,8 +23,6 @@ export const useInvitationsStore = defineStore('invitations-admin', () => {
     pages: 1,
     limit: 15 // Set a reasonable limit
   })
-
-  const authStore = useAuthStore()
   const toast = useToast()
 
   // ---------------------------------
@@ -48,19 +44,13 @@ export const useInvitationsStore = defineStore('invitations-admin', () => {
     }
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/users/registro`, {
-        params: params,
-        headers: authStore.authHeaders
+      const response = await api.get(`/users/registro`, {
+        params: params
       })
 
       const data = response.data
-      invitations.value = data.data
-      pagination.value = {
-        total: data.total,
-        page: data.page,
-        pages: data.pages,
-        limit: data.limit
-      }
+      invitations.value = data.items
+      pagination.value = { ...data.pagination }
 
     } catch (err) {
       console.error('Erro ao buscar convites:', err)
@@ -86,9 +76,8 @@ export const useInvitationsStore = defineStore('invitations-admin', () => {
   async function createInvitation(name, email, phone, plan, sendWelcomeMessage, trialDays = 0, setupFeeWaived = false, cardRequired = true) {
     loadingCreate.value = true
     try {
-      const response = await axios.post(`${API_BASE_URL}/users/registro`,
-        { name, email, phone, plan, sendWelcomeMessage, trialDays, setupFeeWaived, cardRequired },
-        { headers: authStore.authHeaders }
+      const response = await api.post(`/users/registro`,
+        { name, email, phone, plan, sendWelcomeMessage, trialDays, setupFeeWaived, cardRequired }
       )
 
       toast.success(response.data.message || 'Convite criado com sucesso.')
@@ -111,9 +100,7 @@ export const useInvitationsStore = defineStore('invitations-admin', () => {
    */
   async function deleteInvitation(invitationId) {
     try {
-      await axios.delete(`${API_BASE_URL}/users/registro/${invitationId}`, {
-        headers: authStore.authHeaders
-      })
+      await api.delete(`/users/registro/${invitationId}`)
 
       toast.success('Convite excluído.')
 

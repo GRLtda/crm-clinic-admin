@@ -1,9 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import axios from 'axios'
-import { useAuthStore } from './auth.js'
+import api from '../utils/api'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 // Resumo do admin: receita, funil, saúde da base e Lia. Formato em api-clinic/docs/DASHBOARD_ADMIN.md.
 export const useDashboardStore = defineStore('dashboard-admin', () => {
@@ -11,8 +9,6 @@ export const useDashboardStore = defineStore('dashboard-admin', () => {
   const error = ref('')
   const currentPeriod = ref('12m')
   const summary = ref(null)
-
-  const authStore = useAuthStore()
   let requestId = 0
 
   /** @param {'7d'|'1m'|'6m'|'12m'} period */
@@ -22,7 +18,7 @@ export const useDashboardStore = defineStore('dashboard-admin', () => {
     error.value = ''
     currentPeriod.value = period
     try {
-      const { data } = await axios.get(`${API_BASE_URL}/summary`, { params: { period }, headers: authStore.authHeaders })
+      const { data } = await api.get(`/summary`, { params: { period } })
       if (current === requestId) summary.value = data
     } catch (err) {
       if (current !== requestId) return

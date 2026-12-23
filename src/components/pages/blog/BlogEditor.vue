@@ -39,7 +39,7 @@ const mediaOpen = ref(false);
 const mediaLoading = ref(false);
 const mediaUploading = ref(false);
 const mediaError = ref("");
-const media = ref({ data: [], page: 1, pages: 1, total: 0 });
+const media = ref({ items: [], pagination: { page: 1, pages: 1, total: 0 } });
 const mediaTarget = ref("cover");
 const imageDescription = ref("");
 const selectedMedia = ref(null);
@@ -136,18 +136,18 @@ async function save(status = form.status, confirmed = false) {
     baseline.value = JSON.stringify(form);
     publishOpen.value = false;
     busy.value = false;
-    emit("saved", result.data.data);
+    emit("saved", result.data);
     await nextTick();
     success.value =
       status === "published"
-        ? new Date(result.data.data.publishedAt) > new Date()
+        ? new Date(result.data.publishedAt) > new Date()
           ? "Artigo agendado. Ele aparecerá no blog na data escolhida."
           : "Artigo publicado. Ele já está disponível no blog."
         : status === "archived"
           ? "Artigo arquivado e retirado do blog público."
           : "Rascunho salvo.";
   } catch (failure) {
-    errors.value = failure.response?.data?.error?.details?.fields || {};
+    errors.value = failure.response?.data?.fields || {};
     error.value = blogError(failure);
     publishOpen.value = false;
     await nextTick();
@@ -164,7 +164,7 @@ async function preview() {
   error.value = "";
   try {
     const { data } = await blogAdminApi.post("/blog/preview", payload("draft"));
-    previewPost.value = data.data;
+    previewPost.value = data;
     previewOpen.value = true;
   } catch (failure) {
     error.value = blogError(failure);
@@ -230,7 +230,7 @@ async function upload(event) {
   try {
     const { data } = await blogAdminApi.post("/blog/media", body);
     await loadMedia();
-    selectedMedia.value = data.data;
+    selectedMedia.value = data;
   } catch (failure) {
     mediaError.value = blogError(failure);
   } finally {
@@ -633,9 +633,9 @@ onBeforeUnmount(() => {
     >
       <SkeletonLoader v-for="n in 6" :key="n" height="140px" />
     </div>
-    <div v-else-if="media.data.length" class="media-grid">
+    <div v-else-if="media.items.length" class="media-grid">
       <button
-        v-for="image in media.data"
+        v-for="image in media.items"
         :key="image._id"
         type="button"
         :class="[
@@ -654,11 +654,11 @@ onBeforeUnmount(() => {
       Sua biblioteca está vazia. Envie a primeira imagem para começar.
     </p>
     <AppPagination
-      v-if="media.pages > 1"
-      :current-page="media.page"
-      :total-pages="media.pages"
-      :total-items="media.total"
-      :items-on-page="media.data.length"
+      v-if="media.pagination?.pages > 1"
+      :current-page="media.pagination.page"
+      :total-pages="media.pagination.pages"
+      :total-items="media.pagination.total"
+      :items-on-page="media.items.length"
       @page-changed="loadMedia"
     /><FormInput
       id="image-description"
@@ -671,7 +671,7 @@ onBeforeUnmount(() => {
       <AppButton
         variant="default"
         :disabled="mediaUploading"
-        @click="loadMedia(media.page)"
+        @click="loadMedia(media.pagination?.page)"
         >Atualizar biblioteca</AppButton
       ><AppButton
         variant="primary"

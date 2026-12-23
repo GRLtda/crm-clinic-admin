@@ -1,18 +1,7 @@
 import axios from 'axios'
-import { useAuthStore } from '../stores/auth'
+import { useApiEnvelope } from './apiResponse'
 
-export function setupAxiosInterceptors(router) {
-    axios.interceptors.response.use(
-        (response) => response,
-        (error) => {
-            if (error.response && error.response.status === 401) {
-                const authStore = useAuthStore()
-
-                if (authStore.token) {
-                    authStore.logout()
-                }
-            }
-            return Promise.reject(error)
-        }
-    )
+/** O login e a renovação usam o axios direto (stores/auth): mesmo tratamento do envelope v2. */
+export function setupAxiosInterceptors() {
+    useApiEnvelope(axios)
 }

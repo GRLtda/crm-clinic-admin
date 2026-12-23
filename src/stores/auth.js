@@ -1,18 +1,23 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import axios from 'axios'
+import { API_BASE_URL, COOKIE_REQUEST } from '../utils/apiResponse'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+
+/** Tokens que versões antigas do painel guardavam no navegador. */
+function dropOldTokens() {
+  localStorage.removeItem('admin_token')
+  localStorage.removeItem('admin_refresh_token')
+}
 
 export const useAuthStore = defineStore('auth-admin', () => {
   // ---------------------------------
   // State 📦
   // ---------------------------------
 
-  const token = ref(localStorage.getItem('admin_token') || null)
-  const refreshToken = ref(localStorage.getItem('admin_refresh_token') || null)
+  // A sessão fica em cookies que o JavaScript não lê (docs/SEGURANCA_CONTA.md). Aqui só o perfil para a tela.
   const user = ref(JSON.parse(localStorage.getItem('admin_user')) || null)
   const mustChangePassword = ref(JSON.parse(localStorage.getItem('must_change_password')) || false)
 
@@ -26,125 +31,129 @@ export const useAuthStore = defineStore('auth-admin', () => {
   // Getters  COMPUTED 💻
   // ---------------------------------
 
-  const isAuthenticated = computed(() => !!token.value)
-
-  const authHeaders = computed(() => ({
-    Authorization: `Bearer ${token.value}`
-  }))
+  const isAuthenticated = computed(() => !!user.value)
 
   // ---------------------------------
   // Actions ⚡
   // ---------------------------------
 
-  async function login(username, password) {
+  // Desafio da segunda etapa: existe entre a senha certa e o código. Fica só na memória.
+  const challengeToken = ref('')
+
+  function openSession(data) {
+    challengeToken.value = ''
+    mustChangePassword.value = data.mustChangePassword
+
+    user.value = {
+      _id: data._id,
+      name: data.name,
+      email: data.email,
+      role: data.role
+    }
+
+    dropOldTokens()
+    localStorage.setItem('admin_user', JSON.stringify(user.value))
+    localStorage.setItem('must_change_password', JSON.stringify(data.mustChangePassword))
+
+    if (data.mustChangePassword) {
+      router.push('/change-password')
+      toast.warning('Você precisa alterar sua senha no primeiro acesso.')
+    } else {
+      router.push('/')
+      toast.success('Login realizado com sucesso!')
+    }
+  }
+
+  async function enter(path, body) {
     loading.value = true
     error.value = null
-
     try {
-      const response = await axios.post(`${API_BASE_URL}/auth/login`, {
-        username: username,
-        password: password
-      })
-
-      const data = response.data
-
-      token.value = data.token
-      refreshToken.value = data.refreshToken
-      mustChangePassword.value = data.mustChangePassword
-
-      user.value = {
-        _id: data._id,
-        name: data.name,
-        email: data.email,
-        role: data.role
+      const { data } = await axios.post(`${API_BASE_URL}${path}`, body, COOKIE_REQUEST)
+      if (data.twoFactorRequired) {
+        challengeToken.value = data.challengeToken
+        return false
       }
-
-      localStorage.setItem('admin_token', data.token)
-      localStorage.setItem('admin_refresh_token', data.refreshToken)
-      localStorage.setItem('admin_user', JSON.stringify(user.value))
-      localStorage.setItem('must_change_password', JSON.stringify(data.mustChangePassword))
-
-      if (data.mustChangePassword) {
-        router.push('/change-password')
-        toast.warning('Você precisa alterar sua senha no primeiro acesso.')
-      } else {
-        router.push('/')
-        toast.success('Login realizado com sucesso!')
-      }
-
+      openSession(data)
       return true
-
     } catch (err) {
-      if (err.response && (err.response.status === 401 || err.response.status === 403)) {
-        error.value = err.response.data.message || 'Usuário ou senha inválidos.'
-      } else {
-        error.value = 'Ocorreu um erro. Tente novamente.'
-      }
-
-      toast.error(error.value)
+      const body = err.response?.data
+      if (body?.code === 'CHALLENGE_EXPIRED') challengeToken.value = ''
+      error.value = (err.response?.status && err.response.status !== 500 && body?.message)
+        || 'Não foi possível entrar porque o sistema não respondeu. Confira sua conexão e tente de novo.'
       return false
     } finally {
       loading.value = false
     }
   }
 
-  /**
-   * 🔄 Ação de Refresh Token
-   */
-  async function refreshTokenAction() {
-    if (!refreshToken.value) return false
+  const login = (username, password) => enter('/auth/login', { username, password })
+  const loginTwoFactor = (code) => enter('/auth/login/2fa', { challengeToken: challengeToken.value, code })
+  function cancelTwoFactor() {
+    challengeToken.value = ''
+    error.value = null
+  }
 
+  let refreshing = null
+
+  async function requestRefresh() {
+    // Quem entrou antes do cookie troca o token antigo por ele, sem precisar entrar de novo.
+    const refreshToken = localStorage.getItem('admin_refresh_token')
     try {
-      const response = await axios.post(`${API_BASE_URL}/auth/refresh-token`, {
-        refreshToken: refreshToken.value
-      })
-
-      const { token: newToken } = response.data
-      token.value = newToken
-      localStorage.setItem('admin_token', newToken)
-      return true
+      await axios.post(`${API_BASE_URL}/auth/refresh-token`, refreshToken ? { refreshToken } : {}, COOKIE_REQUEST)
+      dropOldTokens()
+      return 'ok'
     } catch (err) {
-      console.error('Falha ao renovar token:', err)
-      return false
+      return err.response?.status === 401 ? 'expired' : 'failed'
     }
   }
 
-  /**
-   * 🏃 Ação de Logout
-   */
-  function logout() {
-    token.value = null
-    refreshToken.value = null
+  /** Renova a sessão: 'ok', 'expired' (entrar de novo) ou 'failed' (sistema fora; a sessão continua). */
+  function refreshTokenAction() {
+    refreshing ??= requestRefresh().finally(() => { refreshing = null })
+    return refreshing
+  }
+
+  function clearSession() {
     user.value = null
     mustChangePassword.value = false
-    localStorage.removeItem('admin_token')
-    localStorage.removeItem('admin_refresh_token')
+    dropOldTokens()
     localStorage.removeItem('admin_user')
     localStorage.removeItem('must_change_password')
+  }
+
+  /** A sessão acabou no servidor. */
+  function expire() {
+    if (!user.value) return
+    clearSession()
+    router.push('/login')
+    toast.info('Sua sessão terminou. Entre de novo.')
+  }
+
+  /** Sair só vale depois que o servidor encerra a sessão: o cookie não pode ser apagado por aqui. */
+  async function logout() {
+    try {
+      await axios.post(`${API_BASE_URL}/auth/logout`, {}, COOKIE_REQUEST)
+    } catch {
+      toast.error('Não foi possível sair porque o sistema não respondeu. Confira sua conexão e tente de novo.')
+      return
+    }
+    clearSession()
     router.push('/login')
     toast.info('Você saiu da sua conta.')
   }
 
-  /**
-   * 🔑 Atualiza o token sem deslogar
-   */
-  function updateToken(newToken) {
-    token.value = newToken
-    localStorage.setItem('admin_token', newToken)
-  }
-
   return {
-    token,
-    refreshToken,
     user,
     mustChangePassword,
     loading,
     error,
     isAuthenticated,
-    authHeaders,
     login,
+    challengeToken,
+    loginTwoFactor,
+    cancelTwoFactor,
     refreshTokenAction,
-    logout,
-    updateToken
+    expire,
+    logout
   }
 })
