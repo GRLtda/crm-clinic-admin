@@ -46,6 +46,12 @@ describe('Leads', () => {
     await w.find('select[aria-label="Responsável"]').setValue('lucas')
     expect(w.findAll('.lead-card')).toHaveLength(1)
   })
+  it('avisa quando a pessoa chamada ainda não respondeu', async () => {
+    const sent = { outreach: { outcome: 'sent', at: NOW } }
+    api.get.mockResolvedValue({ data: { ...payload(), leads: [lead(sent), lead({ ...sent, _id: 'l2', conversation: { agent: 'sofia', mode: 'AUTO', lastInboundAt: NOW } })] } })
+    const cards = (await open(LeadsView)).findAll('.lead-card').map((c) => c.text().includes('Ainda não respondeu'))
+    expect(cards).toEqual([true, false])
+  })
   it('arrastar move; etapa automática recusa; perdido pede motivo', async () => {
     const w = await open(LeadsView)
     await drag(w, 'talking', 'ready')

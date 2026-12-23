@@ -64,7 +64,7 @@ async function save() {
       <dl v-if="lead" class="ad-kv">
         <div><dt>Responsável agora</dt><dd>{{ responsibleOf(lead).label }}</dd></div>
         <div><dt>Última mensagem</dt><dd>{{ ago(lead.conversation?.lastInboundAt) }}</dd></div>
-        <div><dt>Origem</dt><dd>{{ lead.source === 'whatsapp' ? 'Escreveu no WhatsApp' : 'Cadastro da equipe' }}</dd></div>
+        <div><dt>Origem</dt><dd>{{ { whatsapp: 'Escreveu no WhatsApp', research: 'Pesquisa da Clara' }[lead.source] || 'Cadastro da equipe' }}</dd></div>
         <div><dt>Nesta etapa</dt><dd>{{ ago(lead.stageChangedAt) }}</dd></div>
       </dl>
 

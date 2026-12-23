@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import StatusBadge from '@/components/global/StatusBadge.vue'
-import { formatPhone, responsibleOf, temperatureOf } from '@/utils/operation'
+import { formatPhone, noReplyYet, responsibleOf, temperatureOf } from '@/utils/operation'
 
 const props = defineProps({ lead: { type: Object, required: true }, draggable: Boolean })
 defineEmits(['open'])
@@ -24,6 +24,7 @@ const trialEnd = computed(() => {
     <span class="foot">
       <span>{{ responsibleOf(lead).label }}</span>
       <span v-if="lead.optedOut" class="stop">Não quer contato</span>
+      <span v-else-if="noReplyYet(lead)">Ainda não respondeu</span>
     </span>
   </button>
 </template>

@@ -9,8 +9,8 @@ export const updateLead = (id, payload) => api.patch(`/operation/leads/${id}`, p
 export const STAGES = [
   { value: 'new', label: 'Novo', hint: 'Ainda sem contato' },
   { value: 'preparing', label: 'Preparando mensagem', hint: 'Abordagem sendo escrita' },
-  { value: 'ready', label: 'Pronto para enviar', hint: 'Esperando aprovação' },
-  { value: 'talking', label: 'Em conversa', hint: 'Falando no WhatsApp' },
+  { value: 'ready', label: 'Pronto para enviar', hint: 'Na fila da Sofia' },
+  { value: 'talking', label: 'Em conversa', hint: 'Já recebeu mensagem' },
   { value: 'trial', label: 'Em teste', hint: 'Muda sozinho', auto: true },
   { value: 'signed', label: 'Assinou', hint: 'Muda sozinho', auto: true },
   { value: 'lost', label: 'Perdido', hint: 'Com motivo' },
@@ -23,6 +23,9 @@ export const TEMPERATURES = [
   { value: 'hot', label: 'Quente', variant: 'danger' },
 ]
 export const temperatureOf = (value) => TEMPERATURES.find((t) => t.value === value) || TEMPERATURES[0]
+
+/** Já recebeu a primeira mensagem e ainda não respondeu. */
+export const noReplyYet = (lead) => lead.stage === 'talking' && lead.outreach?.outcome === 'sent' && !lead.conversation?.lastInboundAt
 
 const AGENTS = { sofia: 'Sofia', lucas: 'Lucas', helena: 'Helena' }
 export const agentLabel = (agent) => AGENTS[agent] || agent
