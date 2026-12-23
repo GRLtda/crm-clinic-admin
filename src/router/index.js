@@ -82,6 +82,24 @@ const routes = [
         }
       },
       {
+        path: '/operation/leads',
+        name: 'leads',
+        component: () => import('../views/LeadsView.vue'),
+        meta: { title: 'Leads' }
+      },
+      {
+        path: '/operation/conversations',
+        name: 'operation-conversations',
+        component: () => import('../views/ConversationsView.vue'),
+        meta: { title: 'Atendimentos' }
+      },
+      {
+        path: '/operation/protocols',
+        name: 'operation-protocols',
+        component: () => import('../views/ProtocolsView.vue'),
+        meta: { title: 'Protocolos' }
+      },
+      {
         path: '/campaigns',
         name: 'signup-campaigns',
         component: () => import('../views/SignupCampaignsView.vue'),

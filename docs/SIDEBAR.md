@@ -39,7 +39,7 @@ Item com `key` + `children` em `NAV_SECTIONS` vira categoria expansível, no mes
 
 ## Regras
 
-- Seções atuais: sem título (Dashboard), **Clínicas**, **Plataforma** e **Equipe e auditoria**. Só crie seção ou categoria nova para um grupo grande e diferente do resto.
+- Seções atuais: sem título (Dashboard), **Operação**, **Clínicas**, **Plataforma** e **Equipe e auditoria**. Só crie seção ou categoria nova para um grupo grande e diferente do resto.
 - Não crie categoria com o mesmo nome da seção (a seção Clínicas tem itens soltos, sem categoria "Clínicas" dentro).
 - **Não misture dado de clínica com administração da plataforma.** Tudo que é informação de uma clínica (lista, usuários, assinatura, armazenamento, WhatsApp de cada clínica) fica em **Clínicas**. Operação da plataforma (financeiro, comunicação do admin, crescimento, Lia, equipe, auditoria) fica em **Plataforma** e **Equipe e auditoria**. Exemplo: "WhatsApp das clínicas" (Clínicas) e "WhatsApp da plataforma" (Plataforma → Comunicação) são itens diferentes em categorias diferentes.
 - Permissão por link com `roles` (`ADMIN` = super admin + admin; `SUPER` = só super admin). Seção sem link visível some.
@@ -51,6 +51,7 @@ Item com `key` + `children` em `NAV_SECTIONS` vira categoria expansível, no mes
 | Seção | Categoria (expansível) | Itens |
 | --- | --- | --- |
 | — | — | Dashboard `/` |
+| Operação | — (itens soltos) | Leads, Atendimentos, Protocolos ([OPERACAO.md](OPERACAO.md)) |
 | Clínicas | — (itens soltos) | Todas as clínicas, Usuários, Assinaturas, Armazenamento (admin), [WhatsApp das clínicas](WHATSAPP_CLINICAS.md) |
 | Plataforma | Financeiro | Central Financeira (super), Saúde do faturamento (admin), Planos (admin) |
 | Plataforma | Comunicação | E-mails ([EMAILS.md](EMAILS.md), admin), Comunicados ([COMUNICADOS_EMAIL.md](COMUNICADOS_EMAIL.md), admin), Notificações, WhatsApp da plataforma, Disparos ([DISPAROS.md](DISPAROS.md)) |
