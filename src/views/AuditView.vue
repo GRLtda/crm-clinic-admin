@@ -43,7 +43,7 @@ const actionOptions = [
   ['SUBSCRIPTION_CANCELLATION_REQUESTED', 'Cancelamento solicitado'],
   ['EMPLOYEE_INVITE_CREATE', 'Convite de equipe'], ['EMPLOYEE_INVITE_CANCEL', 'Convite cancelado'],
   ['EMPLOYEE_INVITE_ACCEPT', 'Convite aceito'], ['EMPLOYEE_ROLE_UPDATE', 'Cargo alterado'],
-  ['EMPLOYEE_REMOVE', 'Usuário removido'], ['USER_ACTIVATE', 'Usuário ativado'],
+  ['EMPLOYEE_REMOVE', 'Usuário removido'], ['EMPLOYEE_LEAVE', 'Saiu da equipe'], ['USER_ACTIVATE', 'Usuário ativado'],
   ['USER_DEACTIVATE', 'Usuário desativado'], ['ADMIN_ACCESS_CHANGE', 'Acesso administrativo alterado'],
   ['ADMIN_DELETE', 'Acesso administrativo removido'], ['ADMIN_2FA_RESET', 'Duas etapas desligada por outro admin'], ['STORAGE_RECONCILIATION_RUN', 'Verificação de armazenamento'],
 ]
