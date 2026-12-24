@@ -7,6 +7,8 @@ import AppDataTable from '../../global/AppDataTable.vue'
 import AppSelect from '../../global/AppSelect.vue'
 import AppButton from '../../global/AppButton.vue'
 import AppEmptyState from '../../global/AppEmptyState.vue'
+import StatusBadge from '../../global/StatusBadge.vue'
+import LiaAccessButton from '../lia/LiaAccessButton.vue'
 import KPICard from '../../layout/KPICard.vue'
 import AreaChart from '../../layout/charts/AreaChart.vue'
 import { PERIOD_OPTIONS, errorLabel, formatBrl, formatDateTime, formatInt, formatMs, formatPercent, formatTokens, formatUsd, plural, shortDay, toolLabel } from '../../../utils/liaFormat'
@@ -16,6 +18,7 @@ const props = defineProps({ clinicId: { type: String, required: true } })
 
 const days = ref('30')
 const data = ref(null)
+const access = ref(null) // liberação da Lia; se falhar, só o botão some
 const loading = ref(true)
 const error = ref('')
 let version = 0
@@ -43,6 +46,15 @@ const userColumns = [
   { key: 'lastAt', label: 'Último uso', width: '150px' },
 ]
 
+async function loadAccess() {
+  const id = props.clinicId
+  access.value = null
+  try {
+    const response = await api.get(`/lia/access/${id}`)
+    if (id === props.clinicId) access.value = response.data.data ?? response.data
+  } catch { /* o resumo de uso continua disponível */ }
+}
+
 async function load() {
   const current = ++version
   loading.value = true
@@ -58,7 +70,8 @@ async function load() {
 }
 
 watch([days, () => props.clinicId], load)
-onMounted(load)
+watch(() => props.clinicId, loadAccess)
+onMounted(() => { load(); loadAccess() })
 onBeforeUnmount(() => { version++ })
 </script>
 
@@ -66,10 +79,11 @@ onBeforeUnmount(() => { version++ })
   <section class="clinic-lia">
     <header class="panel-head">
       <div>
-        <h2><Sparkles :size="20" />Lia nesta clínica</h2>
+        <h2><Sparkles :size="20" />Lia nesta clínica<StatusBadge v-if="access" :variant="access.enabled ? 'success' : 'neutral'" :label="access.enabled ? 'Liberada' : 'Desligada'" /></h2>
         <p>Como esta clínica está usando a Lia: consumo, quem usa, ferramentas e problemas.</p>
       </div>
       <div class="head-actions">
+        <LiaAccessButton v-if="access" :clinic="access" @changed="access = $event" />
         <div class="period"><AppSelect v-model="days" :options="PERIOD_OPTIONS" default-option="Período" /></div>
         <AppButton :loading="loading" @click="load"><RefreshCw :size="16" /> Atualizar</AppButton>
       </div>

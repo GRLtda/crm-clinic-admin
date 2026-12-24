@@ -1,6 +1,6 @@
 # Lia no admin
 
-Categoria **Lia** do menu, visível para `admin` e `super admin`, com três páginas. Todas seguem o [cabeçalho padrão](PADRAO_CABECALHO_PAGINA.md) e a [tabela padrão](TABELA_PADRAO.md). A API e as regras de dados estão em [Observabilidade administrativa da Lia](../../api-clinic/docs/LIA.md#observabilidade-administrativa-uso-tokens-e-erros).
+Categoria **Lia** do menu, visível para `admin` e `super admin`, com quatro páginas. Todas seguem o [cabeçalho padrão](PADRAO_CABECALHO_PAGINA.md) e a [tabela padrão](TABELA_PADRAO.md). A API e as regras de dados estão em [Observabilidade administrativa da Lia](../../api-clinic/docs/LIA.md#observabilidade-administrativa-uso-tokens-e-erros).
 
 ## Uso e tokens (`/lia`, `LiaUsageView.vue`)
 
@@ -9,6 +9,10 @@ Categoria **Lia** do menu, visível para `admin` e `super admin`, com três pág
 - Gráfico de tokens por dia, clínicas e usuários ativos, conversas novas.
 - Cartão lateral com duas abas: **Composição** (tokens de entrada, saída, raciocínio e cache, e custo por modelo) e **Ferramentas** (as 12 mais chamadas pela Lia, com nome legível e código, barra, total, participação e quantas chamadas retornaram erro). Os nomes legíveis ficam em `TOOL_LABELS` de `src/utils/liaFormat.js`; ferramenta nova aparece com o próprio código até ganhar rótulo.
 - Ranking por **Clínicas** ou **Usuários**, alternando entre **Quem mais gasta** e **Quem menos gasta**. Cada linha mostra tokens com a participação no total, o **custo estimado** (R$ e US$), respostas, média por resposta, latência, erros e último uso. O "menos gasta" considera só quem usou a Lia no período.
+
+## Liberação
+
+`/lia/access` (`LiaAccessView.vue`) lista todas as clínicas e diz quais podem usar a Lia, com busca, filtro (com ou sem a Lia), contagem e quem mudou por último. **Liberar** e **Desligar** pedem confirmação e valem na hora, sem publicar nada. O mesmo botão aparece na aba Lia da clínica (`LiaAccessButton.vue`). Cada mudança entra na auditoria do sistema. Regras da API: [Liberação por clínica](../../api-clinic/docs/LIA.md#liberação-por-clínica). A API precisa estar publicada antes do painel. Teste: `tests/lia-access.spec.js`.
 
 ## Erros e qualidade (`/lia/quality`, `LiaQualityView.vue`)
 

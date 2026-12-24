@@ -2,7 +2,7 @@ import {
   LayoutDashboard, Building2, CreditCard, Landmark, LayoutGrid, Megaphone, HardDrive, BookOpen,
   Users, UserPlus, UserCog, Bell, MessageSquare, Star, Sparkles, ShieldAlert, MessageSquareHeart,
   ScrollText, BadgeDollarSign, House, Menu, Activity, Send, Mail, Smartphone, Rocket, ShieldCheck,
-  Contact, MessagesSquare, ClipboardList,
+  Contact, MessagesSquare, ClipboardList, Power,
 } from 'lucide-vue-next'
 
 /**
@@ -74,6 +74,7 @@ export const NAV_SECTIONS = [
         key: 'lia', icon: Sparkles, text: 'Lia',
         children: [
           { icon: Sparkles, text: 'Uso e tokens', to: '/lia', exact: true, roles: ADMIN },
+          { icon: Power, text: 'Liberação', to: '/lia/access', roles: ADMIN },
           { icon: ShieldAlert, text: 'Erros e qualidade', to: '/lia/quality', roles: ADMIN },
           { icon: MessageSquareHeart, text: 'Feedbacks', to: '/lia/feedback', roles: ADMIN },
         ],

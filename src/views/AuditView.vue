@@ -46,6 +46,7 @@ const actionOptions = [
   ['EMPLOYEE_REMOVE', 'Usuário removido'], ['USER_ACTIVATE', 'Usuário ativado'],
   ['USER_DEACTIVATE', 'Usuário desativado'], ['ADMIN_ACCESS_CHANGE', 'Acesso administrativo alterado'],
   ['ADMIN_DELETE', 'Acesso administrativo removido'], ['STORAGE_RECONCILIATION_RUN', 'Verificação de armazenamento'],
+  ['LIA_ACCESS_GRANT', 'Lia liberada'], ['LIA_ACCESS_REVOKE', 'Lia desligada'],
 ]
 const quickFilters = [
   { label: 'Todos', action: '', outcome: '' },

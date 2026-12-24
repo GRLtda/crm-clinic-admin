@@ -56,7 +56,7 @@ Item com `key` + `children` em `NAV_SECTIONS` vira categoria expansível, no mes
 | Plataforma | Financeiro | Central Financeira (super), Saúde do faturamento (admin), Planos (admin) |
 | Plataforma | Comunicação | E-mails ([EMAILS.md](EMAILS.md), admin), Comunicados ([COMUNICADOS_EMAIL.md](COMUNICADOS_EMAIL.md), admin), Notificações, WhatsApp da plataforma, Disparos ([DISPAROS.md](DISPAROS.md)) |
 | Plataforma | Crescimento | Campanhas, Convites, Avaliações, Blog (admin) |
-| Plataforma | Lia | Uso e tokens, Erros e qualidade, Feedbacks (admin) |
+| Plataforma | Lia | Uso e tokens, Liberação, Erros e qualidade, Feedbacks (admin) |
 | Equipe e auditoria | — | Equipe admin (super) |
 | Equipe e auditoria | Auditoria | Sistema (admin), Financeira (super) |
 
